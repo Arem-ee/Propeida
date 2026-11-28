@@ -87,10 +87,13 @@ A learner sees **their** programme and courses, never the whole university catal
 **Student features beyond lessons** (the standard study-app set, from the Goodnotes/Notion/Notability pattern):
 
 - **Document library** — upload lecture PDFs, slides, and readings; organise by course/module; search. Private bucket, one folder per user, short-lived signed URLs, resumable uploads over 6 MB, bucket-level size and type limits.
-- **Annotation** — highlight and margin notes on documents (the close-reading workflow).
+- **Annotation** — highlight and margin notes on documents (the close-reading workflow). PDF.js renders the page; highlights are stored as page-relative rectangles (PDF user space) so they survive zoom and reflow; annotations persist as JSON and re-import on open.
 - **Notes and recordings** — typed notes and audio lecture recordings attached to a course/module/lesson.
 - **Study sets** — turn notes and documents into flashcards and quizzes, reusing the question bank.
-- **Progress and grades** — per-course and per-programme progress, with the same "what's next" surface.
+- **Assessment and grades** — continuous assessment (two tests, 20 marks each) plus the semester exam (60 marks), rolled into a course score and GPA/CGPA, with a per-course gradebook and a programme transcript. Objective items auto-grade; open-ended work is not auto-marked in v1.
+- **Progress** — per-course and per-programme progress, with the same "what's next" surface.
+
+**Nigerian grounding (NUC Benchmark Minimum Academic Standards).** The structure follows the Course Unit System, not an assumed one: a degree is **120–150+ credit units** depending on programme (4-year 120, 5-year 150 for engineering, law and medicine run 5 years); **two semesters per session**, each 15 weeks; **15–24 credit units per semester**; courses are coded `DEP LNJ` (three-letter programme code, level digit, two-digit number, odd = first semester, even = second), e.g. `MTH 101`, `PUL 409`; levels run 100–500 (and 600 for a six-year programme). Core, elective, and pre-requisite courses are distinct. This is the vocabulary the data model and UI must use — "course code", "credit unit", "level", "semester", "CGPA" — not invented terms.
 
 **Guardrails.** The university track never changes the JAMB/Post-UTME experience; it is an opt-in second track. The free tier keeps a storage cap (proposed: 50 MB per file, 500 MB total, within Supabase's free ceiling). Content follows the same editorial gate as lessons: draft → review → published. The "no gates before learning" principle holds — a learner reaches their next lesson without a catalogue browse.
 

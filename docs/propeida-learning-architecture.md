@@ -290,7 +290,7 @@ Three visible levels in the UI (catalogue → course home → module → lesson)
 |---|---|---|
 | `institutions` | A university or college (extends the existing `unilorin` seed) | `id`, `name`, `slug`, `country`, `published` |
 | `programmes` | A degree a learner enrols in | `id`, `institution_id`, `name`, `degree_type`, `duration_years`, `published` |
-| `courses` | A unit within a programme | `id`, `programme_id`, `code`, `title`, `level` (100L–500L), `semester`, `credits`, `status` |
+| `courses` | A unit within a programme | `id`, `programme_id`, `code` (`DEP LNJ`), `title`, `level` (100L–600L), `semester` (odd/even from code), `credits`, `kind` (`core | elective | prerequisite`), `status` |
 | `modules` | Chapters inside a course | `id`, `course_id`, `position`, `title`, `published` |
 | `course_enrolments` | Which learner takes which course | `id`, `user_id`, `course_id`, `enrolled_at`, `status`, unique `(user_id, course_id)` |
 | `lesson_completions` | Already built this session; reused for course progress | `user_id`, `lesson_id`, `completed_at` |
@@ -323,3 +323,68 @@ Storage follows the Supabase private-bucket practice:
 ### 12.5 Progress and events
 
 Decouple content from progress: a completion writes a progress record linking `user_id, lesson_id, course_id, status`, and the course/programme roll-ups are queries over those records, not columns on the content. The write path is event-centred (a completion emits an immutable event) so the learner-facing path stays fast while analytics catch up asynchronously. Reuse `lesson_completions`, the mastery engine, and the progress rings already built.
+
+### 12.6 Nigerian programme model (NUC Course Unit System)
+
+The structure is the NUC Benchmark, not an assumption. These are the rules the schema and UI encode:
+
+| Rule | Value |
+|---|---|
+| Credit system | Course Unit System: one credit = one hour of lecture (or 2 tutorial / 3 practical) per week for a 15-week semester |
+| Degree size | 120 units (4-year) · 150 (5-year engineering) · law and medicine run 5 years |
+| Semesters | Two per session, 15 weeks each |
+| Load | 15–24 credit units per semester |
+| Levels | 100–600 (100L–500L standard; 600 for six-year programmes) |
+| Course code | `DEP LNJ` — three-letter programme code, level digit, two-digit number; odd = first semester, even = second (e.g. `MTH 101`, `PUL 409`) |
+| Course kinds | Core (compulsory), elective, pre-requisite — distinct rows, not a flag |
+
+`courses` therefore carries `code`, `level`, `semester` (derived from the code's parity), `credits`, and `kind` (`core | elective | prerequisite`). `programmes` carries `duration_years` and the NUC degree-unit target. The UI uses this vocabulary — "course code", "credit unit", "level", "CGPA" — never invented terms.
+
+### 12.7 Annotation and notes (document layer)
+
+The close-reading workflow is the reason students keep documents in Propeida. The technical pattern (PDF.js + DOM overlay, from Nutrient/pdfjs-highlighter and the DocuMind/Inkbar models):
+
+| Concern | Practice |
+|---|---|
+| Render | PDF.js paints each page to a high-DPI canvas and builds a selectable text layer |
+| Geometry | Store highlight rectangles in **PDF user space** (page-relative), never screen pixels, so they survive zoom, rotation, and reflow; denormalise to the current viewport at render |
+| Text anchors | Cache extracted text and map DOM selections to character offsets so a highlight reconstructs after re-render |
+| Storage | Annotations persist as JSON (`{ type, color, quote, locations: [{ page, rect }] }`) in the `course_annotations` table keyed by `(user_id, document_id)`; raw PDF bytes stay in the private bucket |
+| Tools | Highlight, underline, sticky note, free-text; export writes an annotated PDF via pdf-lib without rasterising |
+| Notes and recordings | Typed notes and audio attach to a course/module/lesson row; audio is a Storage object with a signed URL, notes are rows |
+
+### 12.8 Assessment and gradebook
+
+University assessment is continuous, not a single mock. The model (from the Nigerian continuous-assessment practice: two tests at 20 marks each, exam at 60):
+
+| Table | Purpose | Core fields |
+|---|---|---|
+| `assessments` | A test or exam attached to a course | `id`, `course_id`, `title`, `kind` (`test | exam`), `total_marks`, `available_from`, `available_to`, `duration` |
+| `assessment_submissions` | A learner's attempt | `id`, `assessment_id`, `user_id`, `score`, `submitted_at`, unique `(assessment_id, user_id)` |
+| `course_grades` | The rolled-up course result | `id`, `user_id`, `course_id`, `ca_score`, `exam_score`, `total`, `grade`, `grade_point` |
+
+Objective items auto-grade through the existing question engine; open-ended answers are **not** auto-marked in v1 (the Nigerian university-system research is explicit that automated grading covers only objective items — a human marker is required for essays). GPA/CGPA is computed from `course_grades` weighted by credit units, per NUC. The gradebook is per-course; the transcript is per-programme.
+
+### 12.9 Search at catalogue scale
+
+Browsing fails at thousands of courses, so search is a first-class surface. The practice that holds at this scale is **Postgres full-text search**, not a second system:
+
+| Concern | Practice |
+|---|---|
+| Vector | A `tsvector` generated column per course (title weight A, description B), `STORED`, kept in sync in the same transaction |
+| Index | GIN on the vector; partial index on `published` rows only; `pg_trgm` GIN on the title for typo tolerance |
+| Query | `websearch_to_tsquery` (never string concatenation); rank with `ts_rank`, order by rank then recency; `ts_headline` for snippets |
+| Typo tolerance | `pg_trgm` similarity as a fallback, not a replacement, for `tsvector` stemming |
+| Freshness | Reindex and `ANALYZE` after bulk imports; a new course is searchable within a minute |
+| Isolation | Index only published rows; filter by `institution_id` in every query; RLS still applies |
+
+A dedicated cluster (OpenSearch) is only earned when faceted search or query volume outgrows Postgres — not the starting point.
+
+### 12.10 Authoring at catalogue scale
+
+A 500-course catalogue cannot be hand-authored. The pipeline extends the existing draft → review → published gate:
+
+- **AI proposes, a human commits** (the PathBuilder rule): a course is drafted from the institution's syllabus and materials, then a reviewer approves each module before it publishes.
+- **Bulk import** — a course is a data row set (programme, modules, lessons, blocks); a CSV/JSON import creates the draft, and the existing editorial gate governs publication.
+- **Versioning** — publishing snapshots the course (12.3); a correction publishes a new version, never an in-place edit.
+- **Reuse** — lessons and question items already carry the block union and the question bank, so a course is assembled from reviewed parts, not re-authored.
