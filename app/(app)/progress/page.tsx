@@ -97,55 +97,22 @@ export default async function ProgressPage({
   )
 
   const mapById = new Map(map.map((subject) => [subject.subjectId, subject]))
-  const rows: ProgressRow[] = []
-  const seen = new Set<string>()
-
-  const addSubject = (subject: ProgressSubject, hasContent: boolean) => {
-    if (seen.has(subject.subjectId)) return
-    seen.add(subject.subjectId)
-    rows.push({ ...subject, hasContent })
-  }
-
-  for (const subject of chosenSubjects) {
+  // Only the learner's chosen subjects belong here. Do not backfill from the
+  // whole catalogue, do not force English, and do not show evidence from a
+  // subject the learner has since deselected. Progress is personal, not a
+  // catalogue browse list.
+  const rows: ProgressRow[] = chosenSubjects.map((subject) => {
     const tracked = mapById.get(subject.id)
-    addSubject(
-      tracked ?? {
-        subjectId: subject.id,
-        subjectName: subject.name,
-        subjectSlug: subject.slug,
-        status: 'not-started',
-        score: null,
-      },
-      Boolean(tracked),
-    )
-  }
-
-  // Evidence keeps its shelf even when the subject is not one of the saved
-  // combinations, and JAMB/Post-UTME always carries English.
-  for (const subject of map) {
-    if (subject.status !== 'not-started') addSubject(subject, true)
-  }
-  if (profileRes.data?.exam_target !== 'general') {
-    const english = subjectRows.find((subject) => subject.slug === 'english')
-    if (english) {
-      const tracked = mapById.get(english.id)
-      addSubject(
-        tracked ?? {
-          subjectId: english.id,
-          subjectName: english.name,
-          subjectSlug: english.slug,
-          status: 'not-started',
-          score: null,
-        },
-        Boolean(tracked),
-      )
+    return {
+      subjectId: subject.id,
+      subjectName: subject.name,
+      subjectSlug: subject.slug,
+      status: tracked?.status ?? 'not-started',
+      score: tracked?.score ?? null,
+      hasContent: Boolean(tracked),
     }
-  }
-
-  // A learner with no saved combination keeps the path map they had before.
-  if (rows.length === 0) {
-    for (const subject of map) addSubject(subject, true)
-  }
+  })
+  const noSubjectsChosen = chosenSubjects.length === 0
 
   rows.sort(
     (a, b) =>
@@ -187,12 +154,30 @@ export default async function ProgressPage({
         Progress
       </h1>
       <p className="mt-1.5 text-[15px] font-semibold text-ink-soft">
-        {isNew || totalCount === 0
-          ? 'Your subjects show up here as you learn'
-          : `You have secured ${securedCount} of ${totalCount} subject${totalCount === 1 ? '' : 's'}`}
+        {noSubjectsChosen
+          ? 'Choose your subjects to see progress for them here'
+          : isNew || totalCount === 0
+            ? 'Your subjects show up here as you learn'
+            : `You have secured ${securedCount} of ${totalCount} subject${totalCount === 1 ? '' : 's'}`}
       </p>
     </div>
   )
+
+  if (noSubjectsChosen) {
+    return (
+      <div className="mx-auto max-w-2xl">
+        {header}
+        <EmptyState
+          title="No subjects chosen yet"
+          body="Pick the subjects you are preparing for and this page will show progress for those subjects alone"
+          actionLabel="Choose your subjects"
+          actionHref="/account"
+          secondaryLabel="or look around a lesson"
+          secondaryHref="/learn"
+        />
+      </div>
+    )
+  }
 
   if (isNew) {
     return (
