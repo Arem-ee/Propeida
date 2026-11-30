@@ -218,11 +218,17 @@ No open-ended “ask anything” chatbot is a launch requirement. AI receives th
 
 Paying should unlock depth, volume, and personalisation—not the ability to learn a foundational topic at all.
 
+**The Nigerian payment principle.** Students will hunt free textbooks and free YouTube for hours; the content is already free and scattered, so nobody pays for *access*. What has value is **time saved and understanding gained** — paying so you do not spend the evening stitching five books, and so it makes sense the first time. Pricing must be tied to the outcome (passing, understanding), and the free tier must *prove the outcome is real* (the free mock, the first lesson free). The willingness to spend an evening hunting shows the motivation is there; the product's job is to not waste it. The tension to respect: conversational tutoring is expensive to run and students are price-sensitive, so the AI is a targeted scalpel (only when stuck), not a general chatbot — the structured content does the heavy lifting, which keeps cost down and keeps the value on the thing that is actually ours.
+
 ## 7. Success measures and guardrails
 
 ### North-star outcome
 
 Students improve durable topic mastery and exam readiness.
+
+### The ambition beyond the outcome
+
+The product should be good enough that students *become the person who understands their course* — the identity they post about. The goal is not an app people share; it is the thing that makes someone go "I'm actually good at this now," so the TikTok post writes itself. The shareable unit is the *transformation* (before/after, "this explained in 30 seconds what my textbook couldn't in 3 hours"), not a feature. The test: would a student post about it even if it never asked them to? If yes, the product is real; if it only gets shared when prompted, it is marketing.
 
 ### Product measures
 
@@ -231,7 +237,8 @@ Students improve durable topic mastery and exam readiness.
 - delayed recall accuracy by topic (not only same-session accuracy);
 - weak-topic recovery rate;
 - change in mock score and confidence over time;
-- weekly active learners who complete a meaningful learning action.
+- weekly active learners who complete a meaningful learning action;
+- share-worthy "aha" moments delivered per learner (the notation reveal, the thing that clicks) — a leading indicator of the ambition above, never a vanity metric.
 
 ### Guardrails
 
@@ -303,6 +310,17 @@ Researched October 2026 against Nigerian platforms (uLesson, Myschool, TestDrill
 7. **No prerequisite repair or Post-UTME specificity.** Nobody models dependency chains or per-school screening modes. Own the behind-but-can-catch-up segment and the school-specific screen.
 
 Standing correction: uLesson's own blog endorses "learning styles" — a live example of Gap 0 (myth-based personalization) in our home market.
+
+## 11a. The synthesis gap (university track thesis)
+
+Researched November 2026 from a live study session: a learner trying to revise analogue electronics could not find one textbook that covered the full topic. Theraja covered op-amps but not feedback or single-stage; other books held fragments. The content *exists* — it is scattered across five books, none of which gives one coherent path. The learner spent the evening *stitching*, not *reading*.
+
+This is the gap the university track fills, and it is not an access gap:
+
+1. **Synthesis, not access.** The product is not a bigger library. It is a single synthesised, ordered path where feedback, single-stage, and op-amps sit in one sequence that builds. Nobody has done that synthesis; the market research (MyCampusPal, Campos, StudyLabAI) confirms the young players do past-questions + user uploads + AI generation, not authored structured content. Authored, reviewed, structured content per course is the moat.
+2. **Notation normalisation is a first-class feature.** The same quantity is written `A`, `A_v`, `A_OL` across textbooks; the formulas are identical, the labels are not, and that mismatch alone makes a learner think they are different concepts. Textbooks cannot fix this (each is internally consistent); YouTube will not (each video picks one convention). A structured platform is the only thing that can say "this book writes it A, that one A_v, same quantity" and normalise it. The authoring spec's vocabulary rules extend here: every symbol gets its variants listed on first use.
+3. **Recognition is not understanding.** Static text produces recognition ("I have seen these symbols"); it does not produce understanding ("I can reason with them"). The learner went to a video *after* reading, to convert recognition into understanding. The conversational layer exists for that second pass — diagnosis and adaptation — not as a chatbot bolted onto static content.
+4. **Boredom is a symptom of passivity, not content.** Reading was boring because reading is passive. The fix is not gamification (the BYJU trap); it is active learning — being asked, being made to reason, getting a response. The product should be engineered to deliver "aha" moments (the notation reveal, the thing that clicks), because those are the shareable unit.
 
 ## 12. Standards and exam facts inventory (first instantiation: JAMB)
 
