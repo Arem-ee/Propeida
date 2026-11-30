@@ -364,6 +364,43 @@ A learner on any path must feel they are not alone in Propeida. Leaderboards ans
 - No direct messaging between minors at launch. Any future peer-help surface is moderated, reportable, and off by default.
 - Belonging metrics measure the right thing: return-after-failure rate, repair-attempt rate, and self-reported belonging — never time-spent or tap counts.
 
+## 13a. The growth tree (core mechanic)
+
+The "garden growing" the close-out promises (§14), made visible. Each learner has a tree — named by them — that grows only on genuine mastery events. It is the honest alternative to streaks and XP: growth that cannot be farmed, bought, or faked.
+
+### The tree
+
+- **A real SVG tree, grown in visible stages** — seed → sprout → sapling → young tree → mature → flowering/fruiting. Each stage visibly distinct, never a scale transform. The growth is the reward.
+- **Soil reflects care** — rich dark soil when thriving, dry and cracked when neglected. The soil is the honest feedback layer.
+- **Leaves respond** — full canopy when growing, thinning when neglected, but never fully bare. A real tree neglected loses leaves; it does not die in a week.
+- **Named by the learner** — at planting, renamable later. The name appears on the close-out, the share card, the profile. A named tree is *yours*; it is the emotional hook and the most shareable feature.
+- **A forest, not a single tree** — each subject or course is its own tree. The collection grows into a garden on the profile. This is the long-term retention model (Forest, Study Garden), and the "garden growing" the docs already promise.
+
+### What makes it grow
+
+- **Mastery events only** — the tree grows when a topic is *secured*, a weak one *recovered*, a mock *passed*. Never on logins, never on taps, never on minutes. This is the line the streak apps cross and we do not.
+- **Slow, visible, earned growth** — no fast growth. The tree grows at the pace of real understanding. A tree that shoots up in a day is a lie, the same way a resetting streak is a lie.
+- **The "aha" feeds the tree visibly** — when a confusing idea clicks (the notation reveal, the thing that finally makes sense), the tree responds: a new leaf, a colour shift. The transformation is the shareable unit; the tree is its visual proof.
+
+### Neglect, pests, and recovery
+
+- **Neglect is real and proportional** — sustained absence sets the tree back visibly: leaves thin, soil dries, growth stalls. One missed day is a small stall; a month is a real setback. The decline matches the neglect.
+- **Pests appear from sustained neglect** — not one missed day, but a pattern. They slow growth and thin leaves; they never destroy the trunk or the earned progress.
+- **Pests are cured by the work, never by payment** — a practice session, a review, a secured topic clears them. The cure is always the learning action. Coins never buy growth or cure; that would be pay-to-win and the honesty is gone.
+- **No death spiral** — a neglected tree can always be nursed back. Loss is recoverable; the tree never dies and never resets to zero. You lose ground, never everything, and never faster than you earned it.
+
+### The share card
+
+A named, grown tree with the subject and "secured" is inherently postable: *"My Adesuwa tree is thriving — I finally understand analogue electronics."* That is the TikTok post writing itself. The share is a byproduct of genuine understanding, never a prompt the product asks for.
+
+### Forbidden anti-patterns
+
+- Growth on logins, taps, minutes, or answer volume — the tree responds to mastery, never to activity.
+- Coins or payment that buy growth, cure pests, or skip stages — pay-to-win kills the honesty.
+- A tree that dies, resets to zero, or withers fully — loss is proportional and recoverable, never annihilation.
+- Fast growth — a tree that matures in a day is a lie; slow is the feature.
+- A share button as the growth trigger — the post must be worth making on its own.
+
 ## 14. One complete session
 
 The atomic unit of Propeida. Not a fixed duration — a completable loop with a low floor and no ceiling. **Design target: the core loop feels finished at ~15 minutes** (a queue, a bus ride) and extends naturally to 45+ for whoever stays. That target is an assumption to validate after launch, not a fact; real session lengths tune entry points later.
