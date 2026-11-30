@@ -142,6 +142,8 @@ Everything deliberately postponed, with its unblock condition. Nothing here is f
 - [ ] **Post-UTME target UI**: tables + UNILORIN 2025 row live; student-facing school targeting arrives with the path work.
 - [ ] **Downloads offline packs**: meter + install prompt live; subject packs need a sync design.
 - [ ] **Evaluation cohort runs**: 7/21-day delayed recall study per docs Â§10 (process + instrumentation, not just code).
+- [ ] **Brain gym**: a separate cognitive-training feature, not part of the core learning loop. Needs its own research and design before it is specced. Deferred until the tree + AI + upload are built.
+- [ ] **Nigerian language learning model**: deliberately *not* AI-generated. It has to be real people — recorded, structured, human-produced — because AI language generation will not work for it (pronunciation, tone, cultural context). This is a content-production problem, not an AI problem, and needs its own production plan (speakers, recording, review). Deferred with the reasoning captured so it is not mistaken for an AI feature.
 
 ## Hygiene (done 2026-10-14; keep at zero)
 

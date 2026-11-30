@@ -318,7 +318,14 @@ Storage follows the Supabase private-bucket practice:
 | Access | RLS on `storage.objects` scoping every verb to the first path segment = `auth.uid()`; reads via short-lived `createSignedUrl(path, 300)` |
 | Upload | Signed upload URL for files under 6 MB; resumable TUS for larger; the server writes the `course_documents` row after upload |
 | Signed URLs | Short expiry (minutes); they cannot be revoked individually, so expiry is the control — delete/move the object to cut access early |
-| Limits | Free tier proposed at 50 MB/file, 500 MB total (within Supabase's 50 MB free global ceiling) |
+| Limits | Keep it lean — we are not Google and do not run a data centre. Free tier: 5 MB/file, 20 MB total. Paid: 20 MB/file, 100 MB total. The per-file cap is the real control; total storage per tier is the backstop. A 2,000-page textbook (30–50 MB) is deliberately *not* storable — the AI-reads-aloud and grounded-AI outcomes work from the text the learner supplies, not from a hosted copy. |
+
+**Upload outcomes (the reason to upload, not just store):**
+- **Vault + annotate** — store, organise by course/module, highlight and margin-note PDFs (PDF.js, PDF-space geometry). The table-stakes study layer.
+- **AI reads it aloud** — the learner supplies the text (a chapter, a paper, pasted or a small PDF), the AI generates a narrated walkthrough (Eleven v4 voice), listen on the commute. A first-class outcome, not an afterthought; reuses the voice pipeline. Works from supplied text, not a hosted textbook copy.
+- **AI grounded in *your* material** (the differentiator, v2) — the uploaded material becomes the grounding corpus for the Socratic tutor, so the AI reads *your* lecture, not a generic corpus. This is the version that makes upload Propeida's, not a vault like the others.
+
+**Out-of-university access.** Upload, the tree, and the AI are not gated to university students. A JAMB candidate, a WAEC candidate, a self-learner, a university student — all can upload, grow a tree, talk to the AI. The *experience* is universal; only the *content track* is university-specific. Shareable products must accommodate more people, not fewer.
 
 ### 12.5 Progress and events
 
