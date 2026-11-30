@@ -210,6 +210,39 @@ AI is a paid enhancement layered over reviewed content. It does not establish th
 
 No open-ended “ask anything” chatbot is a launch requirement. AI receives the reviewed item, answer key, explanation, and misconception tag; it is instructed to stay grounded in those inputs and use a short output limit.
 
+### The Socratic contract (the core behaviour)
+
+The AI is a Socratic sparring partner, not an answer machine. Research is decisive: the more helpful the AI, the more it erodes learning (the "Effortless Trap" / "Safety Gap"); Socratic tutoring that withholds the answer resolves 64% of errors *through dialogue* and scores 0.24 SD higher than explanations, while personalised explanations beat generic ones by nothing. The value is the learner correcting the error *themselves*.
+
+- **Withhold the answer.** For conceptual or diagnostic questions, the AI switches to Socratic mode: it asks for the learner's own reasoning first, then offers a hint, and only reveals a fuller answer if the learner is still stuck. Pure factual lookups may be answered directly.
+- **The help ladder is a contract.** Help is discretised H0–H7 (H0 acknowledge → H7 full solution). A non-LLM policy core, reading only trusted mastery state, sets a per-turn ceiling: lower mastery raises the ceiling (more scaffolding), higher mastery lowers it (forced productive struggle). This is what makes withholding *reliable* instead of a prompt a frustrated learner can talk the AI out of.
+- **Adaptive strictness (the Socratic Gap).** Absolute beginners can be overwhelmed by indirect prompts; the AI scales Socratic intensity to the learner's level so it never overwhelms, and gives more scaffolding to the weak.
+- **Explain like a human, not a book.** Analogy first (daily logic), then the formal version, with pauses to confirm engagement ("does that land? want me to go again?"). The conversation has rhythm, not a wall of text.
+
+### The three modes (customisable, context-sensitive)
+
+The learner owns the experience; the AI reads the room. Research: personality sliders build autonomy and trust, and users want presets as starting points, then fine-tune.
+
+- **Brainstorm mode** — a calm partner for "exam tomorrow, help me think." Throws ideas, challenges weak ones gently. No crash-out. Always available, especially in genuine distress.
+- **Crash-out mode** (the shareable register) — the witty strict character. A wrong answer earns a playful "crash out": *"Is this how you intend to pass your exams? I don't think people pass exams by picking this answer for this kind of question."* Opt-in, mid-semester, recordable. The crash-out is about the *logic*, never the *person*.
+- **Tree-growing mode** — the default daily loop; the AI is the calm companion while the growth tree (§13a) responds to mastery.
+
+### The dials and presets
+
+- **Strictness dial** (gentle → drill-sergeant) — crash-out intensity.
+- **Personality presets** — 4–5 named characters (the calm mentor, the hype coach, the witty strict one, the drill sergeant) as starting points, fine-tunable.
+- **Mode switch** — brainstorm / crash-out / tree-growing, context-sensitive, never forced.
+- **Memory scope** — the AI remembers level, weak topics, misconceptions, and adapts strictness; memory is scoped and revocable, never governing unrelated topics.
+
+### Governance (the non-negotiable floor)
+
+- **Tone ≠ truth.** Customisation adjusts *tone* (warmth, humour, formality); it never weakens truthfulness, uncertainty marking, source discipline, or refusal. A fun persona cannot disable constructive critique. Research: warmth alone raises sycophancy ~40% and makes models reinforce wrong beliefs.
+- **Anti-sycophancy is mode-invariant.** The AI never just agrees; every personality challenges weak reasoning. This is the line between Propeida and a people-pleasing chatbot. Non-negotiable, in every mode.
+- **The crash-out is about the logic, never the person.** Witty strictness ≠ making the learner feel small. Strict about the answer, warm about the learner.
+- **The crash-out is earned, never faked.** It fires on a real wrong answer, never staged for content. The shareable post writes itself because the moment is real.
+- **Vulnerable learners get warmth.** The AI reads distress and softens; crash-out is off by default for a learner who is struggling or vulnerable. The research is explicit that vulnerable users seek warmth.
+- **The shareable moment is the Socratic dialogue itself** — "the AI refused to give me the answer and made me defend my logic until it clicked" is the TikTok post. The refusal is the feature people post about.
+
 ## 6. Monetisation
 
 | Free | Paid learning plan | AI add-on / included premium tier |
