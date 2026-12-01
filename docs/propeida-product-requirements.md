@@ -426,6 +426,16 @@ The "garden growing" the close-out promises (§14), made visible. Each learner h
 
 A named, grown tree with the subject and "secured" is inherently postable: *"My Adesuwa tree is thriving — I finally understand analogue electronics."* That is the TikTok post writing itself. The share is a byproduct of genuine understanding, never a prompt the product asks for.
 
+### The story reward (recitation as a reward, not a mode)
+
+The warm AI reading a story aloud is a **reward tied to the tree**, never a standalone mode. It serves the promise (you earned it) without becoming an audiobook app.
+
+- **Earned, not free** — a learner who secures a topic (or reaches a growth milestone) unlocks a short story the AI reads to them, warmly, with character pacing and voice (Eleven v4). The reward is the delight; the tree is the gate.
+- **Public-domain or original only** — no copyrighted novels, no licensing deals. Short public-domain tales or original Propeida stories. This keeps it out of the audiobook-licensing business and the legal lane.
+- **Short and framed as delight** — a few minutes, a warm reading, a moment of rest. Never a content library, never a mode you browse.
+- **Shareable without being the product** — a warm reading is postable, but the post is about the *moment* (the reward for understanding), not about Propeida being an audiobook app.
+- **Reuses the voice pipeline** — the same Eleven v4 voice the AI tutor uses; no new infrastructure.
+
 ### Forbidden anti-patterns
 
 - Growth on logins, taps, minutes, or answer volume — the tree responds to mastery, never to activity.
@@ -433,6 +443,7 @@ A named, grown tree with the subject and "secured" is inherently postable: *"My 
 - A tree that dies, resets to zero, or withers fully — loss is proportional and recoverable, never annihilation.
 - Fast growth — a tree that matures in a day is a lie; slow is the feature.
 - A share button as the growth trigger — the post must be worth making on its own.
+- Recitation as a standalone mode or a browsable library — it is a reward, never a product lane; no copyrighted content, no licensing.
 
 ## 14. One complete session
 
