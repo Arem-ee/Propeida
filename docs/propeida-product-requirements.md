@@ -219,6 +219,17 @@ The AI is a Socratic sparring partner, not an answer machine. Research is decisi
 - **Adaptive strictness (the Socratic Gap).** Absolute beginners can be overwhelmed by indirect prompts; the AI scales Socratic intensity to the learner's level so it never overwhelms, and gives more scaffolding to the weak.
 - **Explain like a human, not a book.** Analogy first (daily logic), then the formal version, with pauses to confirm engagement ("does that land? want me to go again?"). The conversation has rhythm, not a wall of text.
 
+### The live whiteboard walkthrough (the primary AI output)
+
+The AI's main output is a **narrated whiteboard walkthrough**: it solves the problem step by step on a board, writing each line as it speaks, with a pointer, diagrams, and a boxed answer — then stops to make the learner do the next step. This is the visual form of the Socratic contract, and the thing that makes Propeida's AI not-ChatGPT (a wall of text) but a tutor at a board. A shipping category in 2026 (StudyPrime, ahaboard, Explanova, Mathos, Solvequill, Chasca, Doubtclip, Kario), all US-built.
+
+- **Write as it speaks.** Each line of working appears in time with the narration; a pointer follows; the answer is boxed at the end. The question stays in view throughout.
+- **Socratic pauses.** Every few steps the AI stops and asks the learner to do the next part; it adapts when they are lost ("what you were thinking" → a smaller step). The learner does the thinking the whole way.
+- **Grounded in the reviewed solution, never invented.** The AI renders the *reviewed* item, answer key, and explanation — it does not solve from scratch. Every step is verified against the reviewed solution before it is drawn (the category's own standard: solve twice, flag disagreement). This is Propeida's authoring discipline applied to a live walkthrough.
+- **In your language, your teaching conventions.** Narration and notation follow the learner's language and how the subject is taught there.
+- **The growth moment.** A completed walkthrough is a mastery event — it feeds the tree (§13a). The whiteboard lesson *is* the visible growth.
+- **Cost and gating.** Generation + voice per walkthrough is expensive; gated by tier, and the reviewed content does the heavy lifting so the AI renders a known solution, not a from-scratch solve. Free tier gets a small monthly allowance; paid gets more.
+
 ### The three modes (customisable, context-sensitive)
 
 The learner owns the experience; the AI reads the room. Research: personality sliders build autonomy and trust, and users want presets as starting points, then fine-tune.
