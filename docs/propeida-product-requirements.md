@@ -456,6 +456,40 @@ The warm AI reading a story aloud is a **reward tied to the tree**, never a stan
 - A share button as the growth trigger — the post must be worth making on its own.
 - Recitation as a standalone mode or a browsable library — it is a reward, never a product lane; no copyrighted content, no licensing.
 
+## 13b. The six learning-science features
+
+Six features the research supports that Propeida does not yet have. All reuse the AI layer + the reviewed content + the data already stored (misconceptions, repair notes, review queue, mastery history); none is a new infrastructure lane.
+
+### 1. Explain-it-back (the Feynman check, with AI feedback)
+After a lesson or a wrong answer, the learner explains the idea in their own words (typed or spoken); the AI reads it and says what they got right, what they missed, and where the gap is. Self-explanation with feedback is the strongest gap-finder between recognising an idea and understanding it. The current reflection box is free-text with no feedback; this is its highest-value upgrade.
+- **Lives in:** Learn (after a lesson) and Practice (after a wrong answer).
+- **Edge cases:** "I don't know" → the AI scaffolds, doesn't fail them; copying the book → the AI asks them to rephrase; the spoken version → voice in, voice back.
+
+### 2. Brain dump / blurting recall
+A dedicated mode: "write everything you remember about this topic, no notes" — then check against the source and see what was missed. Pure retrieval practice, the one method most learners don't do by default.
+- **Lives in:** Practice (a brain-dump mode alongside questions) and Progress (review).
+- **Edge cases:** the blank page → a starting-prompt nudge; the perfect dump → the AI confirms, doesn't invent gaps; the half-remembered → the AI points to the exact missing piece.
+
+### 3. The error log (mistake notebook)
+A persistent, per-learner surface: every wrong answer, the misconception, the repair, the re-test date, and whether it has since been got right. The data exists (misconceptions, repair notes, re-test scheduling); the view does not.
+- **Lives in:** Progress (a section) and linked from Practice feedback.
+- **Edge cases:** the repeated mistake → the log surfaces the pattern; the cleared one → the log shows the repair held; the volume → grouped by subject, not a wall.
+
+### 4. The "I don't understand" re-explain button
+A tap on any step that re-explains it *more simply* — a different route into the same idea, not the answer. Genuine confusion isn't useful struggle; it just blocks. The button clears confusion without handing a shortcut to mastery.
+- **Lives in:** Learn (whiteboard walkthrough) and Practice (Socratic steps).
+- **Edge cases:** repeated taps → the AI tries a *different* analogy each time, not the same words slower; tapping to avoid thinking → a gentle "try once more first" nudge, not a block.
+
+### 5. The "just answer" bypass (consented)
+For the stuck learner who wants the answer now: a "just answer" option that reveals the solution, with a one-line note that it costs retention. The Socratic contract is right, but forcing struggle on someone genuinely stuck is cruel; a consented bypass respects autonomy.
+- **Lives in:** Practice and Learn.
+- **Edge cases:** the learner who always taps it → the AI notes the pattern, doesn't shame; the one who taps it once then does the next unaided → the tree still grows.
+
+### 6. The growth report (what you actually kept)
+A monthly retrospective: what was secured, what faded and came back, what is still shaky — shown as delayed-recall evidence, not activity. Progress rings show current state; this shows the *retrospective* "what stuck this month."
+- **Lives in:** Progress.
+- **Edge cases:** a bad month → honest, not shaming ("these came back, these are next"); a great month → celebrates, feeds the tree.
+
 ## 14. One complete session
 
 The atomic unit of Propeida. Not a fixed duration — a completable loop with a low floor and no ceiling. **Design target: the core loop feels finished at ~15 minutes** (a queue, a bus ride) and extends naturally to 45+ for whoever stays. That target is an assumption to validate after launch, not a fact; real session lengths tune entry points later.
