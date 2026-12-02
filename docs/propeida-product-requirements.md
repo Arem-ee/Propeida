@@ -254,6 +254,40 @@ The learner owns the experience; the AI reads the room. Research: personality sl
 - **Vulnerable learners get warmth.** The AI reads distress and softens; crash-out is off by default for a learner who is struggling or vulnerable. The research is explicit that vulnerable users seek warmth.
 - **The shareable moment is the Socratic dialogue itself** — "the AI refused to give me the answer and made me defend my logic until it clicked" is the TikTok post. The refusal is the feature people post about.
 
+### The six AI research features (the next layer)
+
+Six AI behaviours the 2026 research supports that are not yet specced. All reuse the whiteboard walkthrough + the reviewed content + the mastery state; none is a new infrastructure lane.
+
+**1. The answer-first checkpoint (consented diagnostic peek).**
+The AITutor field study found students *deliberately* read the final answer first to calibrate whether their error is conceptual or arithmetic ("if it matches, I read the steps"). The Socratic contract withholds the answer, but a *consented* answer-first peek is a rational self-regulation strategy, not cheating. The AI shows the answer, then asks: "was your error the setup or the arithmetic?" — turning the peek into a diagnostic, not a shortcut.
+- **Lives in:** Practice and Learn.
+- **Edge cases:** the learner who always peeks → the AI notes the pattern, doesn't shame; the one who peeks then re-derives → the tree still grows.
+
+**2. Step-linked visual grounding (the split-attention fix).**
+AITutor synchronises text steps with diagrams: as the learner scrolls the working, the corresponding angle, line, or point highlights in sync. The whiteboard walkthrough draws step by step but does not *link* the narration to a persistent diagram that highlights in time. The research (Mayer & Moreno) says this reduces split-attention — a real gap.
+- **Lives in:** Learn (whiteboard walkthrough).
+- **Edge cases:** the diagram-free step (no highlight, no gap); the complex figure (highlight the relevant part only, not the whole).
+
+**3. The contextual follow-up dock (local reasoning repair).**
+The field study's strongest engagement finding: students don't want open-ended chat, they want *localised* follow-ups at the exact step they're stuck ("key points," "another way"). Only 10% entered follow-up, but 100% who did completed successfully. The "I don't understand" button is specced; the *dock* of suggested contextual prompts at the point of confusion is not.
+- **Lives in:** Learn and Practice.
+- **Edge cases:** the learner who ignores the dock → no block; the one who taps a suggestion → a local answer, not a new chat.
+
+**4. The delayed review loop (variant problems + wrong-book).**
+AITutor packages each solved problem into variant transfer problems ("same idea, different numbers, try it unaided") and a wrong-book review view for spaced weekend retrieval. The error log is specced; the *variant-problem* generation is not — it's the transfer test that proves the skill is yours.
+- **Lives in:** Practice and Progress.
+- **Edge cases:** the learner who gets the variant right → the log shows the repair held; the one who fails it → the topic re-enters the review queue.
+
+**5. The simulated-learner harness (the meta-feature).**
+The CITS survey: persona-aware LLM students that mimic knowledge gaps let you *test* tutor policies at scale without human subjects. The governance floor is specced; the *verification* is not — a harness that runs scripted personas through the help ladder and flags over-help (the "measure, diagnose, fix" loop).
+- **Lives in:** Internal tooling, not learner-facing.
+- **Edge cases:** the persona that always accepts the answer (flags the AI for over-help); the one that keeps asking (flags the AI for never withholding).
+
+**6. Modality agency (voice is a choice, not a default).**
+The modality studies are decisive: students *prefer text*, switch to it from audio, and perform *worse* on video — but *agency* over modality increases engagement and accuracy. Voice is specced as the primary output; the gap is the *choice* — the learner picks text or voice per session, and video is never forced.
+- **Lives in:** Every AI surface.
+- **Edge cases:** the learner who always picks text → no penalty; the one who switches mid-session → the AI carries on in the new modality without losing place.
+
 ## 6. Monetisation
 
 | Free | Paid learning plan | AI add-on / included premium tier |
