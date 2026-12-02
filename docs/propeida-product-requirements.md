@@ -551,3 +551,55 @@ The close-out (the hobby mechanic)
 ```
 
 Rules: every session must be able to end with something secured; the close-out always states what was proven and when it returns; nothing in the session displays total remaining scope. Presence signals (§13.1) may appear at open and close — never as interruption mid-lesson.
+
+## 15. Research accounted for (the full sweep, Dec 2026)
+
+Every dimension researched before building proceeds. Each line is a constraint the build must respect, not a feature to add.
+
+### 15.1 Market and context (Africa / Nigeria)
+- African EdTech ~$7.3B (2025) → ~$19B (2034), 11–15% CAGR; Nigeria is ~20% of the African e-learning market and the fastest-scaling national market (220M+ population, median age 19.7, 60%+ under 25).
+- Nigeria internet penetration ~47.5% (116M users, late 2026); smartphone ~40.6% of adults, 55% basic phones — the market is **mobile-first, data-rationed, and often 2G/3G**. The product must assume a mid-range Android phone on a metered bundle, not a laptop on fibre.
+- Nigeria National EdTech Strategy (2026–2030) is pushing national digital-learning infrastructure, LMS in 30,000 secondary schools, and 200 certified EdTech solutions — a tailwind, and a signal that **interoperability and data honesty** matter.
+
+### 15.2 Offline-first and low-bandwidth (non-negotiable)
+- Design every flow assuming connectivity is unreliable. PWA + service worker, cache-first for static content, network-first for fresh content, **delta sync** (only changed records), visible sync status (a learner who can't tell their work saved won't trust the app).
+- The Efiwe/Afronet Nigerian pilots: the #1 failure was **first-run sequencing** — connectivity dropped before the minimum offline payload cached. Ship the minimum viable offline payload first, cache the rest on demand.
+- localStorage is a trap (≤5MB, synchronous, blocks the main thread on low-end devices) — use IndexedDB. A storage-quota write failure must never silently halt the render (the Efiwe "blank page" bug).
+- Score assessments **locally** the moment they're done, queue for upload; never require a connection to grade. Compress assets aggressively; a typical session should be ~2MB online, 0MB offline after sync.
+- SMS/WhatsApp/Telegram are real channels in this market (Efiwe Zero, PadhAI) — the product should at least degrade gracefully to them, not assume a browser.
+
+### 15.3 Accessibility and inclusion (WCAG 2.1/2.2 AA is the floor)
+- 4.5:1 text contrast (3:1 large), never colour alone to convey meaning (the mastery ring already pairs colour with a label — keep it), resize to 200% without loss, reflow at 320px, captions on audio/video, no autoplay, alt text, logical heading order.
+- Cognitive/learning disabilities (dyslexia, ADHD, autism): clear structure, consistent labels, predictable navigation, short blocks with illustrations, no blinking/flickering, error-tolerant forms. The "structural anxiety" tax — a learner decoding the interface has less capacity for the content — is the design north star.
+- The tree, the AI voice, the crash-out must all have accessible alternatives (text, captions, a gentle mode). Voice is never the only channel.
+
+### 15.4 Academic integrity and AI assessment
+- The research is decisive: **AI detection/proctoring is decision *support*, never automated adjudication** — false positives, bias against non-native English and neurodivergent learners, privacy intrusion. Propeida's mocks are practice, not high-stakes certification, so the answer is **honest design, not surveillance**: no proctoring, no AI-detection, no biometric monitoring.
+- The integrity win is **assessment redesign that makes learning visible** (the whiteboard walkthrough, explain-it-back, the error log) — not catching cheating. The Socratic contract + reviewed content is the integrity story.
+- Consent and transparency: the learner always knows when AI shaped a response and can contest it.
+
+### 15.5 Learning science (the core, already largely specced)
+- Retrieval practice (g=0.37), spacing (g=0.20, optimal ISI/RI ≥0.10 <1), interleaving (g=0.40) — all already in the product (warm-up retrieval, FSRS, mixed practice). Keep them.
+- Self-explanation with feedback is the strongest gap-finder (§13b #1) — the highest-value AI use.
+- Desirable difficulties: the struggle is the point, but genuine confusion is not useful struggle — the "I don't understand" re-explain button clears it without a shortcut.
+- Worked examples first, then fade (scaffolding), pictures with words (the whiteboard), feedback on the task not the person.
+
+### 15.6 AI modality and personality (the research is nuanced)
+- **Structure matters more than modality** (the MBA field experiment: structure +6.63 points, modality ~0). A more humanlike AI is not automatically more educational — the Socratic structure is the value, not the voice.
+- **Modality agency**: students prefer text, perform worse on video, but *choice* increases engagement and accuracy. Offer voice, default to text, never force video, let the learner switch mid-session.
+- **Persona customization builds trust but can shift truthfulness** (the Alignment Floor: warmth +40% sycophancy on weakly-aligned models). Tone is customisable, truth is not — the governance floor (§5) is the guardrail.
+- Voice cost is real (Eleven v4 ~2.8× text) — the scalpel principle holds: voice when it earns its keep, text by default.
+
+### 15.7 Payments and monetisation (Nigeria)
+- Mobile money, USSD, bank transfer, and card are the real rails; per-lesson micropayments and data-rationed users mean the free tier must be genuinely useful and the paid tier must prove value fast.
+- The Nigerian payment principle (§6) holds: pay for outcomes, not access; the free mock + first lesson free is the proof.
+
+### 15.8 Content authoring at scale
+- The university catalogue is a content-production problem (PathBuilder's "AI proposes, a human commits"): draft → review → published, bulk import, snapshot versioning, reuse of reviewed blocks. The authoring gate is the quality story.
+
+### 15.9 What this means for the build
+- **Offline-first, mobile-first, data-lean** is the architecture, not a feature.
+- **Structure over modality**: the Socratic whiteboard walkthrough is the value; voice is an option, text the default.
+- **Integrity by design, not surveillance**: no proctoring; the whiteboard + explain-it-back + error log are the integrity.
+- **Accessibility is the floor** (WCAG AA), the tree/AI/crash-out all need accessible alternatives.
+- **The AI is a scalpel** (cost + price sensitivity), grounded in reviewed content, tone customisable, truth not.
