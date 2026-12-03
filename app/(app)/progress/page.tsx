@@ -129,7 +129,8 @@ export default async function ProgressPage({
   // accuracy series or the activity series.
   const [activity, accuracy, streak] = await Promise.all([
     user ? getProgressActivity(supabase, user.id) : Promise.resolve({ days: [], due: 0 }),
-    view === 'recall' && user ? getAccuracySeries(supabase, user.id) : Promise.resolve([]),
+    // All three panels are rendered once now, so every tab needs its data.
+    user ? getAccuracySeries(supabase, user.id) : Promise.resolve([]),
     user ? fetchCurrentStreak(supabase, user.id) : Promise.resolve(null),
   ])
 
@@ -210,184 +211,177 @@ export default async function ProgressPage({
   return (
     <div className="mx-auto max-w-2xl">
       {header}
-      <ProgressTabs view={view} />
-
-      <div
-        role="tabpanel"
-        id={`panel-${view}`}
-        aria-labelledby={`tab-${view}`}
-        tabIndex={0}
-        className="pt-5"
-      >
-        {view === 'overview' && (
-          <div className="space-y-5">
-            <div className="flex items-center gap-3 rounded-3xl border border-blue-100 bg-white p-4">
-              <Target className="h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
-              <div className="min-w-0">
-                <p className="text-sm font-extrabold text-black">
-                  {activity.due > 0
-                    ? `${activity.due} review${activity.due === 1 ? '' : 's'} waiting`
-                    : 'Nothing due right now'}
-                </p>
-                <p className="mt-0.5 text-xs font-semibold text-ink-soft">
-                  {nextDue
-                    ? isReviewDue(nextDue) ? 'Review ready now' : `Next review ${formatDay(nextDue)}`
-                    : 'No practice due yet'}
-                  {streak !== null ? ` · ${streak} day${streak === 1 ? '' : 's'} streak` : ''}
-                </p>
+      <ProgressTabs
+        view={view}
+        panels={{
+          overview: (
+            <div className="space-y-5">
+              <div className="flex items-center gap-3 rounded-3xl border border-blue-100 bg-white p-4">
+                <Target className="h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-sm font-extrabold text-black">
+                    {activity.due > 0
+                      ? `${activity.due} review${activity.due === 1 ? '' : 's'} waiting`
+                      : 'Nothing due right now'}
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-ink-soft">
+                    {nextDue
+                      ? isReviewDue(nextDue) ? 'Review ready now' : `Next review ${formatDay(nextDue)}`
+                      : 'No practice due yet'}
+                    {streak !== null ? ` · ${streak} day${streak === 1 ? '' : 's'} streak` : ''}
+                  </p>
+                </div>
               </div>
-            </div>
-
-            <div>
-              <p className="mb-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
-                Your subjects
-              </p>
-              <p className="mb-3 text-[11px] font-semibold text-gray-500">
-                The number is how accurate your answers have been so far, not how much of the subject you have covered.
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {rows.map((s, idx) => {
-                  const style = STATUS_CARD[s.status] ?? STATUS_CARD['not-started']!
-                  const reviewAt = nextReviews[s.subjectId] ?? null
-                  const shortCopy =
-                    s.status === 'not-started'
-                      ? s.hasContent ? 'Not started' : 'Coming soon'
-                      : dueCopy(reviewAt)
-                  return (
-                    <div key={s.subjectId} className={`rounded-3xl border-2 p-5 animate-fade-up ${style.border}`} style={{ animationDelay: `${Math.min(8, idx) * 40}ms` }}>
-                      <div className="flex items-center gap-4">
-                        <MasteryRing score={s.score} />
-                        <div className="min-w-0 flex-1">
-                          <span className="block truncate font-display text-xl font-medium text-black">{s.subjectName}</span>
-                          <p className="mt-1.5 text-xs font-bold text-ink-soft">{shortCopy}</p>
+  
+              <div>
+                <p className="mb-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+                  Your subjects
+                </p>
+                <p className="mb-3 text-[11px] font-semibold text-gray-500">
+                  The number is how accurate your answers have been so far, not how much of the subject you have covered.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {rows.map((s, idx) => {
+                    const style = STATUS_CARD[s.status] ?? STATUS_CARD['not-started']!
+                    const reviewAt = nextReviews[s.subjectId] ?? null
+                    const shortCopy =
+                      s.status === 'not-started'
+                        ? s.hasContent ? 'Not started' : 'Coming soon'
+                        : dueCopy(reviewAt)
+                    return (
+                      <div key={s.subjectId} className={`rounded-3xl border-2 p-5 animate-fade-up ${style.border}`} style={{ animationDelay: `${Math.min(8, idx) * 40}ms` }}>
+                        <div className="flex items-center gap-4">
+                          <MasteryRing score={s.score} />
+                          <div className="min-w-0 flex-1">
+                            <span className="block truncate font-display text-xl font-medium text-black">{s.subjectName}</span>
+                            <p className="mt-1.5 text-xs font-bold text-ink-soft">{shortCopy}</p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  )
-                })}
+                    )
+                  })}
+                </div>
               </div>
             </div>
-          </div>
-        )}
-
-        {view === 'recall' && (
-          <div className="space-y-5">
-            <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-5">
-              <p className="text-sm font-extrabold text-amber-900">What this tab can and cannot tell you</p>
-              <p className="mt-1.5 text-[13px] font-semibold leading-relaxed text-amber-900">
-                It shows the accuracy recorded in your finished practice and mocks, and how many reviews are waiting. It does not measure true retention, because we do not yet track which answers were scheduled reviews. Treat it as a record of practice, not a grade.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="rounded-3xl border border-blue-100 bg-white p-5">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Reviews waiting</p>
-                <p className="mt-1 font-display text-3xl font-semibold text-black">{activity.due}</p>
-                <p className="mt-1 text-xs font-semibold text-ink-soft">
-                  {activity.due > 0 ? 'A short practice brings these back' : 'Your review queue is clear'}
+          ),
+          recall: (
+            <div className="space-y-5">
+              <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-5">
+                <p className="text-sm font-extrabold text-amber-900">What this tab can and cannot tell you</p>
+                <p className="mt-1.5 text-[13px] font-semibold leading-relaxed text-amber-900">
+                  It shows the accuracy recorded in your finished practice and mocks, and how many reviews are waiting. It does not measure true retention, because we do not yet track which answers were scheduled reviews. Treat it as a record of practice, not a grade.
                 </p>
               </div>
-              <div className="rounded-3xl border border-blue-100 bg-white p-5">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Recent accuracy</p>
-                <p className="mt-1 font-display text-3xl font-semibold text-black">
-                  {accuracy.length > 0
-                    ? `${Math.round((accuracy.reduce((sum, item) => sum + item.accuracy, 0) / accuracy.length) * 100)}%`
-                    : 'No data yet'}
-                </p>
-                <p className="mt-1 text-xs font-semibold text-ink-soft">
-                  {accuracy.length > 0 ? `Across your last ${accuracy.length} finished sessions` : 'Finish a practice to see this'}
-                </p>
+  
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-3xl border border-blue-100 bg-white p-5">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Reviews waiting</p>
+                  <p className="mt-1 font-display text-3xl font-semibold text-black">{activity.due}</p>
+                  <p className="mt-1 text-xs font-semibold text-ink-soft">
+                    {activity.due > 0 ? 'A short practice brings these back' : 'Your review queue is clear'}
+                  </p>
+                </div>
+                <div className="rounded-3xl border border-blue-100 bg-white p-5">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Recent accuracy</p>
+                  <p className="mt-1 font-display text-3xl font-semibold text-black">
+                    {accuracy.length > 0
+                      ? `${Math.round((accuracy.reduce((sum, item) => sum + item.accuracy, 0) / accuracy.length) * 100)}%`
+                      : 'No data yet'}
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-ink-soft">
+                    {accuracy.length > 0 ? `Across your last ${accuracy.length} finished sessions` : 'Finish a practice to see this'}
+                  </p>
+                </div>
               </div>
+  
+              {accuracy.length > 0 && (
+                <div className="rounded-3xl border border-blue-100 bg-white p-5">
+                  <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+                    Accuracy by session
+                  </p>
+                  <div className="space-y-2.5">
+                    {accuracy.slice(0, 10).map((point) => (
+                      <div key={point.id} className="flex items-center gap-3">
+                        <span className="w-20 shrink-0 truncate text-xs font-bold text-ink-soft">
+                          {formatDay(point.completedAt)}
+                        </span>
+                        <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-gray-100">
+                          <span
+                            className="block h-full rounded-full bg-blue-500"
+                            style={{ width: `${Math.min(100, Math.max(0, point.accuracy * 100))}%` }}
+                          />
+                        </span>
+                        <span className="w-10 shrink-0 text-right text-xs font-extrabold text-black">
+                          {Math.round(point.accuracy * 100)}%
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-
-            {accuracy.length > 0 && (
+          ),
+          history: (
+            <div className="space-y-5">
               <div className="rounded-3xl border border-blue-100 bg-white p-5">
-                <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
-                  Accuracy by session
+                <p className="mb-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+                  Last 30 days
                 </p>
-                <div className="space-y-2.5">
-                  {accuracy.slice(0, 10).map((point) => (
-                    <div key={point.id} className="flex items-center gap-3">
-                      <span className="w-20 shrink-0 truncate text-xs font-bold text-ink-soft">
-                        {formatDay(point.completedAt)}
-                      </span>
-                      <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-gray-100">
-                        <span
-                          className="block h-full rounded-full bg-blue-500"
-                          style={{ width: `${Math.min(100, Math.max(0, point.accuracy * 100))}%` }}
-                        />
-                      </span>
-                      <span className="w-10 shrink-0 text-right text-xs font-extrabold text-black">
-                        {Math.round(point.accuracy * 100)}%
-                      </span>
-                    </div>
+                <p className="mb-4 text-[13px] font-semibold leading-relaxed text-ink-soft">
+                  One block is a day with a finished session, lesson check, reflection or daily question.
+                  {peakDay.count > 0 ? ` Your busiest day was ${formatDay(peakDay.day)} with ${peakDay.count}.` : ''}
+                </p>
+                <div className="flex flex-wrap gap-1.5" role="img" aria-label={`Learning activity over 30 days. ${activity.days.filter((d) => d.count > 0).length} days had activity.`}>
+                  {activity.days.map((day) => (
+                    <span
+                      key={day.day}
+                      title={`${formatDay(day.day)}: ${day.count}`}
+                      className={`h-6 w-6 rounded-md ${
+                        day.count === 0
+                          ? 'bg-gray-100'
+                          : day.count < 3
+                            ? 'bg-blue-200'
+                            : day.count < 8
+                              ? 'bg-blue-400'
+                              : 'bg-blue-700'
+                      }`}
+                    />
                   ))}
                 </div>
               </div>
-            )}
-          </div>
-        )}
-
-        {view === 'history' && (
-          <div className="space-y-5">
-            <div className="rounded-3xl border border-blue-100 bg-white p-5">
-              <p className="mb-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
-                Last 30 days
-              </p>
-              <p className="mb-4 text-[13px] font-semibold leading-relaxed text-ink-soft">
-                One block is a day with a finished session, lesson check, reflection or daily question.
-                {peakDay.count > 0 ? ` Your busiest day was ${formatDay(peakDay.day)} with ${peakDay.count}.` : ''}
-              </p>
-              <div className="flex flex-wrap gap-1.5" role="img" aria-label={`Learning activity over 30 days. ${activity.days.filter((d) => d.count > 0).length} days had activity.`}>
-                {activity.days.map((day) => (
-                  <span
-                    key={day.day}
-                    title={`${formatDay(day.day)}: ${day.count}`}
-                    className={`h-6 w-6 rounded-md ${
-                      day.count === 0
-                        ? 'bg-gray-100'
-                        : day.count < 3
-                          ? 'bg-blue-200'
-                          : day.count < 8
-                            ? 'bg-blue-400'
-                            : 'bg-blue-700'
-                    }`}
-                  />
-                ))}
+  
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <History className="h-4 w-4 text-gray-500" />
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+                    Past practice
+                  </p>
+                </div>
+                {history.length === 0 ? (
+                  <p className="rounded-3xl border border-blue-100/70 bg-white px-5 py-4 text-sm font-semibold text-ink-soft">
+                    You have not finished any practice yet, so your history will appear here
+                  </p>
+                ) : (
+                  <>
+                    <PracticeHistory items={history} limit={isPro ? 20 : 5} />
+                    {history.length > (isPro ? 20 : 5) && (
+                      <p className="mt-3 text-xs font-semibold text-gray-500">
+                        {isPro
+                          ? 'You see your last 20 here'
+                          : 'Free shows 5 past practice here, and Pro shows 20'}
+                      </p>
+                    )}
+                  </>
+                )}
               </div>
             </div>
+          ),
+        }}
+      />
 
-            <div>
-              <div className="mb-3 flex items-center gap-2">
-                <History className="h-4 w-4 text-gray-500" />
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
-                  Past practice
-                </p>
-              </div>
-              {history.length === 0 ? (
-                <p className="rounded-3xl border border-blue-100/70 bg-white px-5 py-4 text-sm font-semibold text-ink-soft">
-                  You have not finished any practice yet, so your history will appear here
-                </p>
-              ) : (
-                <>
-                  <PracticeHistory items={history} limit={isPro ? 20 : 5} />
-                  {history.length > (isPro ? 20 : 5) && (
-                    <p className="mt-3 text-xs font-semibold text-gray-500">
-                      {isPro
-                        ? 'You see your last 20 here'
-                        : 'Free shows 5 past practice here, and Pro shows 20'}
-                    </p>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
-        )}
-
-        <div className="mt-6 rounded-3xl bg-ink text-white p-5 sm:p-6 flex items-center gap-2 text-xs font-bold text-gray-500">
-          <CircleDashed className="h-4 w-4 shrink-0 text-gray-500" />
-          When you pause, your progress stays saved and you can pick up where you left off
-        </div>
+      <div className="mt-6 rounded-3xl bg-ink text-white p-5 sm:p-6 flex items-center gap-2 text-xs font-bold text-gray-500">
+        <CircleDashed className="h-4 w-4 shrink-0 text-gray-500" />
+        When you pause, your progress stays saved and you can pick up where you left off
       </div>
     </div>
   )
