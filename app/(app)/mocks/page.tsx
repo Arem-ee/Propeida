@@ -51,7 +51,7 @@ export default async function MocksPage() {
   const liveOrUpcoming = mockEvents.filter((e) => new Date(e.ends_at).getTime() >= Date.now())
 
   const [examsRes, subjectsRes, examSubjectsRes, weightingRes, publishedCounts] = await Promise.all([
-    supabase.from('exams').select('id, name, slug').order('name'),
+    supabase.from('exams').select('id, name, slug').eq('available', true).order('name'),
     supabase.from('subjects').select('id, name, slug').order('name'),
     supabase.from('exam_subjects').select('exam_id, subject_id'),
     supabase.from('app_config').select('value').eq('key', 'subject_weighting').maybeSingle(),

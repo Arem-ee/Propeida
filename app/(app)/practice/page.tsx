@@ -29,7 +29,7 @@ export default async function PracticePage() {
   const supabase = await createClient()
 
   const [examsRes, subjectsRes, examSubjectsRes, userRes, publishedExamIds, topicsRes] = await Promise.all([
-    supabase.from('exams').select('id, name, slug, subject_selection_mode, school_id').order('name'),
+    supabase.from('exams').select('id, name, slug, subject_selection_mode, school_id').eq('available', true).order('name'),
     supabase.from('subjects').select('id, name, slug').order('name'),
     supabase.from('exam_subjects').select('exam_id, subject_id'),
     supabase.auth.getUser(),

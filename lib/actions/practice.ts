@@ -197,6 +197,18 @@ export async function createSession(params: CreateSessionParams) {
     .maybeSingle()
   const examSlug = examRow?.slug ?? params.examSlug
 
+  // An exam with no published questions cannot be served. The pickers hide
+  // these, but a stale deep-link or stored id must not create a broken session
+  // that counts against the learner.
+  const { count: availableQuestions } = await supabase
+    .from('questions')
+    .select('id', { count: 'exact', head: true })
+    .eq('exam_id', params.examId)
+    .eq('status', 'published')
+  if (!availableQuestions || availableQuestions < 1) {
+    throw new Error('This exam has no questions ready yet. Please choose another exam.')
+  }
+
   const [examAccess, mockDefaults] = await Promise.all([
     hasExamAccess(user.id, params.examId),
     params.mode === 'mock' ? getMockDefaults(examSlug) : Promise.resolve(null),
