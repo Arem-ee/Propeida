@@ -22,19 +22,23 @@ function Choice<T extends string>({
   options,
   value,
   onPick,
+  disabled = false,
 }: {
   options: { value: T; label: string }[]
   value: T
   onPick: (v: T) => void
+  disabled?: boolean
 }) {
   return (
     <div className="flex gap-2">
       {options.map((o) => (
         <button
           key={o.value}
+          type="button"
+          disabled={disabled}
           onClick={() => onPick(o.value)}
           aria-pressed={value === o.value}
-          className={`flex-1 rounded-2xl border-2 px-4 py-3 text-sm font-extrabold min-h-[52px] cursor-pointer transition-all pressable ${
+          className={`flex-1 rounded-2xl border-2 px-4 py-3 text-sm font-extrabold min-h-[52px] cursor-pointer transition-all pressable disabled:cursor-not-allowed disabled:opacity-60 ${
             value === o.value
               ? 'border-blue-600 bg-blue-50 text-blue-700'
               : 'border-gray-200 bg-white text-ink-soft'
@@ -110,7 +114,7 @@ export default function SettingsClient({
 
       <div className="space-y-4">
         <Row label="Plan" hint={planHint}>
-          <p className="font-display text-xl font-medium text-black">{planLabel}</p>
+          <p className="font-display text-xl font-medium text-black">{planLabel || 'Pro'}</p>
           <Link
             href="/account/upgrade"
             className="mt-3 inline-flex items-center justify-center rounded-2xl bg-blue-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[48px] pressable"
@@ -179,7 +183,9 @@ export default function SettingsClient({
         >
           <Choice
             value={notifications ? 'on' : 'off'}
+            disabled={savingNotifications}
             onPick={(v) => {
+              if (savingNotifications) return
               const enabled = v === 'on'
               setNotifications(enabled)
               setNotificationsError(null)
@@ -187,7 +193,7 @@ export default function SettingsClient({
                 try {
                   await setCohortUpdatesEnabled(enabled)
                 } catch {
-                  setNotifications(!enabled)
+                  setNotifications((current) => (current === enabled ? !enabled : current))
                   setNotificationsError('Could not save this preference')
                 }
               })
@@ -197,8 +203,8 @@ export default function SettingsClient({
               { value: 'off', label: 'Off' },
             ]}
           />
-          {savingNotifications && <p className="mt-2 text-xs font-bold text-ink-soft">Saving your settings</p>}
-          {notificationsError && <p className="mt-2 text-xs font-bold text-red-700">{notificationsError}</p>}
+          {savingNotifications && <p role="status" className="mt-2 text-xs font-bold text-ink-soft">Saving your settings</p>}
+          {notificationsError && <p role="alert" className="mt-2 text-xs font-bold text-red-700">{notificationsError}</p>}
         </Row>
 
         <div className="rounded-3xl border-2 border-red-200 bg-red-50/50 p-5">
@@ -237,7 +243,7 @@ export default function SettingsClient({
                   Keep my account
                 </button>
               </div>
-              {deleteError && <p className="text-sm font-bold text-red-700">{deleteError}</p>}
+              {deleteError && <p role="alert" className="text-sm font-bold text-red-700">{deleteError}</p>}
             </div>
           )}
         </div>

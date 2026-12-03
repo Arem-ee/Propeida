@@ -84,6 +84,22 @@ export const viewport: Viewport = {
   themeColor: '#2563eb',
 }
 
+/**
+ * Comfort settings must be in place before the first paint. Doing this only
+ * in a React effect shows the default theme for a frame on every reload.
+ * The values are checked here too, so a bad stored value is simply ignored.
+ */
+const APPLY_PREFERENCES = `
+(function () {
+  try {
+    var font = localStorage.getItem('propeida-font');
+    if (font === 'large' || font === 'standard') document.documentElement.dataset.font = font;
+    var theme = localStorage.getItem('propeida-theme');
+    if (theme === 'cream' || theme === 'sunlight' || theme === 'default') document.body.dataset.theme = theme;
+  } catch (e) {}
+})();
+`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fredoka.variable} ${nunito.variable}`}>
@@ -91,6 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {supabaseOrigin ? <link rel="preconnect" href={supabaseOrigin} crossOrigin="anonymous" /> : null}
       </head>
       <body className="font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: APPLY_PREFERENCES }} />
         <SiteJsonLd siteUrl={siteUrl} />
         {children}
         <PwaInit />

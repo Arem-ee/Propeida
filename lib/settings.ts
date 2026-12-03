@@ -8,6 +8,9 @@
 export type FontScale = 'standard' | 'large'
 export type Theme = 'default' | 'cream' | 'sunlight'
 
+const FONT_SCALES: readonly FontScale[] = ['standard', 'large']
+const THEMES: readonly Theme[] = ['default', 'cream', 'sunlight']
+
 const KEYS = {
   font: 'propeida-font',
   theme: 'propeida-theme',
@@ -15,10 +18,26 @@ const KEYS = {
   haptics: 'propeida-haptics',
 } as const
 
-function read<T extends string>(key: string, fallback: T): T {
+/**
+ * A stored value can be old, hand-edited or written by a browser extension.
+ * Accept only values we understand, or the learner gets a broken layout with
+ * no way to tell why.
+ */
+function readChoice<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
   try {
-    const v = localStorage.getItem(key)
-    return (v as T) ?? fallback
+    const value = localStorage.getItem(key)
+    return value && allowed.includes(value as T) ? (value as T) : fallback
+  } catch {
+    return fallback
+  }
+}
+
+function readSwitch(key: string, fallback: boolean): boolean {
+  try {
+    const value = localStorage.getItem(key)
+    if (value === 'on' || value === 'true' || value === '1') return true
+    if (value === 'off' || value === 'false' || value === '0') return false
+    return fallback
   } catch {
     return fallback
   }
@@ -37,14 +56,17 @@ export function getPreferences(): { font: FontScale; theme: Theme; sound: boolea
     return { font: 'standard', theme: 'default', sound: true, haptics: true }
   }
   return {
-    font: read<FontScale>(KEYS.font, 'standard'),
-    theme: read<Theme>(KEYS.theme, 'default'),
-    sound: read(KEYS.sound, 'on') === 'on',
-    haptics: read(KEYS.haptics, 'on') === 'on',
+    font: readChoice(KEYS.font, FONT_SCALES, 'standard'),
+    theme: readChoice(KEYS.theme, THEMES, 'default'),
+    sound: readSwitch(KEYS.sound, true),
+    haptics: readSwitch(KEYS.haptics, true),
   }
 }
 
 export function setPreference(key: 'font' | 'theme' | 'sound' | 'haptics', value: string) {
+  // Never persist an unusable value, even if a caller passes one.
+  if (key === 'font' && !FONT_SCALES.includes(value as FontScale)) return
+  if (key === 'theme' && !THEMES.includes(value as Theme)) return
   write(KEYS[key], value)
   applyPreferences()
 }
