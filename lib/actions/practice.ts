@@ -17,6 +17,7 @@ import {
   isSessionExpired,
   findPrerequisiteRepair,
   countCodeRepeats,
+  FREE_PRACTICE_BANK_LIMIT,
 } from '@/lib/practice'
 import { hasExamAccess, getFreeMockAttempts, getProStatus } from '@/lib/entitlements'
 import { getExamScope } from '@/lib/exam-scope'
@@ -243,6 +244,10 @@ export async function createSession(params: CreateSessionParams) {
   if (params.questionCountOverride && params.questionCountOverride > 0) {
     effectiveCount = params.questionCountOverride
   }
+  // Free JAMB mocks are capped at 300 questions; Pro sits the full paper.
+  if (isFreeMock && examSlug === 'jamb') {
+    effectiveCount = Math.min(effectiveCount, 300)
+  }
 
   let subjectIds = params.subjectIds
 
@@ -273,7 +278,7 @@ export async function createSession(params: CreateSessionParams) {
     if (!isJambMock && (isFreeMock || (isFree && params.mode === 'practice'))) {
       questions = lockedPool
         ? await fetchLockedPoolQuestions(user.id, params.examId, subjectIds, effectiveCount, questionSeed, params.difficulty)
-        : await fetchFreePoolQuestions(user.id, params.examId, subjectIds, effectiveCount, questionSeed, params.difficulty)
+        : await fetchFreePoolQuestions(user.id, params.examId, subjectIds, effectiveCount, questionSeed, params.difficulty, FREE_PRACTICE_BANK_LIMIT)
     } else if (params.mode === 'mock' && examSlug === 'jamb') {
       const roles = mockDefaults?.subject_roles
       if (!roles) {
@@ -288,9 +293,17 @@ export async function createSession(params: CreateSessionParams) {
         if (!englishSubject) throw new Error('English is not ready yet')
 
         const englishId = englishSubject.id
-        const englishCount = roles.english ?? 60
-        const electiveCount = roles.elective ?? 40
         const electiveIds = subjectIds.filter((id: string) => id !== englishId)
+        // Free JAMB mocks are capped at 300 questions in total; Pro sits the
+        // full 180-question paper. Split the cap across English and electives.
+        const freeCap = isFreeMock ? 300 : null
+        const englishCount = freeCap
+          ? Math.min(roles.english ?? 60, freeCap)
+          : (roles.english ?? 60)
+        const remaining = freeCap ? freeCap - englishCount : null
+        const electiveCount = remaining !== null
+          ? Math.min(roles.elective ?? 40, Math.floor(remaining / Math.max(1, electiveIds.length)))
+          : (roles.elective ?? 40)
 
         const allQuestions: SessionQuestion[] = []
 
@@ -342,11 +355,16 @@ export async function createSession(params: CreateSessionParams) {
   // A mock is a full paper. A short bank must not produce a half mock that
   // looks like the real hall, so stop cleanly and say what is missing.
   if (params.mode === 'mock' && questions.length < effectiveCount) {
-    await createAdminClient().from('exam_sessions').delete().eq('id', session.id)
-    await releaseClaim()
-    throw new Error(
-      `This mock needs ${effectiveCount} questions, and the bank has ${questions.length} ready for those subjects, so pick subjects with more questions or practise them first`,
-    )
+    // A free JAMB mock is capped at 300 by design; only enforce the full
+    // paper length for Pro.
+    const required = (isFreeMock && examSlug === 'jamb') ? 0 : effectiveCount
+    if (questions.length < required) {
+      await createAdminClient().from('exam_sessions').delete().eq('id', session.id)
+      await releaseClaim()
+      throw new Error(
+        `This mock needs ${effectiveCount} questions, and the bank has ${questions.length} ready for those subjects, so pick subjects with more questions or practise them first`,
+      )
+    }
   }
 
   const rows = questions.map((q) => ({

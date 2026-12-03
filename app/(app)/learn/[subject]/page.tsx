@@ -12,6 +12,7 @@ import {
 import { SUBJECTS, isValidSubject } from '@/lib/notes'
 import { getNextRecommendedLesson, getSubjectCurriculum } from '@/lib/actions/lessons'
 import { getProStatus } from '@/lib/entitlements'
+import { FREE_LESSON_COUNT } from '@/lib/actions/lessons'
 import { createClient } from '@/lib/supabase/server'
 import { MathText } from '@/components/lessons/math-text'
 
@@ -27,17 +28,23 @@ export default async function SubjectLessonsPage({ params }: { params: Promise<{
 
   const meta = SUBJECTS.find((s) => s.slug === subject)
   const { sections, recommendedLessonId } = await getSubjectCurriculum(subject)
-  // Free users get the first lesson of the subject. The server enforces
+  // Free users get the first five lessons of the subject. The server enforces
   // the same rule on the lesson page; the list shows it so nobody clicks
   // through a surprise.
-  const firstLesson = sections.flatMap((s) => s.topics).find((t) => t.lesson)
+  const freeLessonIds = new Set(
+    sections
+      .flatMap((s) => s.topics)
+      .filter((t) => t.lesson)
+      .slice(0, FREE_LESSON_COUNT)
+      .map((t) => t.lesson!.id),
+  )
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
   const pro = user ? await getProStatus(user.id) : { isPro: true, labels: [] as string[] }
   const isFree = !pro.isPro
   const hasCurriculum = sections.some((s) => s.topics.length > 0)
   const { note } = await getNextRecommendedLesson(subject)
-  const recommendedIsFree = !note || !isFree || note.slug === firstLesson?.lesson?.slug
+  const recommendedIsFree = !note || !isFree || freeLessonIds.has(note.id)
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -126,7 +133,7 @@ export default async function SubjectLessonsPage({ params }: { params: Promise<{
                       </span>
                       {topic.lesson ? (
                   (() => {
-                    const locked = isFree && topic.lesson.id !== firstLesson?.lesson?.id
+                    const locked = isFree && !freeLessonIds.has(topic.lesson.id)
                     return locked ? (
                       <span className="flex shrink-0 items-center gap-1.5 text-xs font-extrabold text-gray-500">
                         <Lock className="h-3.5 w-3.5" />

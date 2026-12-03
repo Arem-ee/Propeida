@@ -2,6 +2,10 @@ import { createClient } from './supabase/server'
 import { createAdminClient } from './supabase/admin'
 import { parseExplanation } from './lessons'
 
+/** Free users draw practice from a capped slice of the question bank; Pro
+ *  draws the full pool. Kept as a named constant so it is tunable in one place. */
+export const FREE_PRACTICE_BANK_LIMIT = 300
+
 interface SessionConfig {
   examId: string
   subjectIds: string[]
@@ -64,16 +68,22 @@ export async function fetchFreePoolQuestions(
   count: number,
   _seed: string,
   difficulty?: string | null,
+  bankLimit?: number | null,
 ): Promise<SessionQuestion[]> {
   const supabase = await createClient()
 
   const { data: poolIds } = await supabase.rpc('ensure_free_question_pool', { p_user_id: userId })
   if (!poolIds || poolIds.length === 0) throw new Error('No questions available')
 
+  // Free users practise from a capped slice of the bank; Pro draws the full pool.
+  const cappedIds = typeof bankLimit === 'number' && bankLimit > 0
+    ? (poolIds as string[]).slice(0, bankLimit)
+    : (poolIds as string[])
+
   let query = supabase
     .from('questions')
     .select('id, subject_id, question_text, options')
-    .in('id', poolIds)
+    .in('id', cappedIds)
     .in('subject_id', subjectIds)
     .eq('exam_id', examId)
     .eq('status', 'published')

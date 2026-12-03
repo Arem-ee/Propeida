@@ -11,7 +11,7 @@ export default async function SettingsPage() {
 
   let notificationsEnabled = true
   let planLabel = 'Free'
-  let planHint = 'Free practice and one mock per exam, and Pro opens everything'
+  let planHint = 'Free practice and five mocks per exam, and Pro opens everything'
   let planCtaLabel = 'See Pro'
   if (user) {
     const [{ data }, pro] = await Promise.all([

@@ -54,7 +54,7 @@ function Choice<T extends string>({
 export default function SettingsClient({
   initialNotificationsEnabled = true,
   planLabel = 'Free',
-  planHint = 'Free practice and one mock per exam, and Pro opens everything',
+  planHint = 'Free practice and five mocks per exam, and Pro opens everything',
   planCtaLabel = 'See Pro',
   referral = null,
 }: {

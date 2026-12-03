@@ -13,6 +13,9 @@ import { toLessonVisual } from '@/lib/notes/visual'
 import { parseExplanation, type LessonEnhancement, type WorkedStep } from '@/lib/lessons'
 import { getExamScope } from '@/lib/exam-scope'
 
+/** Free users get this many lessons per subject, in curriculum order. */
+export const FREE_LESSON_COUNT = 5
+
 import { reportError } from '@/lib/error-report'
 /** One inline check authored on a text block: question, options, answer index. */
 function toSectionCheck(value: unknown): NoteSection['check'] {
@@ -191,8 +194,8 @@ export async function getLessonByPath(
   lessonId: string
   topicId: string | null
   /**
-   * Free users get the first lesson of each subject. Everything after is
-   * Pro. The server enforces it here -- a deep link must not open what
+   * Free users get the first five lessons of each subject. Everything after
+   * is Pro. The server enforces it here -- a deep link must not open what
    * the list page hides.
    */
   gated: boolean
@@ -342,7 +345,8 @@ export async function getLessonByPath(
             }
           : null
 
-      // Free lesson gate: the first lesson of each subject is free.
+      // Free lesson gate: the first FREE_LESSON_COUNT lessons of each subject
+      // are free; everything after is Pro.
       const teaserTakeaway =
         sections.find((s) => (s.takeaway ?? '').trim())?.takeaway ??
         note.summary ??
@@ -376,16 +380,17 @@ export async function getLessonByPath(
             l.exam_id === null ||
             (scope?.examIds?.includes(l.exam_id) ?? false),
         )
-        const first = visible
+        const ordered = visible
           .filter((l) => l.topic_id && orderOf.has(l.topic_id))
           .sort(
             (a, b) =>
               (orderOf.get(a.topic_id!) ?? 0) - (orderOf.get(b.topic_id!) ?? 0),
-          )[0]
-        // With no scope (anonymous) treat only the first published lesson as
-        // the free teaser; every other lesson is gated.
-        if (first && first.id !== lesson.id) gated = true
-        if (!scope && !first) gated = true
+          )
+        // Free users get the first FREE_LESSON_COUNT lessons of each subject
+        // in curriculum order; everything after is Pro.
+        const freeIds = new Set(ordered.slice(0, FREE_LESSON_COUNT).map((l) => l.id))
+        if (!freeIds.has(lesson.id)) gated = true
+        if (!scope && ordered.length === 0) gated = true
       }
 
       return {
