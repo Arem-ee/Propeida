@@ -127,3 +127,34 @@ The sequential pathway study (531 students): self-regulated learning → intrins
 - **Relatedness neglect** → the least-served need; the squad + tree + identity is the fix.
 - **Unguided AI** → the SDT review: excessive AI use reduces social interaction and can limit engagement; the AI is a scalpel, the squad is the relatedness.
 - **Cognitive clutter** → the load gate; every extra number, label, or line is a tax on motivation.
+
+## 10. How the app actually functions (the mechanism-level psychology)
+
+The "does it work as intended" layer. Each is a failure mode to design against, not a feature.
+
+### 10.1 The streak is weaker than it looks — and the freeze is the real mechanic
+The honest record (Duolingo's own A/B tests): streak animations +1.7% 7-day retention, streak redesign +1% DAU — one to two orders of magnitude smaller than the correlational "3.6× more likely" claims. Loss aversion is the weakest link (a lost streak is a small symbolic loss, the category where loss aversion is most contested). **The best-supported part is the forgiveness mechanic** (Sharif & Shu "emergency reserves"; Silverman & Barasch "repair attenuates the damage"). **Design rule:** the tree's recoverable loss (§13a) is the freeze — it works *because* it's something you'd rather not spend, not because breaking it is catastrophic. Never make the break feel like annihilation.
+
+### 10.2 Showing a broken streak can be worse than not tracking at all
+Silverman & Barasch's third study: people with a broken streak shown the log engaged *less* (45%) than people with the identical history shown no log (61%). "Being shown your broken streak left people worse off than not being tracked at all." **Design rule:** when the tree wilts, frame it as "these came back, these are next" — never as a loss display. The recovery path is the message, not the damage.
+
+### 10.3 The goal gradient is real but not universal
+Kivetz's cafe study: people accelerate near a reward (+20%), and a pre-stamped card (endowed progress) finishes ~20% faster. But ~42% of customers showed a weak or absent goal gradient. **Design rule:** the tree's visible progress and the "N to go" close-out harness this — but don't assume it works for everyone; the *named* progress ("3 of 5 secured") is the reliable part, not the animation.
+
+### 10.4 Gamification's motivational effect doesn't survive rigour
+Sailer & Homner: cognitive g=.42 (holds), but **motivational g=.22 (not significant) and behavioural g=.27 (not significant)** on high-rigour studies. A streak counter is a motivational/behavioural device — the subsplit that fails. **Design rule:** the tree must be tied to *mastery events* (cognitive), never to activity (behavioural). The moment it rewards showing up, it becomes the thing the research says doesn't work.
+
+### 10.5 The "I was seeing real learning as an obstacle to gamification" failure
+Duolingo's own user quote. **Design rule:** the tree is the *reward for* understanding, never a parallel game. If a learner would skip the lesson to keep the tree alive, the tree is misaligned. The close-out ties the two: "secured → tree grew."
+
+### 10.6 Desirable difficulty only works in the zone — too hard is disengagement
+The ZPD / challenge-point research: difficulty is productive only when it's *just* beyond current ability with support. Too hard → disengagement (the 15.67% "too difficult" exits); too easy → boredom (37.42% "too easy"). **Design rule:** the help ladder + adaptive strictness (§5) keep the crash-out in the zone. The "I don't understand" button is the safety valve that prevents "too hard" from becoming avoidance.
+
+### 10.7 Anxiety kills self-efficacy; pleasure and competence protect it
+The AI-language study: anxiety negatively affects self-efficacy, while pleasure and self-efficacy mitigate anxiety. **Design rule:** the crash-out must never induce real anxiety — it's playful strictness, and the gentle mode is always one tap away. The mascot's warmth is the pleasure signal.
+
+### 10.8 Habit takes months, not 21 days — and missing one day doesn't derail it
+Lally et al.: median 66 days to automaticity (range 18–254), and missing a single day did not derail formation. **Design rule:** design habit features for months; the tree's recoverable loss is correct *because* one lapse shouldn't punish. The "fresh start" framing (Mondays, new month) is when to re-engage.
+
+### 10.9 The GAINS vs DRAINs test
+Every feature either supports (Goal clarity, Action-intention, Intrinsic enjoyment, New information, Support) or drains (Distraction, Reward misalignment, Action avoidance, Information overload, Negative self-efficacy). **Design rule:** before shipping any mechanic, name which GAINS it serves and which DRAIN it risks. The tree serves Goal clarity + Support; the risk is Reward misalignment if it rewards activity over mastery.
