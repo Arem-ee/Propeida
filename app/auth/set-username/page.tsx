@@ -7,6 +7,14 @@ import { createClient } from '@/lib/supabase/client'
 import { Check, X, Loader2 } from 'lucide-react'
 import Logo from '@/components/logo'
 
+const PLACEHOLDER_USERNAME = /^user_[a-f0-9]{8}$/
+
+/**
+ * Onboarding uses this page to choose a first username. A learner can also
+ * reach it from Profile to change an existing one, so the page has two modes:
+ * onboarding keeps the old "already chosen? move on" guard, while edit mode
+ * prefills the current name, allows keeping it, and returns to the profile.
+ */
 export default function SetUsernamePage() {
   const [username, setUsername] = useState('')
   const [usernameStatus, setUsernameStatus] = useState<'idle' | 'checking' | 'available' | 'taken'>('idle')
@@ -14,43 +22,74 @@ export default function SetUsernamePage() {
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [returnTo, setReturnTo] = useState('/account')
   const router = useRouter()
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const checkRef = useRef(0)
+  const userIdRef = useRef<string | null>(null)
   const supabaseRef = useRef(createClient())
 
   useEffect(() => {
-    supabaseRef.current.auth.getUser().then(({ data: { user } }) => {
+    // Read the query in an effect: useSearchParams would force a Suspense
+    // boundary on this prerendered page.
+    const params = new URLSearchParams(window.location.search)
+    const isEdit = params.get('edit') === '1'
+    const next = params.get('next')
+    setEditing(isEdit)
+    if (isEdit && next && next.startsWith('/') && !next.startsWith('//')) setReturnTo(next)
+
+    supabaseRef.current.auth.getUser().then(async ({ data: { user } }) => {
       if (!user) {
         router.push('/login')
         return
       }
-      supabaseRef.current
+      userIdRef.current = user.id
+      const { data } = await supabaseRef.current
         .from('profiles')
-        .select('username')
+        .select('id, username')
         .eq('id', user.id)
         .single()
-        .then(({ data }) => {
-          if (data && !/^user_[a-f0-9]{8}$/.test(data.username)) {
-            router.push('/home')
-          } else {
-            setLoading(false)
-          }
-        })
+
+      if (isEdit) {
+        setUsername(data?.username ?? '')
+        setLoading(false)
+        return
+      }
+      if (data && !PLACEHOLDER_USERNAME.test(data.username)) {
+        router.push('/home')
+        return
+      }
+      setLoading(false)
     })
   }, [router])
 
   const checkUsername = async (value: string) => {
     if (value.length < 2) { setUsernameStatus('idle'); setSuggestion(null); return }
+    const token = ++checkRef.current
     setUsernameStatus('checking')
-    const { data } = await supabaseRef.current.from('profiles').select('username').ilike('username', value).maybeSingle()
-    if (data) {
+    const { data } = await supabaseRef.current
+      .from('profiles')
+      .select('id, username')
+      .ilike('username', value)
+      .maybeSingle()
+    // A slower earlier check must never overwrite the latest answer.
+    if (token !== checkRef.current) return
+
+    // In edit mode the learner's own current name is not a conflict.
+    if (data && !(editing && data.id === userIdRef.current)) {
       setUsernameStatus('taken')
       let counter = 1
       let alt = `${value}${counter}`
       // Bound the lookup: after 50 suffixes, stop querying and offer a
       // UUID-based fallback rather than hammering the API forever.
       while (counter <= 50) {
-        const { data: exists } = await supabaseRef.current.from('profiles').select('username').ilike('username', alt).maybeSingle()
+        const { data: exists } = await supabaseRef.current
+          .from('profiles')
+          .select('username')
+          .ilike('username', alt)
+          .maybeSingle()
+        if (token !== checkRef.current) return
         if (!exists) break
         counter++
         alt = `${value}${counter}`
@@ -65,9 +104,10 @@ export default function SetUsernamePage() {
   const handleUsernameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^a-zA-Z0-9_-]/g, '')
     setUsername(value)
+    setError(null)
     if (debounceRef.current) clearTimeout(debounceRef.current)
-    if (value.length < 2) { setUsernameStatus('idle'); setSuggestion(null); return }
-    debounceRef.current = setTimeout(() => checkUsername(value), 400)
+    if (value.length < 2) { checkRef.current++; setUsernameStatus('idle'); setSuggestion(null); return }
+    debounceRef.current = setTimeout(() => void checkUsername(value), 400)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -78,7 +118,7 @@ export default function SetUsernamePage() {
     setError(null)
 
     const { data: { user } } = await supabaseRef.current.auth.getUser()
-    if (!user) { router.push('/login'); return }
+    if (!user) { setSaving(false); router.push('/login'); return }
 
     const { error: updateError } = await supabaseRef.current
       .from('profiles')
@@ -91,7 +131,7 @@ export default function SetUsernamePage() {
       return
     }
 
-    router.push('/home')
+    router.push(editing ? returnTo : '/home')
     router.refresh()
   }
 
@@ -110,8 +150,14 @@ export default function SetUsernamePage() {
       </Link>
 
       <div className="w-full max-w-sm rounded-xl border border-gray-100 bg-white p-6 shadow-xs animate-fade-up">
-        <h1 className="text-xl font-extrabold text-gray-900">Choose your username</h1>
-        <p className="mt-1 text-sm text-gray-500">One last step before you can start practising</p>
+        <h1 className="text-xl font-extrabold text-gray-900">
+          {editing ? 'Change your username' : 'Choose your username'}
+        </h1>
+        <p className="mt-1 text-sm text-gray-500">
+          {editing
+            ? 'This is the name other learners see on your profile'
+            : 'One last step before you can start practising'}
+        </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {error && <div className="rounded-xl bg-red-50 px-4 py-3 text-xs font-semibold text-red-700 animate-fade-up">{error}</div>}
@@ -139,11 +185,11 @@ export default function SetUsernamePage() {
               </span>
             </div>
             <p className="mt-1.5 text-xs text-gray-500 leading-relaxed">
-              This is shown on your profile, so use your real name or a nickname, whichever you&apos;re comfortable with
+              Use your real name or a nickname, whichever you are comfortable with
             </p>
             {usernameStatus === 'taken' && suggestion && (
               <p className="mt-1 text-xs text-red-600">
-                That name is already taken, so try <button type="button" onClick={() => { setUsername(suggestion); checkUsername(suggestion) }} className="font-bold text-blue-600 hover:text-blue-700 underline cursor-pointer">{suggestion}</button> instead
+                That name is already taken, so try <button type="button" onClick={() => { setUsername(suggestion); void checkUsername(suggestion) }} className="font-bold text-blue-600 hover:text-blue-700 underline cursor-pointer">{suggestion}</button> instead
               </p>
             )}
           </div>
@@ -153,14 +199,23 @@ export default function SetUsernamePage() {
             disabled={saving || usernameStatus === 'checking' || usernameStatus === 'taken'}
             className="w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-400 min-h-[44px] cursor-pointer pressable"
           >
-            {saving ? 'Saving your username' : 'Continue'}
+            {saving ? 'Saving your username' : editing ? 'Save username' : 'Continue'}
           </button>
-          <Link
-            href="/home"
-            className="block w-full text-center text-xs font-semibold text-gray-500 hover:text-gray-700 mt-4"
-          >
-            Skip this for now and choose a username later
-          </Link>
+          {editing ? (
+            <Link
+              href={returnTo}
+              className="block w-full text-center text-xs font-semibold text-gray-500 hover:text-gray-700 mt-4"
+            >
+              Cancel and go back
+            </Link>
+          ) : (
+            <Link
+              href="/home"
+              className="block w-full text-center text-xs font-semibold text-gray-500 hover:text-gray-700 mt-4"
+            >
+              Skip this for now and choose a username later
+            </Link>
+          )}
         </form>
       </div>
     </div>

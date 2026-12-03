@@ -13,8 +13,7 @@ import { toLessonVisual } from '@/lib/notes/visual'
 import { parseExplanation, type LessonEnhancement, type WorkedStep } from '@/lib/lessons'
 import { getExamScope } from '@/lib/exam-scope'
 
-/** Free users get this many lessons per subject, in curriculum order. */
-export const FREE_LESSON_COUNT = 5
+import { FREE_LESSON_COUNT } from '@/lib/freemium'
 
 import { reportError } from '@/lib/error-report'
 /** One inline check authored on a text block: question, options, answer index. */

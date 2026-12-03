@@ -12,7 +12,7 @@ import {
 import { SUBJECTS, isValidSubject } from '@/lib/notes'
 import { getNextRecommendedLesson, getSubjectCurriculum } from '@/lib/actions/lessons'
 import { getProStatus } from '@/lib/entitlements'
-import { FREE_LESSON_COUNT } from '@/lib/actions/lessons'
+import { FREE_LESSON_COUNT } from '@/lib/freemium'
 import { createClient } from '@/lib/supabase/server'
 import { MathText } from '@/components/lessons/math-text'
 

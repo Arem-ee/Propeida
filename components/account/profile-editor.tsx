@@ -21,7 +21,7 @@ export default function ProfileEditor({
           </div>
         </div>
         <Link
-          href="/auth/set-username"
+          href="/auth/set-username?edit=1&next=/account"
           className="mt-4 inline-flex items-center justify-center rounded-2xl border-2 border-gray-200 bg-white px-5 py-2.5 text-sm font-extrabold text-ink-soft min-h-[48px]"
         >
           Change username

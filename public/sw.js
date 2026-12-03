@@ -1,4 +1,4 @@
-const CACHE = 'propeida-v3'
+const CACHE = 'propeida-v4'
 const ASSETS = ['/', '/offline', '/manifest.json']
 
 self.addEventListener('install', (e) => {
@@ -12,9 +12,11 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
-    caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    caches
+      .keys()
+      .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   )
-  self.clients.claim()
 })
 
 self.addEventListener('fetch', (e) => {
@@ -46,10 +48,16 @@ self.addEventListener('fetch', (e) => {
     return
   }
 
-  // Next.js build output is content-hashed, so a cached copy can never be
-  // wrong. Cache it for good.
-  if (url.pathname.startsWith('/_next/static/')) {
-    e.respondWith(cacheFirst(e.request))
+  // Next.js RSC payloads are page content, not static assets. A cached copy
+  // can outlive a deploy and keep a button that was removed, pointing at a
+  // server action that no longer exists — the UI looks current but does
+  // nothing. Always go to the network for these.
+  if (
+    url.searchParams.has('_rsc') ||
+    e.request.headers.get('RSC') === '1' ||
+    e.request.headers.has('Next-Router-State-Tree')
+  ) {
+    e.respondWith(fetch(e.request))
     return
   }
 
@@ -67,13 +75,16 @@ self.addEventListener('fetch', (e) => {
     return
   }
 
-  // Static assets (JS, CSS, images, fonts) on this origin — cache first.
-  if (url.origin === self.location.origin) {
+  // Only real static files are safe to keep. Content-hashed Next.js build
+  // output can be cached for good; other files carry a hash or version in
+  // practice, and a stale one must never hold back a page payload.
+  const isStaticFile = /\.(js|mjs|css|woff2?|ttf|png|jpe?g|gif|svg|webp|avif|ico)$/i.test(url.pathname)
+  if (isStaticFile && url.origin === self.location.origin) {
     e.respondWith(cacheFirst(e.request))
     return
   }
 
-  // Everything else — network only.
+  // Everything else — including page data — is network only.
   e.respondWith(fetch(e.request))
 })
 
