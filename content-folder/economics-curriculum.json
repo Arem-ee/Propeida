@@ -191,7 +191,7 @@
     {
       "slug": "basic-concepts",
       "title": "Scarcity, Choice and Opportunity Cost",
-      "objective": "Explain scarcity, choice, opportunity cost, the scale of preference and the production possibility frontier.",
+      "objective": "Explain wants, scarcity, choice, scale of preference, opportunity cost, and how the production possibility frontier shows trade-offs.",
       "estimatedMinutes": 10,
       "blocks": [
         {
@@ -199,7 +199,8 @@
           "content": {
             "heading": "Scarcity, choice and opportunity cost",
             "paragraphs": [
-              "Every economy starts from the same mismatch: wants are unlimited, but the resources used to satisfy them are limited. Economics studies how people and societies choose among competing uses."
+              "Suppose you have **N5,000** in your pocket and you want a textbook, a pair of shoes, and a data bundle, all at the same time.",
+              "Economics starts right there: human **wants** are unlimited, yet the **resources** available to satisfy them are limited, so every person, firm, and government must choose what comes first and what gets left behind."
             ],
             "bullets": []
           }
@@ -209,18 +210,18 @@
           "content": {
             "heading": "Wants, scarcity and choice",
             "paragraphs": [
-              "A student with N5,000 wants a new textbook, a data bundle and a pair of shoes. She can afford only one, so she ranks them and buys the textbook.",
-              "Wants are unlimited while the resources that satisfy them, land, labour, capital and entrepreneurship, are limited. That gap is scarcity. Scarcity is not the same as a shortage: scarcity is the permanent gap between wants and resources, while a shortage is a temporary shortfall in supply.",
-              "Because resources are scarce, every person, firm and government must choose. A scale of preference ranks wants from most to least pressing, and a rational choice compares the benefit of an option with its cost before deciding."
+              "**Scarcity** means resources (land, labour, capital, and entrepreneurship) are limited compared with the unlimited wants chasing them, and that gap never disappears even in rich countries.",
+              "Do not confuse scarcity with a **shortage**: a shortage is a temporary supply gap (like a fuel queue before tankers arrive), whereas scarcity is permanent.",
+              "Because you cannot buy everything at once, you arrange your wants in a **scale of preference** from most pressing to least pressing and make a **rational choice** by comparing benefit against cost."
             ],
             "bullets": [
-              "Wants are unlimited; resources are limited.",
-              "Scarcity is permanent and relative; a shortage is temporary.",
-              "A scale of preference ranks wants; rational choice weighs benefit against cost."
+              "Wants are unlimited; resources are limited (scarcity).",
+              "Scarcity is permanent; a shortage is temporary.",
+              "A scale of preference ranks wants from highest priority to lowest."
             ],
-            "takeaway": "Scarcity forces choice; a shortage only interrupts supply.",
+            "takeaway": "Scarcity is the permanent gap between wants and resources, and it forces a ranked choice.",
             "check": {
-              "question": "A fuel queue that disappears once tankers deliver is best described as ______.",
+              "question": "A fuel queue at filling stations that disappears two days later when tankers deliver is best described as ______.",
               "options": [
                 "scarcity",
                 "a shortage",
@@ -228,11 +229,31 @@
                 "a scale of preference"
               ],
               "answer": 1,
-              "why": "The gap was temporary and supply fixed it; scarcity is the permanent gap between wants and resources."
+              "why": "The supply gap was temporary and disappeared once more petrol arrived, whereas scarcity is the permanent condition of limited resources.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Check whether the gap is permanent or temporary",
+                  "explanation": "Tanker delivery ended the queue in two days, so it was a temporary supply disruption.",
+                  "workings": [
+                    "Temporary supply gap -> shortage"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Contrast with scarcity",
+                  "explanation": "Scarcity exists permanently because human wants always exceed available resources.",
+                  "workings": [
+                    "Permanent gap = scarcity; temporary = shortage"
+                  ]
+                }
+              ],
+              "summaryVerdict": "A temporary fuel queue fixed by delivery is a shortage.",
+              "takeawayRule": "Scarcity is permanent; a shortage is temporary."
             },
             "visual": {
               "kind": "flow",
-              "caption": "Scarcity forces a choice, and every choice carries an opportunity cost.",
+              "caption": "Scarcity forces a ranked choice, and every choice creates an opportunity cost.",
               "steps": [
                 {
                   "label": "Wants exceed resources",
@@ -257,29 +278,48 @@
         {
           "type": "text",
           "content": {
-            "heading": "Opportunity cost and the basic questions",
+            "heading": "Opportunity cost and the three basic questions",
             "paragraphs": [
-              "A state government has N40 billion and must choose between a new road and a new hospital. If it builds the road, the hospital is the alternative it gives up.",
-              "Opportunity cost is the next best alternative forgone when a choice is made, not the money paid. The N40 billion is the money cost; the hospital is the opportunity cost. Only the highest-ranked alternative forgone counts, not every option that was rejected.",
-              "Production creates goods and services, distribution shares them among people and places, and consumption uses them. Every society answers three questions: what to produce, how to produce it, and for whom. Efficient resource use means producing what people value at the least cost, without waste."
+              "If a state government has **N40 billion** and chooses to build a hospital instead of a highway, the money spent is **N40 billion** (**money cost**), while the highway it gave up is the **opportunity cost**.",
+              "**Opportunity cost** is always the **next best alternative forgone**, never the cash paid and never a bundle of every rejected option.",
+              "Every society faces three basic economic questions because of scarcity: **what** goods to produce, **how** to produce them efficiently, and **for whom** to distribute them."
             ],
             "bullets": [
-              "Opportunity cost is the forgone alternative, not the money spent.",
-              "Production creates, distribution shares, consumption uses.",
-              "What, how and for whom are the three basic questions.",
-              "Efficiency means no wasted resources."
+              "Opportunity cost = next best alternative forgone, not the naira paid.",
+              "Production creates goods; distribution shares them; consumption uses them.",
+              "What, how, and for whom are the three basic economic questions."
             ],
-            "takeaway": "The real cost of a choice is the best alternative you gave up.",
+            "takeaway": "The true economic cost of any choice is the single best alternative you gave up.",
             "check": {
-              "question": "A farmer plants maize instead of cassava on his land. His opportunity cost is ______.",
+              "question": "A farmer uses his plot to plant maize instead of cassava (his second choice). What is his opportunity cost?",
               "options": [
-                "the cost of the maize seed",
-                "the cassava he did not plant",
-                "the revenue from the maize",
-                "the land itself"
+                "The cash spent on maize seeds",
+                "The cassava he could not plant",
+                "The revenue earned from selling maize",
+                "The land itself"
               ],
               "answer": 1,
-              "why": "The next best use of the land was cassava; seed and revenue are money flows, not the alternative forgone."
+              "why": "Opportunity cost is the next best alternative use of the scarce resource (the land), which was planting cassava.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Identify the chosen use and the next best alternative",
+                  "explanation": "The farmer chose maize; his second-ranked use for that same plot was cassava.",
+                  "workings": [
+                    "Chosen = maize; Next best forgone = cassava"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Exclude money outlays and revenue",
+                  "explanation": "Seed cost is money cost, not opportunity cost.",
+                  "workings": [
+                    "Opportunity cost = cassava forgone"
+                  ]
+                }
+              ],
+              "summaryVerdict": "The opportunity cost is the cassava he did not plant.",
+              "takeawayRule": "Ignore the money paid; look at the next best real alternative given up."
             }
           }
         },
@@ -288,26 +328,46 @@
           "content": {
             "heading": "The production possibility frontier",
             "paragraphs": [
-              "An economy can produce tanks or tractors, and every extra tank costs some tractors. The production possibility frontier draws that trade-off as a curve.",
-              "The PPF shows the maximum combinations of two goods an economy can produce with its current resources and technology. A point on the curve is efficient, a point inside means resources are idle or wasted, and a point outside is unattainable until resources or technology grow.",
-              "The slope of the curve is the opportunity cost of one good in terms of the other. It steepens as more of a good is produced because resources are not equally suited to both uses. Better technology or more resources shifts the whole curve outward."
+              "Imagine an economy that can only make tractors and rice: using more workers and steel for tractors leaves fewer for rice, and a **production possibility frontier (PPF)** draws that trade-off as a curve.",
+              "Any point **on the curve** shows **efficient** use of all resources, any point **inside the curve** means resources are **idle or wasted**, and any point **outside the curve** is **unattainable** today.",
+              "Moving along the curve shows **opportunity cost** directly, while more resources or better technology **shifts the whole PPF outward** (economic growth)."
             ],
             "bullets": [
-              "On the curve: efficient. Inside: idle resources. Outside: unattainable.",
-              "The slope measures opportunity cost.",
-              "Growth shifts the curve outward."
+              "On the PPF = efficient; inside = unemployed resources; outside = unattainable.",
+              "A movement along the PPF shows opportunity cost.",
+              "Economic growth shifts the entire PPF outward."
             ],
-            "takeaway": "The PPF is scarcity drawn as a boundary and choice drawn as a move along it.",
+            "takeaway": "The PPF turns scarcity into a boundary and opportunity cost into a slope.",
             "check": {
-              "question": "A point inside a country's production possibility curve indicates ______.",
+              "question": "What does a point lying strictly inside a country’s production possibility frontier represent?",
               "options": [
-                "efficient use of all resources",
-                "output that cannot be reached",
-                "unemployed or wasted resources",
-                "an improvement in technology"
+                "Full efficiency with zero waste",
+                "An output level impossible to reach",
+                "Unemployed or inefficiently used resources",
+                "An improvement in technology"
               ],
               "answer": 2,
-              "why": "The economy could produce more of at least one good without giving up the other, so some resources are idle."
+              "why": "Inside the frontier, the economy could produce more of one or both goods without giving anything up, meaning resources are idle or wasted.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Recall the three PPF zones",
+                  "explanation": "On the curve is full efficiency; outside is unattainable with current resources; inside is below capacity.",
+                  "workings": [
+                    "Inside PPF -> below maximum output"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Interpret below-capacity output",
+                  "explanation": "Producing below capacity means workers, machines, or land are unemployed or poorly used.",
+                  "workings": [
+                    "Inside PPF = idle or wasted resources"
+                  ]
+                }
+              ],
+              "summaryVerdict": "A point inside the PPF shows unemployed or wasted resources.",
+              "takeawayRule": "On = efficient, inside = waste/unemployment, outside = unattainable."
             }
           }
         },
@@ -316,37 +376,38 @@
           "content": {
             "title": "Exam trap",
             "tone": "tip",
-            "body": "Opportunity cost is the alternative forgone, not the naira paid. If N2,000 buys data instead of a textbook, the opportunity cost is the textbook, not the N2,000."
+            "body": "In JAMB questions, opportunity cost is NEVER the money price paid. If N3,000 buys a shirt instead of a book, the opportunity cost is the book, not N3,000."
           }
         },
         {
           "type": "worked_example",
           "content": {
-            "problem": "A student has N2,000 and ranks a textbook first, a data bundle second and a cinema ticket third. She buys the textbook. State her opportunity cost and explain why the N2,000 is not it.",
+            "problem": "A student has N2,000 and ranks her wants as: (1) textbook, (2) data bundle, (3) cinema ticket. She buys the textbook. State her opportunity cost and explain why N2,000 is not it.",
+            "finalAnswer": "Her opportunity cost is the data bundle.",
             "steps": [
               {
-                "operation": "Identify the chosen option",
-                "reason": "Opportunity cost is measured against what was actually chosen.",
-                "result": "She chose the textbook.",
-                "predictPrompt": "Which want ranked next?"
+                "stepNumber": 1,
+                "instruction": "Identify the option she actually chose.",
+                "hint": "Look at item 1 on her scale of preference.",
+                "explanation": "She spent her N2,000 on the **textbook**, which is her top-ranked want."
               },
               {
-                "operation": "Take the next best alternative",
-                "reason": "Only the highest-ranked forgone option counts, not every option skipped.",
-                "result": "The data bundle is the next best alternative.",
-                "predictPrompt": "What could go wrong at this step, and how do you prevent it?"
+                "stepNumber": 2,
+                "instruction": "Pick the single highest-ranked alternative she gave up.",
+                "hint": "Check item 2, not item 3 and not both together.",
+                "explanation": "Her next best alternative was the **data bundle** (ranked second), because she would have bought it if the textbook had not been chosen."
               },
               {
-                "operation": "Separate money cost from opportunity cost",
-                "reason": "The N2,000 is what she paid, not what she gave up.",
-                "result": "Opportunity cost = the data bundle.",
-                "predictPrompt": "How would you test this answer before writing it down?"
+                "stepNumber": 3,
+                "instruction": "Separate money cost from opportunity cost.",
+                "hint": "Ask what N2,000 represents.",
+                "explanation": "**N2,000** is the **money cost** (the cash paid), whereas opportunity cost measures the real good forgone."
               },
               {
-                "operation": "Check to confirm: Re-test the answer against the scale of preference",
-                "reason": "Re-reading the ranking from the top is independent of the first pass, so any pick that is not the next best forgone want fails here.",
-                "result": "Textbook first, data bundle second, cinema ticket third. The ticket is not next best and the N2,000 was paid, not forgone, so opportunity cost remains the data bundle.",
-                "predictPrompt": "What would make the cinema ticket the right answer instead?"
+                "stepNumber": 4,
+                "instruction": "Check to confirm: test against the scale of preference.",
+                "hint": "Could the cinema ticket be the opportunity cost?",
+                "explanation": "The cinema ticket ranked third, below the data bundle, so it was not the *next best* alternative; therefore the opportunity cost is confirmed as the data bundle."
               }
             ]
           }
@@ -354,62 +415,64 @@
         {
           "type": "guided_question",
           "content": {
-            "question": "A state government with a fixed budget must choose between a new road and a new hospital. Explain its opportunity cost and show how the choice can be illustrated on a production possibility curve.",
+            "question": "A state government with a fixed budget must choose between building a new road and building a new hospital. State its opportunity cost and explain how a production possibility frontier shows this trade-off.",
             "hints": [
-              "Name the next best alternative, not the money spent.",
-              "On a PPF, the two goods are the axes and a movement along the curve is the trade-off.",
-              "A point inside the curve would mean the budget is not fully used."
+              "Name the next best project forgone rather than the naira amount spent.",
+              "Put roads on one axis and hospitals on the other axis of the PPF.",
+              "Explain that moving along the curve gains one project only by giving up some of the other."
             ]
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: The money you spend is not the cost you bear",
+            "heading": "Go deeper: Explicit money cost versus real economic cost",
             "paragraphs": [
-              "Explicit cost is the money that actually leaves your pocket, such as school fees, transport fares or the price of a textbook. Economic cost is wider: it is explicit cost plus the value of the best alternative you gave up to make the same choice.",
-              "This is why a free place at a crowded event is rarely free. The ticket may cost nothing, but the afternoon spent travelling and queueing could have been spent studying or selling goods. The alternative you surrendered is part of the economic cost.",
-              "Accountants count only money costs and call the remainder profit, while economists also count the normal reward the owner could have earned elsewhere. A trader who earns nothing in money terms may still be making an economic loss because her time and capital could have earned a return in another trade.",
-              "In examinations, the trap is to treat the receipt as the answer. Whenever a question mentions money paid, ask first what the person surrendered in order to pay it, because that surrendered alternative is what the economist records."
+              "In everyday speech, \"cost\" means the naira figure printed on a receipt, which economists call **explicit cost** or **money cost**.",
+              "When you spend three hours queuing for fuel or studying for JAMB instead of working at a shop for **N3,000**, no cash leaves your pocket for the time itself, yet you still gave up **N3,000** of earnings.",
+              "Economists call that forgone income an **implicit cost**, and **economic cost** adds explicit money outlays and implicit opportunity costs together.",
+              "That explains why a shopkeeper who owns her shop building is not making \"free rent\": the **opportunity cost** of using that shop is the rent she could have collected by letting it out to another trader.",
+              "In exam problems, whenever a question contrasts **accounting profit** with **economic profit**, remember that accounting profit subtracts only explicit cash expenses, whereas economic profit also subtracts the opportunity cost of the owner’s time and capital."
             ],
             "bullets": [
-              "Money paid is explicit cost; the forgone alternative is economic cost.",
-              "Time, effort and lost earnings count as economic costs even when no cash changes hands.",
-              "Accounting profit can be positive while economic profit is negative."
+              "Explicit cost is cash actually paid out.",
+              "Implicit cost is the value of owned time, land, or capital used instead of its next best alternative.",
+              "Economic cost = explicit cost + implicit opportunity cost."
             ]
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: Reading a production possibility frontier like an examiner",
+            "heading": "Go deeper: Why the PPF bows outward and when it shifts",
             "paragraphs": [
-              "A frontier is a boundary with two faces. Points on it use all resources properly, points inside waste resources, and points outside describe output the economy cannot yet reach. Most examination errors come from treating a point inside as just another efficient point.",
-              "Movement along the frontier shows reallocation: more schooling means less housing, not because resources have grown but because they have been switched. A shift of the whole frontier means something different, because the economy can now produce more of both goods.",
-              "A shift outward follows improved technology, newly discovered resources, better skills or more capital equipment. A shift inward follows war, flood, disease or an exodus of skilled workers. The same direction logic applies to every frontier question.",
-              "Nigerian examples make the test vivid. A poorly run power supply that leaves factories idle pushes an economy inside its frontier, while rural electrification and better seeds can move it outward without any change in the shape of the curve itself."
+              "A straight-line PPF means every extra tractor costs the exact same number of bags of rice, which only happens if all workers and land are equally good at farming and factory work.",
+              "In the real world, resources are specialised: shifting fertile farmland and experienced farmers from rice into tractor assembly yields few extra tractors at first and costs a huge amount of rice, which makes the PPF **bow outward** (concave to the origin).",
+              "That outward bow illustrates the **law of increasing opportunity cost**: as you produce more and more of one good, each extra unit forces you to sacrifice larger amounts of the other good.",
+              "Always separate a **movement along** the PPF (reallocating existing resources between two goods) from a **shift of** the PPF (discovering new oil or farmland, training more skilled workers, or adopting better machinery)."
             ],
             "bullets": [
-              "Inside means idle resources; on the curve means full use; outside means unattainable.",
-              "A move along the curve is reallocation; a shift is growth or decline.",
-              "Technology, resources, skills and calamity shift the frontier; prices alone do not."
+              "Concave (bowed-out) PPF = increasing opportunity cost because resources are specialised.",
+              "Movement along the curve = choice with fixed resources and technology.",
+              "Outward shift = economic growth from more resources or better technology."
             ]
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: When choice disappears and when it only pretends to",
+            "heading": "Go deeper: Free goods versus economic goods",
             "paragraphs": [
-              "Not everything scarce is produced, and not everything produced is scarce. Air is wanted but cannot be produced, so its price is zero and it creates no choice. Scarcity in economics means an unlimited want meeting a limited means, not simply that a good is expensive.",
-              "A good can be free and still scarce once people realise that access takes time and effort. A public park charges no entry fee, yet the space, quiet and parking spots there are limited. The moment rivalry appears, choice and rationing reappear with it.",
-              "There is also the edge case of a good that is abundant in one season and scarce in another. Mangoes may be cheap during harvest and dear months later. The scarcity itself has not changed, but the shortage has, since scarcity describes the permanent gap and shortage the temporary pressure.",
-              "Recognise the limit of the theory as well. Choice explains what people sacrifice, but it does not tell them that the sacrifice is fair or that the ranking is wise. A rational chooser can still choose badly, which is why economics describes the logic of choice rather than blessing every outcome."
+              "Air for breathing and wild sunlight in an open field are useful, yet you do not pay a price for them because nature supplies more than everyone wants at zero cost; economists call these **free goods**.",
+              "Clean piped water in a city, bottled oxygen in a hospital, and solar panels on a roof are **economic goods**, because producing and delivering them uses scarce land, labour, and capital and carries an opportunity cost.",
+              "Notice that the same physical item can switch categories when conditions change: river water in an uncrowded village may be free, while treated water in Lagos is scarce and priced.",
+              "Whenever an exam asks whether something is an economic good, test two things: is it scarce relative to wants, and does supplying it have an opportunity cost?",
+              "Remember too that a \"free\" government clinic or school is still an economic good in economics, because the teachers, drugs, and buildings could have been used elsewhere, so society bears an opportunity cost even when the patient pays zero at the gate.",
+              "That distinction prevents a classic exam mistake: \"free\" in everyday speech means zero price to the user, whereas \"free good\" in economics means zero scarcity and zero opportunity cost to society as a whole."
             ],
             "bullets": [
-              "Air is wanted but not produced, so scarcity without production is possible.",
-              "A free good becomes an economic good once access is rival and limited.",
-              "Seasonal abundance changes the shortage, not the underlying scarcity."
+              "Free goods are abundant at zero opportunity cost.",
+              "Economic goods are scarce and require scarce resources to produce."
             ]
           }
         }

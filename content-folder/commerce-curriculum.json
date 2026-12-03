@@ -143,7 +143,7 @@
       "slug": "meaning-scope-commerce",
       "topic": "commerce",
       "title": "What Commerce Is",
-      "objective": "Define commerce, separate trade from the aids to trade, and distinguish commerce from economics and industry.",
+      "objective": "Define commerce, separate trade from the aids to trade, distinguish commerce from industry and economics, and identify the role of e-commerce.",
       "estimatedMinutes": 10,
       "blocks": [
         {
@@ -151,7 +151,8 @@
           "content": {
             "heading": "Commerce",
             "paragraphs": [
-              "Commerce is the organised exchange of goods and services, plus the services that make exchange possible. It moves goods from producers to consumers without producing them itself."
+              "A farmer in Benue grows yams, yet a family in Lagos wants to buy them on Saturday morning without travelling five hundred kilometres to the farm.",
+              "**Commerce** is the system of buying, selling, and support services that bridges the gap between the producer and the final consumer."
             ],
             "bullets": []
           }
@@ -159,30 +160,52 @@
         {
           "type": "text",
           "content": {
-            "heading": "A yam travels to market",
+            "heading": "Follow the yam: trade and aids to trade",
             "paragraphs": [
-              "A farmer harvests yam in Benue and sells it to a trader. The trader hires a lorry, stores the yam in a warehouse, insures the stock and pays through a bank. By the time the yam reaches a Lagos market, several people have earned money without growing anything.",
-              "Commerce is the branch of production that moves goods and services from producers to consumers. It begins where production ends. Trade is the buying and selling itself: home trade inside a country, foreign trade across borders. Aids to trade are the services that support exchange, such as transport, warehousing, banking, insurance, advertising and communication."
+              "Every exchange runs into practical hurdles: the buyer and seller are far apart, harvest happens once while eating happens all year, cargo can spoil or burn, and strangers need safe ways to pay.",
+              "**Trade** is the actual buying and selling of goods and services, split into **home trade** (within one country) and **foreign trade** (across borders).",
+              "**Aids to trade** are the support services that solve those hurdles: **transport**, **warehousing**, **banking**, **insurance**, **advertising**, and **communication**."
             ],
             "bullets": [
-              "Trade is the exchange act; aids to trade make exchange possible.",
-              "Commerce creates place, time and possession utility."
+              "Trade is the act of buying and selling (wholesale, retail, import, export).",
+              "Aids to trade are the services that remove distance, time, finance, risk, and information barriers.",
+              "Commerce equals trade plus aids to trade."
             ],
-            "takeaway": "Commerce moves goods and services; it does not create them.",
+            "takeaway": "Trade swaps ownership; aids to trade solve the distance, time, money, and risk problems around that swap.",
             "check": {
-              "question": "Which activity is trade rather than an aid to trade?",
+              "question": "Which of these activities is trade rather than an aid to trade?",
               "options": [
-                "A bank lending money to a trader",
-                "A shop buying goods to resell",
-                "A lorry carrying goods to market",
-                "An insurer covering a warehouse"
+                "A bank granting a loan to an importer",
+                "A supermarket buying cartons of milk to resell",
+                "A haulage truck carrying goods to Kano",
+                "An insurer covering a warehouse against fire"
               ],
               "answer": 1,
-              "why": "Trade is buying and selling; the others are services that support it."
+              "why": "Buying goods to resell is the actual exchange of ownership (trade), whereas banking, transport, and insurance only support that exchange.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Check which activity transfers ownership of goods",
+                  "explanation": "Trade means buying and selling goods; aids to trade provide support services without buying the goods to resell.",
+                  "workings": [
+                    "Supermarket buys and resells milk -> trade"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Verify the other three options",
+                  "explanation": "Banking finances trade, haulage moves goods, and insurance spreads risk, so all three are aids to trade.",
+                  "workings": [
+                    "Bank, truck, insurer = aids to trade"
+                  ]
+                }
+              ],
+              "summaryVerdict": "The supermarket buying and reselling milk is trade.",
+              "takeawayRule": "If money is earned by buying and reselling, it is trade; if earned by supporting the process, it is an aid to trade."
             },
             "visual": {
               "kind": "flow",
-              "caption": "Commerce carries the yam from producer to consumer; each link adds a service, not another good.",
+              "caption": "Commerce bridges the gap from producer to consumer without making a new physical good.",
               "steps": [
                 {
                   "label": "Producer",
@@ -215,54 +238,95 @@
         {
           "type": "text",
           "content": {
-            "heading": "Why a trader is not a manufacturer",
+            "heading": "Commerce, industry and economics",
             "paragraphs": [
-              "A cement factory turns limestone into cement. A construction firm uses the cement to build a road. A trader buys the cement and resells it to the firm. All three are useful, but only the first two produce goods.",
-              "Commerce is often confused with economics and industry. Economics studies how scarce resources are allocated. Industry studies production itself: extraction, manufacturing and construction. Commerce studies the institutions and services that carry out exchange. A question that names farming, mining or manufacturing is pointing at production, not commerce."
+              "A quarry blasts limestone (**extractive industry**), a factory grinds it into cement (**manufacturing industry**), and a builder pours concrete (**construction**); all three create or assemble physical goods, so they belong to **industry**, not commerce.",
+              "**Commerce** starts where production ends, moving finished or raw goods through trade and support services to whoever needs them in shops or homes.",
+              "**Economics** asks how a society chooses to use scarce resources, whereas **commerce** studies the practical institutions, documents, and channels that carry out exchange in real markets every day."
             ],
             "bullets": [
-              "Industry produces; commerce distributes and supports.",
-              "Economics explains allocation; commerce explains exchange institutions."
+              "Industry makes, extracts, or builds physical goods; commerce distributes and supports exchange.",
+              "Economics studies scarcity and choice; commerce studies business exchange and distribution."
             ],
-            "takeaway": "If the work creates a good it is production; if it moves or supports the sale it is commerce.",
+            "takeaway": "Industry creates physical goods; commerce moves and supports their sale.",
             "check": {
-              "question": "A company mines tin and sells the ore to a factory. What is the mining?",
+              "question": "A company mines tin ore in Plateau State and sells it to a smelter. What branch of production is the mining itself?",
               "options": [
-                "Trade, because the ore is sold",
-                "An aid to trade, because a sale happens",
-                "Industry, because it takes a raw material from nature",
-                "Commerce, because the ore changes hands"
+                "Home trade, because the ore is sold locally",
+                "An aid to trade, because money changes hands",
+                "Industry, because it extracts a raw material from nature",
+                "Commerce, because the ore moves to a factory"
               ],
               "answer": 2,
-              "why": "Mining is extractive production; the sale does not turn it into commerce."
+              "why": "Mining extracts raw material from the earth, which is extractive industry; selling the ore later does not turn mining into commerce.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Focus on the named activity",
+                  "explanation": "The question asks about the mining itself, not the transport or banking behind the sale.",
+                  "workings": [
+                    "Mining = extracting raw material from nature"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Match to industry vs commerce",
+                  "explanation": "Extraction, manufacturing, and construction belong to industry.",
+                  "workings": [
+                    "Extractive work -> industry"
+                  ]
+                }
+              ],
+              "summaryVerdict": "Mining is extractive industry, not commerce.",
+              "takeawayRule": "Farming, mining, and manufacturing are always industry, even when the output is sold."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "What commerce does",
+            "heading": "Functions of commerce and e-commerce",
             "paragraphs": [
-              "Commerce performs several functions at once. It exchanges goods, distributes them, stores them until demand appears, finances trade, spreads risk and supplies information about prices and products. Without these functions, goods would sit where they are made and buyers would not know they exist.",
-              "It also creates employment and widens consumer choice by making more goods available. Advertising and communication tell buyers what exists and where to find it. Each link in the chain earns its margin by adding a service."
+              "Commerce creates **place utility** (moving goods via transport), **time utility** (storing seasonal goods in warehouses), and **possession utility** (transferring ownership through trade).",
+              "It also widens consumer choice, creates jobs across retail and logistics, and connects buyers and sellers faster through **e-commerce** (buying, selling, and paying over the internet).",
+              "Whether a customer orders shoes on an app or at Balogun Market, the same commercial chain still needs payment clearance, storage, and delivery."
             ],
             "bullets": [
-              "Exchange, distribution and storage move goods to the buyer.",
-              "Banking finances trade; insurance spreads its risk.",
-              "Advertising informs buyers; transport and communication connect markets.",
-              "Commerce widens consumer choice by making more goods available."
+              "Commerce adds place, time, and possession utility.",
+              "E-commerce moves ordering and payment online while relying on delivery and storage.",
+              "Banking finances trade; insurance spreads risk; advertising informs buyers."
             ],
-            "takeaway": "Commerce coordinates the chain from producer to consumer.",
+            "takeaway": "Commerce makes goods available in the right place, at the right time, and in the right hands.",
             "check": {
-              "question": "Which function of commerce is performed by insurance?",
+              "question": "Which commercial function allows seasonal maize harvested in September to be sold smoothly in March?",
               "options": [
-                "It moves goods between markets.",
-                "It spreads the risk of loss.",
-                "It tells buyers about prices.",
-                "It stores goods until demand appears."
+                "Insurance",
+                "Warehousing",
+                "Advertising",
+                "Extraction"
               ],
               "answer": 1,
-              "why": "Insurance does not move or store goods; it shares the cost of possible loss."
+              "why": "Warehousing stores goods between harvest and consumption, creating time utility and keeping supply steady.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Spot the barrier being solved",
+                  "explanation": "The problem is a time gap between harvest (September) and demand (March).",
+                  "workings": [
+                    "Time gap -> time utility"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Match the aid to trade",
+                  "explanation": "Warehousing holds stock safely until buyers need it.",
+                  "workings": [
+                    "Storage over time -> warehousing"
+                  ]
+                }
+              ],
+              "summaryVerdict": "Warehousing bridges the time gap between harvest and sale.",
+              "takeawayRule": "Transport solves distance; warehousing solves time; insurance solves risk."
             }
           }
         },
@@ -271,31 +335,32 @@
           "content": {
             "title": "Exam tip",
             "tone": "tip",
-            "body": "An aid to trade supports buying and selling but is not trade itself. Insurance, transport and banking are aids; the actual exchange of goods is trade."
+            "body": "Do not confuse commerce with trade. Trade is only buying and selling; commerce is trade plus all the aids to trade (transport, warehousing, banking, insurance, advertising, communication)."
           }
         },
         {
           "type": "worked_example",
           "content": {
             "problem": "Which of these is an aid to trade? A. Mining B. Insurance C. Farming D. Manufacturing",
+            "finalAnswer": "B. Insurance",
             "steps": [
               {
-                "operation": "Read the term",
-                "reason": "Trade is buying and selling; an aid makes it possible.",
-                "result": "Look for a service, not a producer of goods.",
-                "predictPrompt": "Which option does not create a physical good?"
+                "stepNumber": 1,
+                "instruction": "Separate production of goods from support services.",
+                "hint": "Ask which options create or extract a physical product.",
+                "explanation": "Mining, farming, and manufacturing all extract or make physical goods, so they belong to industry rather than commerce."
               },
               {
-                "operation": "Classify each option",
-                "reason": "Mining, farming and manufacturing produce goods; insurance covers risk in transit and storage.",
-                "result": "Insurance is the service.",
-                "predictPrompt": "What could go wrong at this step, and how do you prevent it?"
+                "stepNumber": 2,
+                "instruction": "Check the remaining option against the aids to trade.",
+                "hint": "Does it solve a risk, money, distance, time, or information problem for traders?",
+                "explanation": "Insurance protects goods in transit or in a warehouse against fire, theft, or accident, which makes trade safer."
               },
               {
-                "operation": "Check to confirm: reject production",
-                "reason": "Production creates goods; commerce moves and supports them.",
-                "result": "The answer is B, insurance.",
-                "predictPrompt": "How would you sanity-check this answer against the evidence?"
+                "stepNumber": 3,
+                "instruction": "Check to confirm: test whether insurance involves buying goods to resell.",
+                "hint": "If it bought and resold goods, it would be trade rather than an aid to trade.",
+                "explanation": "An insurer sells risk cover, not physical goods, so insurance is an aid to trade and B is confirmed."
               }
             ]
           }
@@ -303,60 +368,53 @@
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: Commerce, economics and industry — where the boundaries lie",
+            "heading": "Go deeper: Commerce, economics and industry in exam questions",
             "paragraphs": [
-              "The three subjects overlap but ask different questions. Economics studies how scarce resources are allocated: what to produce, how, and for whom. Commerce studies the institutions and services that carry out exchange. Industry studies production itself — extraction, manufacturing and construction.",
-              "A factory that turns cocoa into chocolate is industry. The bank that finances the cocoa purchase, the ship that carries it and the insurer that covers the cargo are commerce. The economist asks why cocoa prices rose; the commerce student asks which channel moves the beans to the buyer.",
-              "This is why 'industry' and 'commerce' are not synonyms in JAMB questions. Industry produces; commerce distributes and supports. A question that names farming, mining or manufacturing is pointing at production, not trade.",
-              "Within commerce, trade is narrower than the subject. Trade is the exchange act; commerce includes trade plus aids. A useful test: if the activity earns money by moving, storing, financing, protecting or informing trade, it is an aid; if it earns money by buying and reselling, it is trade."
+              "JAMB questions often test whether you can draw a sharp line between **industry**, **commerce**, and **economics** when all three look at the exact same product.",
+              "Take a bag of cocoa beans in Ondo State: the farmer who harvests the pods is in **extractive industry**, and the factory that roasts and presses the beans into chocolate bars is in **manufacturing industry**.",
+              "The merchant who buys the beans, the bank that issues a letter of credit, the shipping line that carries the containers, and the insurer that covers sea damage are all part of **commerce**.",
+              "Meanwhile, an **economist** asks why poor rainfall pushed cocoa prices up, how scarce farm labour is allocated across crops, or how export earnings affect national income.",
+              "A quick exam test works every time: if an activity earns money by changing raw matter into a product, it is industry; if it earns money by buying, reselling, moving, storing, financing, or insuring that product, it is commerce.",
+              "Direct personal services such as teaching, policing, or hairdressing sit in their own service category, though commercial services like banking and insurance directly oil the wheels of trade.",
+              "Notice how **foreign trade** splits into **import** (buying goods from abroad), **export** (selling Nigerian goods abroad), and **entrepot** (importing goods only to re-export them to another country), all still supported by shipping, marine insurance, and customs clearance."
             ],
             "bullets": [
-              "Economics explains allocation; commerce explains exchange institutions; industry explains production.",
-              "Trade is the exchange act; commerce is trade plus aids to trade.",
-              "Farming, mining and manufacturing are production, not aids to trade."
+              "Industry = extraction, manufacturing, and construction of physical goods.",
+              "Commerce = trade plus aids to trade.",
+              "Economics = scarcity, choice, price formation, and resource allocation."
             ]
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: The chain from production to consumption",
+            "heading": "Go deeper: Why intermediaries and e-commerce both survive",
             "paragraphs": [
-              "Trace a bag of rice. The farmer produces paddy; a miller processes it; a wholesaler buys in bulk; a retailer breaks the bulk; a transporter moves it; a warehouse stores it; a bank finances each purchase; an insurer covers the stock; an advertiser creates demand. Each link adds utility or lowers the cost of the next link.",
-              "Commerce is the coordination of that chain. When one link fails — a bad road, a closed bank, an uninsured fire — the whole chain slows. This is why traders care about infrastructure and credit even though they do not produce the rice.",
-              "The chain also explains margins. Each intermediary earns a return for a service: bulk-breaking, storage, transport, risk-bearing or information. A question that asks why prices rise between farm and market is usually asking which link added a cost."
+              "Students sometimes wonder why wholesalers and retailers exist when buyers could go straight to factories and save the middleman margin.",
+              "A biscuit factory produces thousands of cartons in one shift, while a household wants one pack on Tuesday evening; **intermediaries** break bulk into small units, hold stock nearby, and absorb the risk of unsold or damaged goods.",
+              "Even in **e-commerce**, where a buyer clicks directly on a vendor page or app, the platform still relies on digital payment gateways (banking), fulfilment centres (warehousing), and courier riders (transport).",
+              "Online reviews and targeted adverts replace shop-window displays (advertising and communication), while buyer protection policies spread the risk of lost or faulty parcels (insurance).",
+              "Technology changes who owns the shopfront and how fast orders travel, not the commercial functions that move goods safely from maker to user.",
+              "Whether a market trader sells in Onitsha Main Market or ships orders across West Africa through an online storefront, every successful transaction still rests on the same pillars: clear communication, safe payment, reliable transport, secure storage, and risk cover against loss in transit.",
+              "When a trader skips one of those pillars, the whole chain stalls: without warehousing, seasonal farm prices crash at harvest and spike during scarcity; without banking and credit, small retailers cannot restock; and without insurance, one lorry accident wipes out a year of capital.",
+              "Add **advertising** and **communication** to that list: buyers cannot purchase what they have never heard of, and sellers cannot match stock to demand without fast price and order signals between markets.",
+              "When all six aids to trade work smoothly together, a farmer in Makurdi or a workshop in Aba can sell nationwide without ever meeting the final customer in person, because each support service solves one specific barrier to exchange and keeps goods moving."
             ],
             "bullets": [
-              "Each intermediary adds utility or lowers the cost of the next link.",
-              "A failure at one link slows the whole chain.",
-              "Intermediary margins pay for bulk-breaking, storage, transport, risk and information."
-            ]
-          }
-        },
-        {
-          "type": "text",
-          "content": {
-            "heading": "Go deeper: Why intermediaries earn a margin",
-            "paragraphs": [
-              "A buyer sometimes asks why a bag of rice costs more in the city than at the farm. Part of the gap is transport, storage and risk. The trader who buys at harvest and sells later is paid for waiting, and for accepting the chance that prices fall before the sale.",
-              "Each intermediary also performs a service the next link would otherwise have to do. A wholesaler breaks a lorry-load into smaller lots; a retailer breaks those lots into household sizes; a warehouse keeper keeps stock dry; a bank provides credit so the trader does not need all the cash at once. Remove one link and another party must take on its work, usually at a higher cost.",
-              "Margins can still become excessive when a link controls access to a market. That is a competition problem, not proof that intermediaries are useless. For exams, the safe rule is that a margin is earned by a service: bulk-breaking, storage, transport, risk-bearing or information. A trader who adds no service is soon bypassed by buyers and sellers who deal directly."
-            ],
-            "bullets": [
-              "A margin pays for a service, not for doing nothing.",
-              "Removing a link shifts its work to someone else.",
-              "Excess margins point to weak competition."
+              "Intermediaries break bulk, hold stock near consumers, and share market risk.",
+              "E-commerce digitises ordering and payment but still depends on warehousing, transport, and insurance.",
+              "Removing a middleman does not remove the commercial work; someone still has to pay for storage and delivery."
             ]
           }
         },
         {
           "type": "guided_question",
           "content": {
-            "question": "A trader buys 200 bags of rice, stores them for two months and insures the warehouse. Identify one trade activity and two aids to trade in the story.",
+            "question": "A shoe factory in Aba sells 500 pairs of shoes through an online marketplace to buyers in Abuja, using a courier firm and a bank transfer. Identify the industry, the trade, and two aids to trade in this story.",
             "hints": [
-              "Trade is the buying and selling itself — here, buying the rice to resell.",
-              "Storage and insurance support the trade without being the exchange.",
-              "A strong answer names the purchase as trade, then warehousing and insurance as aids."
+              "Start with who physically made the shoes (industry).",
+              "Name the buying and selling transaction itself (trade).",
+              "Pick out the services that handled delivery and payment (aids to trade)."
             ]
           }
         }

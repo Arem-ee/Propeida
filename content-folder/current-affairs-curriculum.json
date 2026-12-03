@@ -36,7 +36,7 @@
       "slug": "nigerian-government",
       "topic": "nigerian-government",
       "title": "Nigerian Government",
-      "objective": "Place each Nigerian institution in the right arm and tier, and follow a bill from proposal to presidential assent.",
+      "objective": "Place Nigerian institutions in the right arm and tier of government, and trace a bill from introduction to presidential assent or veto override.",
       "estimatedMinutes": 10,
       "blocks": [
         {
@@ -44,7 +44,8 @@
           "content": {
             "heading": "Nigerian Government",
             "paragraphs": [
-              "A question names an agency and asks which arm of government it belongs to. Two facts decide it: who appoints the officer, and what the body is empowered to do."
+              "Imagine one person writing the school rules, deciding who broke them, and handing out the punishment all by themselves: nobody would trust that system for long.",
+              "Nigeria prevents that concentration of power by splitting authority two ways: across **three arms** (who does what) and **three tiers** (at what level)."
             ],
             "bullets": []
           }
@@ -52,89 +53,148 @@
         {
           "type": "text",
           "content": {
-            "heading": "Three arms, three jobs",
+            "heading": "Three arms, three checks",
             "paragraphs": [
-              "The executive implements. It runs the country day to day: the President and Vice President at federal level, governors and deputies at state level, and ministers, commissioners and the civil service beneath them. It also commands the armed forces and conducts foreign affairs.",
-              "The legislature makes law. The National Assembly has two chambers, the Senate and the House of Representatives, and each state has a house of assembly. Legislators also approve budgets, confirm appointments and can remove an officer through impeachment.",
-              "The judiciary settles disputes and interprets the law. It runs from magistrate and high courts through the Court of Appeal to the Supreme Court, with the Federal High Court and the National Industrial Court handling specialised cases."
+              "The **legislature** makes the laws and controls public spending; at federal level this is the bicameral **National Assembly** (the **Senate** and the **House of Representatives**), and in each state it is the **House of Assembly**.",
+              "The **executive** carries out the laws and runs day-to-day administration through the **President**, **Vice President**, **Governors**, ministers, commissioners, and the civil service.",
+              "The **judiciary** interprets the Constitution and settles disputes through courts rising from Magistrate and High Courts to the **Court of Appeal** and the **Supreme Court**."
             ],
             "bullets": [
-              "The executive implements.",
-              "The legislature makes law and controls the purse.",
-              "The judiciary interprets and adjudicates."
+              "Legislature: makes laws, approves budgets, confirms nominees, and can impeach.",
+              "Executive: implements policy, commands the armed forces, and runs ministries.",
+              "Judiciary: interprets laws, settles disputes, and can strike down unconstitutional acts."
             ],
-            "takeaway": "An institution belongs to the arm that appoints it and whose power it exercises.",
+            "takeaway": "Every federal or state body belongs to the arm whose power it exercises: making law, running policy, or judging disputes.",
             "check": {
-              "question": "Which arm confirms a ministerial nominee?",
+              "question": "When the Nigerian Senate screens and confirms a ministerial nominee, which arm of government is exercising a check?",
               "options": [
-                "Executive",
-                "Legislature",
-                "Judiciary",
-                "Civil service"
+                "The executive",
+                "The legislature",
+                "The judiciary",
+                "The civil service"
               ],
               "answer": 1,
-              "why": "Senate confirmation is a legislative check on the President's power to appoint ministers."
+              "why": "The Senate is part of the National Assembly (the legislature), and confirming presidential nominees is a legislative check on executive appointments.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Identify the body acting",
+                  "explanation": "The Senate is the upper chamber of the National Assembly.",
+                  "workings": [
+                    "Senate -> National Assembly -> legislature"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Check the constitutional purpose",
+                  "explanation": "Screening nominees stops the President from appointing ministers without legislative oversight.",
+                  "workings": [
+                    "Legislative check on executive power"
+                  ]
+                }
+              ],
+              "summaryVerdict": "Senate confirmation is a check exercised by the legislature.",
+              "takeawayRule": "Match the institution first (Senate = legislature), then check which power it is using."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "The federal structure",
+            "heading": "Three tiers and the legislative lists",
             "paragraphs": [
-              "Nigeria is a federation. Power is divided between the federal government and the 36 states, with the Federal Capital Territory administered separately and 774 local government areas beneath the states.",
-              "The 1999 Constitution, as amended, is supreme. It divides legislative power into an exclusive list for the federation, a concurrent list shared with the states, and a residual list left to the states. Where federal and state law conflict on a concurrent matter, federal law prevails.",
-              "The constitution also fixes the revenue-sharing formula. The Revenue Mobilisation Allocation and Fiscal Commission advises on it, the Accountant-General keeps the accounts, and the Federation Account Allocation Committee shares the money monthly."
+              "Nigeria is a **federation** with power shared across three tiers: the **Federal Government**, **36 States** (plus the **Federal Capital Territory**), and **774 Local Government Areas**.",
+              "The **1999 Constitution** (as amended) divides lawmaking into three lists: the **Exclusive List** (federal only, such as defence and currency), the **Concurrent List** (both federal and state, such as education and electricity), and the **Residual List** (left to the states).",
+              "If a state law clashes with a valid federal law on the Concurrent List, **federal law prevails** under the doctrine of covering the field."
             ],
             "bullets": [
-              "36 states, the FCT and 774 local government areas.",
-              "Exclusive, concurrent and residual lists divide power.",
-              "Federal law prevails on concurrent matters."
+              "36 states + FCT + 774 Local Government Areas.",
+              "Exclusive = federal only; Concurrent = federal and state; Residual = states.",
+              "On concurrent matters, federal law overrides a conflicting state law."
             ],
-            "takeaway": "The lists tell you which tier may legislate; the constitution tells you who wins a conflict.",
+            "takeaway": "The legislative lists tell you which tier can act, and federal law wins any concurrent clash.",
             "check": {
-              "question": "A state law conflicts with a federal law on a concurrent-list matter. Which prevails?",
+              "question": "A state law conflicts with a valid federal Act on a matter in the Concurrent Legislative List. Which law prevails?",
               "options": [
                 "The state law",
                 "The federal law",
-                "Neither",
-                "The Supreme Court decides each case"
+                "Neither law applies",
+                "The local government decides"
               ],
               "answer": 1,
-              "why": "On the concurrent list both may legislate, but the doctrine of covering the field gives federal law supremacy."
+              "why": "Under the 1999 Constitution, federal law prevails whenever a state law is inconsistent with a valid federal law on the Concurrent List.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Locate the matter on the lists",
+                  "explanation": "Both the National Assembly and a State House of Assembly may legislate on Concurrent List items.",
+                  "workings": [
+                    "Concurrent List -> both tiers can make laws"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Apply the supremacy rule",
+                  "explanation": "When those two laws clash, the Constitution gives supremacy to the federal Act.",
+                  "workings": [
+                    "Federal law prevails over conflicting state law"
+                  ]
+                }
+              ],
+              "summaryVerdict": "The federal law prevails on a Concurrent List conflict.",
+              "takeawayRule": "Exclusive = federal only; Concurrent = both, but federal wins a clash."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "From bill to law",
+            "heading": "How a bill becomes law",
             "paragraphs": [
-              "A bill begins as a proposal, drafted by the Attorney-General's office or a member. It passes first reading, is debated at second reading, and goes to a committee for scrutiny and public hearing.",
-              "The committee reports to the chamber, which debates and votes at third reading. The bill then repeats the process in the other chamber, and a conference committee reconciles any difference between the two versions.",
-              "When both chambers agree, the Clerk sends the bill to the President, who signs it or withholds assent. A veto can be overridden by a two-thirds majority of each chamber. The law is then gazetted and takes effect on the date it names or on assent."
+              "A proposed law starts as a **bill** (an executive bill from the President or a private member bill from a lawmaker) and goes through **First Reading** (title read) and **Second Reading** (debate on its main principles).",
+              "Next, a **committee** examines the bill clause by clause and holds public hearings before returning it for **Third Reading** and a final vote; the other chamber of the National Assembly must pass the same text.",
+              "Finally, the **President** signs the bill (**assent**) to make it an **Act**, or withholds assent (a **veto**), which the National Assembly can override with a **two-thirds majority** in both chambers."
             ],
             "bullets": [
-              "First and second reading introduce and debate the bill.",
-              "The committee stage scrutinises it.",
-              "Third reading and the other chamber must agree.",
-              "Assent makes it law; a two-thirds majority overrides a veto."
+              "First reading introduces; second reading debates principles; committee checks details.",
+              "Both Senate and House of Representatives must pass matching versions.",
+              "Presidential assent makes it law; a two-thirds vote in each chamber overrides a veto."
             ],
-            "takeaway": "A bill must survive both chambers and the President before it becomes law.",
+            "takeaway": "A bill must clear both chambers and either presidential assent or a two-thirds override.",
             "check": {
-              "question": "What can override a presidential veto?",
+              "question": "What majority does the National Assembly need to override a presidential veto on a bill?",
               "options": [
-                "A simple majority of the Senate",
+                "A simple majority of the Senate alone",
                 "A two-thirds majority of each chamber",
-                "The Supreme Court",
-                "A referendum"
+                "Unanimous approval by state governors",
+                "A ruling from the Supreme Court"
               ],
               "answer": 1,
-              "why": "The constitution lets the National Assembly override a veto with a two-thirds majority in each chamber."
+              "why": "The 1999 Constitution allows the National Assembly to pass a vetoed bill into law if each chamber votes for it by a two-thirds majority.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Recall the veto rule",
+                  "explanation": "If the President withholds assent, the bill returns to the National Assembly.",
+                  "workings": [
+                    "Vetoed bill returns to Senate and House"
+                  ]
+                },
+                {
+                  "stepNumber": 2,
+                  "title": "Check the required threshold",
+                  "explanation": "A simple majority is not enough; both the Senate and the House of Representatives must pass it again by at least two-thirds.",
+                  "workings": [
+                    "2/3 Senate + 2/3 House = veto overridden"
+                  ]
+                }
+              ],
+              "summaryVerdict": "A two-thirds majority in each chamber overrides a presidential veto.",
+              "takeawayRule": "Presidential veto override requires two-thirds in both chambers, not a simple majority."
             },
             "visual": {
               "kind": "flow",
-              "caption": "A bill must clear both chambers before it reaches the President.",
+              "caption": "A federal bill must pass both chambers before reaching the President.",
               "steps": [
                 {
                   "label": "Bill drafted"
@@ -153,7 +213,7 @@
                 },
                 {
                   "label": "Presidential assent",
-                  "detail": "or veto override"
+                  "detail": "or 2/3 override"
                 }
               ]
             }
@@ -164,49 +224,86 @@
           "content": {
             "title": "Exam tip",
             "tone": "tip",
-            "body": "For 'which arm does X belong to?' questions, attach every agency to one of the three arms first. The wrong options are usually agencies from another arm."
+            "body": "For any \"which arm\" question, ask what the body actually does: if it writes or approves rules/budgets, it is the legislature; if it enforces or administers, it is the executive; if it interprets or settles disputes, it is the judiciary."
           }
         },
         {
           "type": "worked_example",
           "content": {
-            "problem": "A question asks which arm of government can remove a president for misconduct.",
+            "problem": "A question asks which arm of government has the constitutional power to remove a sitting President for gross misconduct.",
+            "finalAnswer": "The legislature (National Assembly).",
             "steps": [
               {
-                "operation": "Name the action",
-                "reason": "Removal for misconduct is impeachment, a constitutional process rather than a criminal trial.",
-                "result": "The action is impeachment.",
-                "predictPrompt": "Which arm begins an impeachment?"
+                "stepNumber": 1,
+                "instruction": "Name the constitutional process.",
+                "hint": "Removing a sitting President or Governor for gross misconduct is not an ordinary criminal trial.",
+                "explanation": "The process is **impeachment**, which is a constitutional removal procedure."
               },
               {
-                "operation": "Locate the power",
-                "reason": "The constitution gives the National Assembly the power to begin and conduct impeachment.",
-                "result": "The legislature begins it in the House and tries it in the Senate.",
-                "predictPrompt": "How would you verify this answer?"
+                "stepNumber": 2,
+                "instruction": "Match the power to the right arm of government.",
+                "hint": "Ask which arm represents voters and checks the executive.",
+                "explanation": "The 1999 Constitution gives the **National Assembly** (the legislature) the power to investigate and vote on impeachment."
               },
               {
-                "operation": "Confirm the check",
-                "reason": "The judiciary does not remove a president; it can only adjudicate a challenge to the process.",
-                "result": "The correct arm is the legislature.",
-                "predictPrompt": "How would you sanity-check this answer against the evidence?"
-              },
-              {
-                "operation": "Check to confirm: walk the removal process and test each arm",
-                "reason": "Only one arm holds the constitutional power to remove a president; the others fail because they cannot act or can only review.",
-                "result": "The executive cannot remove itself, so the presidency is out. The judiciary cannot remove a president; at most it adjudicates a challenge to the process, so “the courts will jail him” fails. Only the National Assembly can act: the House impeaches and the Senate tries. The legislature stands alone.",
-                "predictPrompt": "What could the courts do about an impeachment, and what could they never do?"
+                "stepNumber": 3,
+                "instruction": "Check to confirm: rule out the executive and judiciary.",
+                "hint": "Can the President remove himself, or can a court directly vote a President out?",
+                "explanation": "The executive cannot remove itself, and the judiciary only hears legal challenges to procedure rather than initiating removal, so only the legislature holds this power."
               }
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "content": {
+            "heading": "Go deeper: Revenue sharing and fiscal federalism",
+            "paragraphs": [
+              "Dividing constitutional power across three tiers only works in practice if each tier has reliable money to pay teachers, fix roads, and run primary health clinics.",
+              "Nigeria collects major taxes, customs duties, and oil revenues into the **Federation Account**, then shares that pool monthly among the Federal Government, the 36 States, and the 774 Local Government Areas.",
+              "The **Revenue Mobilisation Allocation and Fiscal Commission (RMAFC)** advises on the vertical and horizontal sharing formula and fixes political office holders’ salaries, while the **Federation Account Allocation Committee (FAAC)** meets monthly to disburse funds.",
+              "Meanwhile, the **Accountant-General of the Federation** keeps the central accounts, and the **Central Bank of Nigeria** holds the federation balances.",
+              "Because states also collect **Internally Generated Revenue (IGR)** such as personal income tax, land charges, and market levies, stronger IGR reduces a state’s dependence on monthly Abuja allocations and funds local priorities faster.",
+              "Local governments sit closest to citizens for primary schools, markets, and rural clinics, yet their joint account arrangements with states often spark debate over fiscal autonomy and timely funding.",
+              "Understanding which tier collects which revenue helps in current affairs questions: customs duties and company income tax flow to the federal pool, while pay-as-you-earn personal income tax and tenement rates are collected by state and local authorities respectively."
+            ],
+            "bullets": [
+              "Federation Account pools national revenue for federal, state, and local tiers.",
+              "RMAFC advises on the sharing formula; FAAC handles monthly disbursement.",
+              "Stronger IGR helps states fund roads, schools, and clinics beyond federal allocations."
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "content": {
+            "heading": "Go deeper: Why checks and balances matter in practice",
+            "paragraphs": [
+              "Separation of powers does not mean the three arms never interact; it means each arm holds specific constitutional brakes on the other two so power cannot pool in one office.",
+              "The President can veto a bill, yet the National Assembly can override that veto with a two-thirds vote in each chamber, control public spending through the **Appropriation Act**, confirm ministers and judges, and impeach for gross misconduct.",
+              "In turn, the President exercises executive checks by proposing the annual budget, appointing heads of federal agencies subject to confirmation, and granting pardons under the prerogative of mercy.",
+              "Meanwhile, the **Supreme Court** and **Federal High Court** exercise **judicial review**: they can declare either an executive action or an Act of the National Assembly **unconstitutional**, null, and void if it violates the 1999 Constitution.",
+              "When exam questions ask how a presidential democracy prevents tyranny, look for these mutual checks rather than complete isolation between the arms.",
+              "Nigeria’s 1999 Constitution also distributes emergency powers carefully: the President can declare a state of emergency in a crisis, yet the National Assembly must ratify that proclamation within days or it lapses automatically.",
+              "Similarly, judges are insulated from political pressure because they cannot be removed at the whim of a governor or president; removal of a senior judge requires a recommendation from the **National Judicial Council (NJC)** and legislative or executive concurrence as laid down in the Constitution.",
+              "Together, the three arms and three tiers turn constitutional rules from paper promises into everyday limits on public power, so citizens know both who is responsible for a service and which court or assembly can call that office to account.",
+              "Every time a new public agency appears in the news, placing it inside its arm and tier immediately clarifies where its budget comes from, which legislature oversees it, and who can check its actions under the Constitution."
+            ],
+            "bullets": [
+              "Executive checks legislature via veto; legislature checks executive via budget, confirmation, and impeachment.",
+              "Judiciary checks both executive and legislature through judicial review under the 1999 Constitution.",
+              "Mutual checks keep every arm accountable to the Constitution."
             ]
           }
         },
         {
           "type": "guided_question",
           "content": {
-            "question": "The President refuses to sign a bill. What happens next?",
+            "question": "The President withholds assent to a bill passed by both the Senate and the House of Representatives. Trace what must happen for that bill to still become law.",
             "hints": [
-              "The bill returns to the National Assembly with the President's objections.",
-              "Each chamber can vote again.",
-              "A two-thirds majority in each chamber overrides the veto."
+              "State where the bill goes after the President refuses to sign it.",
+              "Name both chambers that must vote again.",
+              "Specify the exact fraction (two-thirds majority) required in each chamber."
             ]
           }
         }
