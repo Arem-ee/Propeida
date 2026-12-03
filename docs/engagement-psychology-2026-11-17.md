@@ -101,3 +101,29 @@ Duolingo's entire habit engine is a goal you can hit in under 10 minutes. Propei
 ## 8. Summary
 
 Duolingo works because it turns "study" into a small, repeatable ritual that pays out on every keystroke, then forgives you when life intervenes. Propeida already has the celebration layer and the personal-reason-to-return (your weak subject is always waiting). The gap is **friction at entry** and **no tiny daily goal**. Close those two and the loop closes itself.
+
+## 9. The deeper psychology (2026 research sweep)
+
+The 2026 studies confirm and extend the above. Each is a design constraint, not a new feature.
+
+### 9.1 Motivation, not depletion, drives sustained learning
+The crossover enabler–inhibitor study (251 AI-tool learners) found **learning motivation is the most powerful predictor of engagement**; feedback overload weakens it, while fatigue alone did not directly reduce engagement. The lesson: the enemy is not tiredness, it is **lost purpose**. Every screen must answer "why this, why now" — the tree, the close-out, the "what's next" are the purpose engine. Reduce feedback overload (too many hints, too many numbers at once) before adding more.
+
+### 9.2 Cognitive load is the gate on motivation
+The dual-mediation study (570 teachers) found high-quality interaction **reduces cognitive load, which raises motivation, which drives deep learning** (sequential mediation, 53% of variance). Extraneous load (clutter, split attention, wall-of-text) is the killer; germane load (schema-building effort) is the point. The whiteboard walkthrough's step-linked visuals, the one-idea-per-card lesson, the compact progress bar — all are load reducers. The "no paragraph longer than three sentences" rule is a load rule.
+
+### 9.3 Self-determination theory: autonomy, competence, relatedness
+The SDT reviews are unanimous: **autonomy** (ownership, choice — the dials, the mode switch, the "just answer" bypass), **competence** (the mastery rings, the secured milestone, the tree growth — visible, earned progress), and **relatedness** (the squad, the cohort, the shared struggle, the mascot). Autonomy is the strongest predictor; relatedness is the least served in most products (the gap Propeida's squad + tree + shareable identity fills). The feedback cycle: autonomy support → competence → more autonomy.
+
+### 9.4 Goal framing and choice
+The choice experiment (351 sixth-graders): **choosing raises motivation under intrinsic framing but lowers it under extrinsic framing**. Frame every choice intrinsically ("what do you want to understand?") not extrinsically ("what score do you need?"). The tree's "what to study next" is intrinsic; a "chase the mark" framing would backfire.
+
+### 9.5 Flow and self-regulated learning
+The sequential pathway study (531 students): self-regulated learning → intrinsic motivation → **flow** → engagement and satisfaction. Flow needs **optimally challenging tasks, timely feedback, goal setting, progress monitoring, autonomy** — exactly the whiteboard walkthrough's Socratic pauses, the help ladder, the tree. The crash-out's "desirable difficulty" is flow's challenge; the "I don't understand" button is the safety valve that keeps it from becoming anxiety.
+
+### 9.6 The failure modes to avoid
+- **Feedback overload** → weakened motivation (fewer hints, less at once).
+- **Extrinsic goal framing** → choosing backfires (frame intrinsically).
+- **Relatedness neglect** → the least-served need; the squad + tree + identity is the fix.
+- **Unguided AI** → the SDT review: excessive AI use reduces social interaction and can limit engagement; the AI is a scalpel, the squad is the relatedness.
+- **Cognitive clutter** → the load gate; every extra number, label, or line is a tax on motivation.
