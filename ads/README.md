@@ -4,7 +4,7 @@ Isolated Remotion package for marketing videos. Nothing here is imported by the 
 
 ## Frame
 
-- **3:4, 1080 × 1440, 30 fps** — one canvas for all social platforms.
+- **16:10, 2560 × 1600, 30 fps** — MacBook Air M1 native aspect, landscape, for all platforms.
 - `Awareness` composition: 300 frames (10 seconds), three copy-driven scenes with burned-in captions.
 
 ## Commands
@@ -19,7 +19,7 @@ npm run render   # writes out/awareness.mp4
 Remotion tries to download its own headless Chrome, which this machine cannot reach. Pass the installed Chrome explicitly:
 
 ```bash
-npx remotion render src/index.ts Awareness out/awareness-3x4.mp4 \
+npx remotion render src/index.ts Awareness out/awareness-16x10.mp4 \
   --browser-executable="C:\Program Files\Google\Chrome\Application\chrome.exe"
 ```
 

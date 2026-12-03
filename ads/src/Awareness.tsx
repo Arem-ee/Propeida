@@ -51,21 +51,21 @@ const scene: React.CSSProperties = {
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
-  padding: '0 110px',
+  padding: '140px 260px 430px',
   textAlign: 'center',
 }
 
 const captionStyle: React.CSSProperties = {
   position: 'absolute',
-  left: 80,
-  right: 80,
-  bottom: 120,
-  padding: '28px 36px',
-  borderRadius: 28,
+  left: 180,
+  right: 180,
+  bottom: 130,
+  padding: '44px 70px',
+  borderRadius: 56,
   background: 'rgba(0,0,0,0.78)',
   color: '#ffffff',
   fontFamily: 'Nunito',
-  fontSize: 40,
+  fontSize: 62,
   fontWeight: 700,
   lineHeight: 1.35,
 }
@@ -79,8 +79,8 @@ function Mascot({ file, delay = 0 }: { file: string; delay?: number }) {
       src={staticFile(file)}
       alt=""
       style={{
-        width: 300,
-        height: 300,
+        width: 370,
+        height: 370,
         objectFit: 'contain',
         transform: `scale(${0.75 + pop * 0.25})`,
         opacity: interpolate(pop, [0, 0.4], [0, 1], { extrapolateRight: 'clamp' }),
@@ -94,12 +94,12 @@ function Wordmark() {
     <div
       style={{
         position: 'absolute',
-        top: 100,
+        top: 55,
         left: 0,
         right: 0,
         textAlign: 'center',
         fontFamily: 'Fredoka',
-        fontSize: 44,
+        fontSize: 150,
         fontWeight: 600,
         color: BLUE,
         letterSpacing: 1,
@@ -118,7 +118,7 @@ function Hook({ text }: { text: string }) {
       <h1
         style={{
           fontFamily: 'Fredoka',
-          fontSize: 104,
+          fontSize: 158,
           lineHeight: 1.06,
           fontWeight: 600,
           color: INK,
@@ -138,13 +138,13 @@ function Turn({ text }: { text: string }) {
   const rise = spring({ frame, fps: 30, config: { damping: 200 } })
   return (
     <AbsoluteFill style={scene}>
-      <div style={{ marginBottom: 40 }}>
+      <div style={{ marginBottom: 4 }}>
         <Mascot file="mascot/mascot-6.svg" delay={4} />
       </div>
       <h1
         style={{
           fontFamily: 'Fredoka',
-          fontSize: 104,
+          fontSize: 158,
           lineHeight: 1.06,
           fontWeight: 600,
           color: INK,
@@ -164,13 +164,13 @@ function Promise({ text, cta, url }: { text: string; cta: string; url: string })
   const rise = spring({ frame, fps: 30, config: { damping: 200 } })
   return (
     <AbsoluteFill style={scene}>
-      <div style={{ marginBottom: 40 }}>
+      <div style={{ marginBottom: 0 }}>
         <Mascot file="mascot/mascot-8.svg" delay={2} />
       </div>
       <h1
         style={{
           fontFamily: 'Fredoka',
-          fontSize: 92,
+          fontSize: 150,
           lineHeight: 1.08,
           fontWeight: 600,
           color: INK,
@@ -183,13 +183,13 @@ function Promise({ text, cta, url }: { text: string; cta: string; url: string })
       </h1>
       <div
         style={{
-          marginTop: 64,
-          padding: '28px 60px',
+          marginTop: 56,
+          padding: '44px 100px',
           borderRadius: 100,
           background: BLUE,
           color: '#ffffff',
           fontFamily: 'Nunito',
-          fontSize: 42,
+          fontSize: 74,
           fontWeight: 800,
           opacity: interpolate(frame, [16, 30], [0, 1], { extrapolateRight: 'clamp' }),
         }}
@@ -238,18 +238,18 @@ export const AwarenessVideo: React.FC<AwarenessProps> = ({
           left: 0,
           right: 0,
           bottom: 0,
-          height: 20,
+          height: 30,
           background: CREAM,
         }}
       />
       <div
         style={{
           position: 'absolute',
-          left: 80,
-          bottom: 48,
+          left: 180,
+          bottom: 28,
           color: INK_SOFT,
           fontFamily: 'Nunito',
-          fontSize: 26,
+          fontSize: 56,
           fontWeight: 700,
         }}
       >

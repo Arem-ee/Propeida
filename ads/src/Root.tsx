@@ -9,8 +9,8 @@ export const RemotionRoot: React.FC = () => {
       component={AwarenessVideo}
       durationInFrames={300}
       fps={30}
-      width={1080}
-      height={1440}
+      width={2560}
+      height={1600}
       defaultProps={awarenessProps}
     />
   )
