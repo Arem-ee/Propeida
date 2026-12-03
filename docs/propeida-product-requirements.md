@@ -603,3 +603,31 @@ Every dimension researched before building proceeds. Each line is a constraint t
 - **Integrity by design, not surveillance**: no proctoring; the whiteboard + explain-it-back + error log are the integrity.
 - **Accessibility is the floor** (WCAG AA), the tree/AI/crash-out all need accessible alternatives.
 - **The AI is a scalpel** (cost + price sensitivity), grounded in reviewed content, tone customisable, truth not.
+
+## 16. Global analogues (what works elsewhere, verified Nov 2026)
+
+The closest platforms to Propeida's model, with real numbers. Each is a lesson, not a template to copy.
+
+### 16.1 Duolingo (the scale benchmark, US)
+- **Q3 2026:** 64.9M DAU (+29% YoY), 153.1M MAU, 13.1M paid subscribers (20% of DAU), $309M revenue (+14%), $316M bookings, 72.9% gross margin, profitable. FY2026 guidance ~$1.2B revenue.
+- **Revenue mix:** subscription ~87% ($270M), advertising ~7%, Duolingo English Test ~3%, IAP ~2%. The free tier is the funnel; subscription is the business.
+- **Implementation lessons:** the "Green Machine" — hundreds of small experiments (notifications, streaks) compounding into DAU growth; making the app "more social"; **speaking practice doubled** as a share of exercises; Video Call (AI conversation) bundled into Super, Max tier sunset. **Voice is a retention lever, not the core** — and per-unit AI cost reduction is what makes it affordable.
+- **The honest read for Propeida:** Duolingo's free tier is genuinely useful and the paid tier is a *better experience*, not locked content. That matches Propeida's "free tier must prove the outcome" principle.
+
+### 16.2 StudyLabAI (the closest direct analogue, Kenya)
+- **90,000+ learners, 100+ countries, bootstrapped and profitable** (no outside funding). Founded Aug 2024 by two students; 1M+ lessons created.
+- **Model:** freemium, monthly/yearly subscriptions **in local currency**; free plan = first uploads, paid = unlimited generation + teacher analytics.
+- **Implementation:** upload PDF/slides/recordings → video explainers, quizzes, flashcards, mind maps, audio recaps, AI tutor grounded in *your* material with slide citations. **ElevenLabs voice integration → +35% premium subscriptions, +45% retention.** Growth organic via TikTok/Instagram/Google.
+- **The honest read:** this is Propeida's model, proven at 90k users by two students. The differentiator is *grounding in your own material* + voice + local-currency pricing. The cost tension is explicit: "every tutor session costs money in AI computing."
+
+### 16.3 Efiwe (the offline-first / low-end-Android benchmark, Nigeria)
+- **24,482 learners, 163 countries** since Aug 2025. 8 courses, **246 languages + sign language**, WhatsApp/Telegram/SMS channels. Freemium (Pro/Group plans via Paystack/Razorpay/PayPal, currency auto-detected).
+- **Implementation:** PWA, works offline after one load, executes code locally, on-device AI tutor (no per-question cost, no data leaves the phone). **The #1 field failure was first-run sequencing** — connectivity dropped before the first cache completed (the offline lesson Propeida must heed).
+- **The honest read:** the offline-first, mobile-first, data-lean architecture is *proven in Nigerian schools*. The device-access constraint (80% of Fellows cited no personal devices) is the real barrier — not the software.
+
+### 16.4 The pattern across all three
+- **Freemium with a genuinely useful free tier** is the universal model; the paid tier is a better experience, not locked learning.
+- **Local-currency pricing** is how the African/Asian players serve price-sensitive markets (StudyLabAI, Efiwe).
+- **Voice is a retention and conversion lever** (StudyLabAI +35% subs, +45% retention; Duolingo doubling speaking), but **AI cost is the constant tension** — the scalpel principle is not optional.
+- **Growth is organic via short-form social** (TikTok/Instagram) — the shareable moment is the channel.
+- **Offline-first is proven** in the exact context Propeida serves; the first-run caching sequence is the thing to get right.
