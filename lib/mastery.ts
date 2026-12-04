@@ -4,6 +4,7 @@ import { getExamHorizonDays } from './cohort'
 import { getPathSubjects } from './path-subjects'
 import { getRequestExamScope } from './exam-scope'
 import { sendCohortGhostPush } from './ghost-push'
+import { reportError } from './error-report'
 
 /**
  * Exam ids whose learner-model rows are visible to this learner: their own
@@ -21,8 +22,22 @@ async function scopeExamIds(
     allowed.add('null')
     return allowed
   } catch {
-    return null
+    // Fail closed: a scope read error must not show another path's scores.
+    // Legacy shared rows (exam_id NULL) remain visible.
+    return new Set(['null'])
   }
+}
+
+/**
+ * PostgREST filter matching what inScope accepts, applied in the query so a
+ * LIMIT cannot be consumed by rows from another exam path.
+ */
+function scopeFilter(allowed: Set<string> | null): string | null {
+  if (!allowed) return null
+  const ids = [...allowed].filter((id) => id !== 'null')
+  return ids.length > 0
+    ? `exam_id.is.null,exam_id.in.(${ids.join(',')})`
+    : 'exam_id.is.null'
 }
 
 function inScope(examId: unknown, allowed: Set<string> | null): boolean {
@@ -88,7 +103,9 @@ export function nextReviewInDays(consecutiveSuccesses: number, horizonDays: numb
   const share = band?.share ?? 0
   const base = share > 0 ? Math.max(1, Math.round(horizonDays * share)) : 1
   const grown = Math.round(base * Math.pow(1.6, Math.min(consecutiveSuccesses, 4)))
-  return Math.max(1, Math.min(grown, MASTERY_CONFIG.maxGapDays, horizonDays - 1))
+  // Always strictly before the exam: with one day left the only honest gap is
+  // today (0 days), not the exam day itself.
+  return Math.max(0, Math.min(grown, MASTERY_CONFIG.maxGapDays, Math.max(0, horizonDays - 1)))
 }
 
 export interface SubjectEvidence {
@@ -177,12 +194,15 @@ export async function applySubjectEvidence(
 
   // Prior state is per-path: JAMB evidence never reuses a Post-UTME score.
   // Legacy NULL rows belong to no path, so a scoped write starts its own row.
-  const { data: existing } = await admin
+  // `.eq('exam_id', null)` never matches NULL in PostgREST, so the null case
+  // needs `.is(...)`.
+  let priorQuery = admin
     .from('learner_topic_mastery')
     .select('subject_id, mastery_score, consecutive_successes')
     .eq('user_id', userId)
     .is('topic_id', null)
-    .eq('exam_id', examId)
+  priorQuery = examId === null ? priorQuery.is('exam_id', null) : priorQuery.eq('exam_id', examId)
+  const { data: existing } = await priorQuery
 
   const prior = new Map<string, MasteryRow>()
   for (const row of (existing ?? []) as MasteryRow[]) {
@@ -222,26 +242,40 @@ export async function applySubjectEvidence(
       updated_at: now.toISOString(),
     }
     if (prev) {
-      await admin
+      const { error: updateError } = await admin
         .from('learner_topic_mastery')
         .update(row)
         .eq('user_id', userId)
         .eq('subject_id', subjectId)
-        .eq('exam_id', examId)
         .is('topic_id', null)
+        .is('exam_id', examId)
+      if (updateError) void reportError('mastery/update', updateError)
     } else {
-      await admin.from('learner_topic_mastery').insert(row)
+      const { error: insertError } = await admin.from('learner_topic_mastery').insert(row)
+      if (insertError?.code === '23505') {
+        // A concurrent completion inserted first: apply this evidence on top.
+        await admin
+          .from('learner_topic_mastery')
+          .update(row)
+          .eq('user_id', userId)
+          .eq('subject_id', subjectId)
+          .is('topic_id', null)
+          .is('exam_id', examId)
+      } else if (insertError) {
+        void reportError('mastery/insert', insertError)
+      }
     }
 
     // The queue reflects the current model, not history: supersede stale due
     // rows for this subject in this path, then schedule fresh work.
-    await admin
+    let supersede = admin
       .from('review_queue')
       .update({ state: 'done', completed_at: now.toISOString() })
       .eq('user_id', userId)
       .eq('subject_id', subjectId)
-      .eq('exam_id', examId)
       .eq('state', 'due')
+    supersede = examId === null ? supersede.is('exam_id', null) : supersede.eq('exam_id', examId)
+    await supersede
 
     if (!success) {
       await admin.from('review_queue').insert({
@@ -272,7 +306,9 @@ export async function getDueReviews(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<DueReview[]> {
-  const { data } = await supabase
+  const allowed = await scopeExamIds(userId)
+  const filter = scopeFilter(allowed)
+  let query = supabase
     .from('review_queue')
     .select(`
       subject_id,
@@ -285,8 +321,9 @@ export async function getDueReviews(
     .lte('due_at', new Date().toISOString())
     .order('due_at', { ascending: true })
     .limit(MASTERY_CONFIG.maxDuePerUser)
+  if (filter) query = query.or(filter)
+  const { data } = await query
 
-  const allowed = await scopeExamIds(userId)
   const seenSubjects = new Set<string>()
   return (data ?? [])
     .filter((row) => inScope((row as { exam_id?: unknown }).exam_id, allowed))
@@ -419,7 +456,9 @@ export async function getWeakestSubject(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<WeakestSubject | null> {
-  const { data } = await supabase
+  const allowed = await scopeExamIds(userId)
+  const filter = scopeFilter(allowed)
+  let query = supabase
     .from('learner_topic_mastery')
     .select(`
       subject_id,
@@ -432,8 +471,9 @@ export async function getWeakestSubject(
     .neq('status', 'secured')
     .order('mastery_score', { ascending: true })
     .limit(10)
+  if (filter) query = query.or(filter)
+  const { data } = await query
 
-  const allowed = await scopeExamIds(userId)
   const row = ((data ?? []) as Record<string, unknown>[])
     .find((r) => inScope(r.exam_id, allowed)) as {
     subject_id: string
@@ -453,7 +493,9 @@ export async function getSecuredSubjects(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<SecuredSubject[]> {
-  const { data } = await supabase
+  const allowed = await scopeExamIds(userId)
+  const filter = scopeFilter(allowed)
+  let query = supabase
     .from('learner_topic_mastery')
     .select(`
       subject_id,
@@ -465,8 +507,9 @@ export async function getSecuredSubjects(
     .eq('status', 'secured')
     .order('updated_at', { ascending: false })
     .limit(12)
+  if (filter) query = query.or(filter)
+  const { data } = await query
 
-  const allowed = await scopeExamIds(userId)
   return ((data ?? []) as Record<string, unknown>[])
     .filter((row) => inScope(row.exam_id, allowed))
     .map((row) => {
@@ -521,7 +564,15 @@ export async function getNextReviews(
   const out: Record<string, string | null> = {}
   for (const row of (data ?? []) as { subject_id: string; next_review_at: string | null; exam_id: unknown }[]) {
     if (!inScope(row.exam_id, allowed)) continue
-    out[row.subject_id] = row.next_review_at
+    const current = out[row.subject_id]
+    const next = row.next_review_at
+    // Several paths can hold a row for one subject: show the soonest review.
+    if (
+      current === undefined ||
+      (next !== null && (current === null || next < current))
+    ) {
+      out[row.subject_id] = next
+    }
   }
   return out
 }

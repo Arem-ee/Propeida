@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
   const admin = createAdminClient()
   const since = new Date(Date.now() - ACTIVE_WINDOW_DAYS * ONE_DAY_MS).toISOString()
 
-  const [{ data: sessions }, { data: mastery }, presence] = await Promise.all([
+  const [sessionsResult, masteryResult, presence] = await Promise.all([
     admin
       .from('exam_sessions')
       .select('user_id')
@@ -50,6 +50,15 @@ export async function GET(request: NextRequest) {
       .limit(5000),
     getCachedPresenceStats(),
   ])
+
+  // A failed read must not look like a quiet week.
+  const readError = sessionsResult.error ?? masteryResult.error
+  if (readError) {
+    await reportError('cron/cohort-report-read', readError)
+    return NextResponse.json({ error: 'Could not read cohort activity' }, { status: 500 })
+  }
+  const sessions = sessionsResult.data
+  const mastery = masteryResult.data
 
   const weekly = new Map<string, WeeklyRow>()
   for (const row of sessions ?? []) {

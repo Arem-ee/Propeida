@@ -18,7 +18,9 @@ export interface RecallCard {
 
 function inScope(examId: string | null, allowed: string[] | undefined | null): boolean {
   if (!examId) return true
-  if (!allowed || allowed.length === 0) return true
+  // null/undefined means the learner is unrestricted. A restricted learner
+  // with no exam ids gets an empty array, which must allow nothing.
+  if (!allowed) return true
   return allowed.includes(examId)
 }
 
@@ -161,6 +163,11 @@ export async function submitRecallMark(input: {
   const supabase = await createClient()
   const user = await getAuthUser(supabase)
   if (!user) throw new Error('Please sign in again')
+
+  // The cards are readable by any signed-in user, so the action itself must
+  // enforce the Pro gate that the page shows.
+  const pro = await getProStatus(user.id)
+  if (!pro.isPro) throw new Error('Quick recall is part of Pro')
 
   const admin = createAdminClient()
 

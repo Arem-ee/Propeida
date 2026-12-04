@@ -23,12 +23,20 @@ const PRODUCT_AMOUNTS: Record<string, number> = {
   jamb_pro_yearly: 3360000,
 }
 
-async function paystackFetch(url: string, options: RequestInit = {}): Promise<Response> {
+/**
+ * Fetch with a hard deadline that covers reading the body too: clearing the
+ * abort timer as soon as headers arrive would let a stalled body hang forever.
+ */
+async function paystackFetch<T>(
+  url: string,
+  options: RequestInit,
+  read: (response: Response) => Promise<T>,
+): Promise<T> {
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
   try {
     const response = await fetch(url, { ...options, signal: controller.signal })
-    return response
+    return await read(response)
   } finally {
     clearTimeout(timeout)
   }
@@ -72,23 +80,27 @@ export async function initializeTransaction(email: string, userId: string, produ
     headers['X-Paystack-Idempotency-Key'] = idempotencyKey
   }
 
-  const response = await paystackFetch('https://api.paystack.co/transaction/initialize', {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      email,
-      amount,
-      currency: 'NGN',
-      metadata: { user_id: userId, product },
-      callback_url: `${siteUrl()}/payment/callback`,
-    }),
-  })
+  const data = await paystackFetch(
+    'https://api.paystack.co/transaction/initialize',
+    {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        email,
+        amount,
+        currency: 'NGN',
+        metadata: { user_id: userId, product },
+        callback_url: `${siteUrl()}/payment/callback`,
+      }),
+    },
+    async (response) => {
+      if (!response.ok) {
+        throw new Error(`Paystack initialization failed with status ${response.status}`)
+      }
+      return response.json()
+    },
+  )
 
-  if (!response.ok) {
-    throw new Error(`Paystack initialization failed with status ${response.status}`)
-  }
-
-  const data = await response.json()
   if (!data.status) {
     throw new Error(data.message ?? 'Failed to initialize payment')
   }
@@ -101,20 +113,21 @@ export async function initializeTransaction(email: string, userId: string, produ
 }
 
 export async function verifyTransaction(reference: string) {
-  const response = await paystackFetch(
+  const data = await paystackFetch(
     `https://api.paystack.co/transaction/verify/${encodeURIComponent(reference)}`,
     {
       headers: {
         Authorization: `Bearer ${getSecretKey()}`,
       },
-    }
+    },
+    async (response) => {
+      if (!response.ok) {
+        throw new Error(`Paystack verification failed with status ${response.status}`)
+      }
+      return response.json()
+    },
   )
 
-  if (!response.ok) {
-    throw new Error(`Paystack verification failed with status ${response.status}`)
-  }
-
-  const data = await response.json()
   if (!data.status) {
     throw new Error(data.message ?? 'Failed to verify transaction')
   }

@@ -7,8 +7,21 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
-  const { endpoint, keys } = await req.json()
-  if (!endpoint || !keys?.p256dh || !keys?.auth) {
+  let body: unknown
+  try {
+    body = await req.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+  }
+  const subscription = body as { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } } | null
+  const endpoint = typeof subscription?.endpoint === 'string' ? subscription.endpoint : null
+  const p256dh = subscription?.keys?.p256dh
+  const auth = subscription?.keys?.auth
+  if (
+    !endpoint || endpoint.length > 2048 ||
+    typeof p256dh !== 'string' || p256dh.length > 256 ||
+    typeof auth !== 'string' || auth.length > 256
+  ) {
     return NextResponse.json({ error: 'Missing subscription fields' }, { status: 400 })
   }
 
@@ -39,8 +52,8 @@ export async function POST(req: NextRequest) {
     {
       user_id: user.id,
       endpoint,
-      p256dh: keys.p256dh,
-      auth: keys.auth,
+      p256dh,
+      auth,
     },
     { onConflict: 'user_id,endpoint', ignoreDuplicates: false }
   )

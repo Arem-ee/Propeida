@@ -14,10 +14,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    if (question_count !== undefined && (typeof question_count !== 'number' || question_count < 1 || !Number.isInteger(question_count))) {
+    if (question_count != null && (typeof question_count !== 'number' || question_count < 1 || !Number.isInteger(question_count))) {
       return NextResponse.json({ error: 'question_count must be a positive integer' }, { status: 400 })
     }
-    if (time_limit_seconds !== undefined && (typeof time_limit_seconds !== 'number' || time_limit_seconds < 1 || !Number.isInteger(time_limit_seconds))) {
+    if (time_limit_seconds != null && (typeof time_limit_seconds !== 'number' || time_limit_seconds < 1 || !Number.isInteger(time_limit_seconds))) {
       return NextResponse.json({ error: 'time_limit_seconds must be a positive integer' }, { status: 400 })
     }
 
@@ -98,12 +98,20 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    if (question_count !== undefined && (typeof question_count !== 'number' || question_count < 1 || !Number.isInteger(question_count))) {
+    if (question_count != null && (typeof question_count !== 'number' || question_count < 1 || !Number.isInteger(question_count))) {
       return NextResponse.json({ error: 'question_count must be a positive integer' }, { status: 400 })
     }
-    if (time_limit_seconds !== undefined && (typeof time_limit_seconds !== 'number' || time_limit_seconds < 1 || !Number.isInteger(time_limit_seconds))) {
+    if (time_limit_seconds != null && (typeof time_limit_seconds !== 'number' || time_limit_seconds < 1 || !Number.isInteger(time_limit_seconds))) {
       return NextResponse.json({ error: 'time_limit_seconds must be a positive integer' }, { status: 400 })
     }
+
+    // The old slug keys the mock defaults, so remember it before the rename.
+    const { data: currentExam } = await supabase
+      .from('exams')
+      .select('slug')
+      .eq('id', id)
+      .maybeSingle()
+    const previousSlug = currentExam?.slug as string | undefined
 
     const { error: examError } = await supabase
       .from('exams')
@@ -122,11 +130,29 @@ export async function PUT(request: Request) {
     }
 
     if (subject_ids) {
-      await supabase.from('exam_subjects').delete().eq('exam_id', id)
-      if (subject_ids.length > 0) {
+      // Diff the links instead of deleting everything first: a failed insert
+      // must not leave the exam with no subjects at all.
+      const { data: existingLinks } = await supabase
+        .from('exam_subjects')
+        .select('subject_id')
+        .eq('exam_id', id)
+      const existing = new Set((existingLinks ?? []).map((row) => row.subject_id as string))
+      const wanted = new Set((subject_ids as string[]))
+      const toRemove = [...existing].filter((sid) => !wanted.has(sid))
+      const toAdd = [...wanted].filter((sid) => !existing.has(sid))
+
+      if (toRemove.length > 0) {
+        const { error: removeError } = await supabase
+          .from('exam_subjects')
+          .delete()
+          .eq('exam_id', id)
+          .in('subject_id', toRemove)
+        if (removeError) return NextResponse.json({ error: 'Failed to update subject links' }, { status: 500 })
+      }
+      if (toAdd.length > 0) {
         const { error: linkError } = await supabase
           .from('exam_subjects')
-          .insert(subject_ids.map((sid: string) => ({ exam_id: id, subject_id: sid })))
+          .insert(toAdd.map((sid) => ({ exam_id: id, subject_id: sid })))
         if (linkError) return NextResponse.json({ error: 'Failed to link subjects' }, { status: 500 })
       }
     }
@@ -139,10 +165,13 @@ export async function PUT(request: Request) {
         .single()
 
       const defaults = (config?.value as Record<string, { question_count: number | null; time_limit_seconds: number | null }>) ?? {}
+      // undefined means "leave it alone"; null means "clear it".
+      const previous = defaults[slug] ?? { question_count: null, time_limit_seconds: null }
       defaults[slug] = {
-        question_count: question_count ?? null,
-        time_limit_seconds: time_limit_seconds ?? null,
+        question_count: question_count !== undefined ? question_count : previous.question_count,
+        time_limit_seconds: time_limit_seconds !== undefined ? time_limit_seconds : previous.time_limit_seconds,
       }
+      if (previousSlug && previousSlug !== slug) delete defaults[previousSlug]
 
       await supabase
         .from('app_config')

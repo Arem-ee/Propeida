@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
+import { safeInternalPath } from '@/lib/safe-redirect'
 import { Check, X, Loader2 } from 'lucide-react'
 import Logo from '@/components/logo'
 
@@ -37,7 +38,7 @@ export default function SetUsernamePage() {
     const isEdit = params.get('edit') === '1'
     const next = params.get('next')
     setEditing(isEdit)
-    if (isEdit && next && next.startsWith('/') && !next.startsWith('//')) setReturnTo(next)
+    if (isEdit && next) setReturnTo(safeInternalPath(next, '/home'))
 
     supabaseRef.current.auth.getUser().then(async ({ data: { user } }) => {
       if (!user) {
@@ -68,29 +69,24 @@ export default function SetUsernamePage() {
     if (value.length < 2) { setUsernameStatus('idle'); setSuggestion(null); return }
     const token = ++checkRef.current
     setUsernameStatus('checking')
-    const { data } = await supabaseRef.current
-      .from('profiles')
-      .select('id, username')
-      .ilike('username', value)
-      .maybeSingle()
+    // A security-definer RPC: profiles RLS only exposes the caller's own row,
+    // so a direct ilike query could never see another learner's username.
+    const { data: available } = await supabaseRef.current
+      .rpc('username_available', { p_username: value })
     // A slower earlier check must never overwrite the latest answer.
     if (token !== checkRef.current) return
 
-    // In edit mode the learner's own current name is not a conflict.
-    if (data && !(editing && data.id === userIdRef.current)) {
+    if (available === false) {
       setUsernameStatus('taken')
       let counter = 1
       let alt = `${value}${counter}`
       // Bound the lookup: after 50 suffixes, stop querying and offer a
       // UUID-based fallback rather than hammering the API forever.
       while (counter <= 50) {
-        const { data: exists } = await supabaseRef.current
-          .from('profiles')
-          .select('username')
-          .ilike('username', alt)
-          .maybeSingle()
+        const { data: altAvailable } = await supabaseRef.current
+          .rpc('username_available', { p_username: alt })
         if (token !== checkRef.current) return
-        if (!exists) break
+        if (altAvailable !== false) break
         counter++
         alt = `${value}${counter}`
       }
@@ -126,7 +122,11 @@ export default function SetUsernamePage() {
       .eq('id', user.id)
 
     if (updateError) {
-      setError(updateError.message)
+      setError(
+        updateError.code === '23505'
+          ? 'That username was just taken, so please choose another one'
+          : 'We could not save your username, so please try again',
+      )
       setSaving(false)
       return
     }

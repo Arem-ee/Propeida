@@ -10,9 +10,12 @@ export async function POST(request: Request) {
   const { allowed } = await checkRateLimit(rateLimitKey(ip, 'client-error'), 5, 60000)
   if (!allowed) return NextResponse.json({ ok: false }, { status: 429 })
 
-  let body: { scope?: unknown; message?: unknown; path?: unknown }
+  let body: { scope?: unknown; message?: unknown; path?: unknown } = {}
   try {
-    body = await request.json()
+    const parsed: unknown = await request.json()
+    if (parsed && typeof parsed === 'object') {
+      body = parsed as { scope?: unknown; message?: unknown; path?: unknown }
+    }
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 })
   }

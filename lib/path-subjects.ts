@@ -37,6 +37,9 @@ async function loadPathSubjects(examIds: string[]): Promise<PathSubject[]> {
       .in('exam_id', examIds)
       .in('subject_id', candidateIds)
       .eq('status', 'published')
+      // A stable order is required for range pagination: without it Postgres
+      // may return overlapping or skipped rows between pages.
+      .order('id', { ascending: true })
       .range(from, from + PAGE - 1)
     if (error) break
     if (!data || data.length === 0) break

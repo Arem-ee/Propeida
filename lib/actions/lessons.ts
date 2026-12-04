@@ -922,9 +922,12 @@ export async function getNextRecommendedLesson(subjectSlug: string): Promise<{
     }
   }
 
-  // Find first incomplete lesson
+  // Find first incomplete lesson. Attempts from the player store the note id
+  // (`<subject>-<slug>`) while the DB row is keyed by uuid, so accept both:
+  // legacy rows keep counting and new uuids work too.
   for (const lesson of notes) {
-    if (!completedLessonIds.has(lesson.id)) {
+    const compositeId = `${subjectSlug}-${lesson.slug}`
+    if (!completedLessonIds.has(lesson.id) && !completedLessonIds.has(compositeId)) {
       return {
         note: {
           id: lesson.id,
@@ -984,7 +987,7 @@ export async function getSubjectCurriculum(subjectSlug: string): Promise<{
 
   const { data: subject } = await supabase
     .from('subjects')
-    .select('id')
+    .select('id, slug')
     .eq('slug', subjectSlug)
     .single()
   if (!subject) return { sections: [], recommendedLessonId: null, examSlug: null }
@@ -1080,7 +1083,7 @@ export async function getSubjectCurriculum(subjectSlug: string): Promise<{
           const tb = visible.find((t) => t.id === b.topic_id)?.sort_order ?? 0
           return ta - tb
         })
-      recommendedLessonId = ordered.find((l) => !done.has(l.id))?.id ?? null
+      recommendedLessonId = ordered.find((l) => !done.has(l.id) && !done.has(`${subject.slug}-${l.slug}`))?.id ?? null
     }
   } catch {
     // An unauthenticated visitor still gets the map; only the highlight is

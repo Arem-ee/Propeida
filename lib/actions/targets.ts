@@ -78,9 +78,8 @@ export async function setTargetSchool(schoolId: string | null): Promise<void> {
   const user = await getAuthUser(supabase)
   if (!user) throw new Error('Please sign in again')
 
-  // One active target: clear, then set.
-  await supabase.from('student_targets').update({ active: false }).eq('user_id', user.id)
-
+  // Validate first: a stale or forged school id must not clear the target the
+  // learner already has.
   if (schoolId) {
     const { data: school } = await supabase
       .from('schools')
@@ -88,6 +87,12 @@ export async function setTargetSchool(schoolId: string | null): Promise<void> {
       .eq('id', schoolId)
       .single()
     if (!school) throw new Error('Unknown school')
+  }
+
+  // One active target: clear, then set.
+  await supabase.from('student_targets').update({ active: false }).eq('user_id', user.id)
+
+  if (schoolId) {
     const { error } = await supabase.from('student_targets').upsert(
       { user_id: user.id, school_id: schoolId, priority: 1, active: true },
       { onConflict: 'user_id,school_id' },

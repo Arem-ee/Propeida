@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { checkRateLimit, getClientIp, rateLimitKey } from '@/lib/rate-limit'
@@ -30,11 +31,14 @@ export async function claimReferral(code: string) {
     throw new Error('You cannot use your own referral code')
   }
 
-  const { data: referrer } = await supabase
+  // profiles RLS only exposes the caller's own row, so the referrer lookup
+  // needs the service-role client. Only the username travels back.
+  const admin = createAdminClient()
+  const { data: referrer } = await admin
     .from('profiles')
     .select('id, username')
     .eq('referral_code', code)
-    .single()
+    .maybeSingle()
 
   if (!referrer) throw new Error('Invalid referral code')
 

@@ -61,12 +61,23 @@ export async function fetchQuestionsForSession(config: SessionConfig, sessionId:
   return questions as SessionQuestion[]
 }
 
+/** Deterministic per-session rank: same seed, same shuffle; new seed, new set. */
+function seededRank(seed: string, id: string): number {
+  const source = `${seed}:${id}`
+  let hash = 2166136261
+  for (let i = 0; i < source.length; i++) {
+    hash ^= source.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
 export async function fetchFreePoolQuestions(
   userId: string,
   examId: string,
   subjectIds: string[],
   count: number,
-  _seed: string,
+  seed: string,
   difficulty?: string | null,
   bankLimit?: number | null,
 ): Promise<SessionQuestion[]> {
@@ -80,10 +91,16 @@ export async function fetchFreePoolQuestions(
     ? (poolIds as string[]).slice(0, bankLimit)
     : (poolIds as string[])
 
+  // Pick the session's questions with the seed instead of always taking the
+  // first N in table order, so free practice does not repeat the same paper.
+  const selectedIds = [...cappedIds]
+    .sort((a, b) => seededRank(seed, a) - seededRank(seed, b))
+    .slice(0, count)
+
   let query = supabase
     .from('questions')
     .select('id, subject_id, question_text, options')
-    .in('id', cappedIds)
+    .in('id', selectedIds)
     .in('subject_id', subjectIds)
     .eq('exam_id', examId)
     .eq('status', 'published')
@@ -175,7 +192,13 @@ export async function createExamSession(
     .select('id, started_at')
     .single()
 
-  if (error) throw new Error(`Failed to create session: ${error.message}`)
+  if (error) {
+    // Keep the Postgres code: callers rely on 23505 to turn a race into the
+    // friendly "already sat this event" message.
+    const wrapped = new Error(`Failed to create session: ${error.message}`) as Error & { code?: string }
+    wrapped.code = error.code
+    throw wrapped
+  }
   return data as { id: string; started_at: string }
 }
 
@@ -243,7 +266,7 @@ export async function getSessionQuestionsWithStatus(sessionId: string, includeRe
       )
     `)
     .eq('session_id', sessionId)
-    .order('id', { ascending: true })
+    .order('position', { ascending: true, nullsFirst: false })
 
   if (error) throw new Error('Failed to fetch session questions')
 
@@ -375,7 +398,7 @@ export async function fetchWarmupQuestions(
         )
       `)
       .in('session_id', sessionIds)
-      .order('id', { ascending: false })
+      .order('position', { ascending: false, nullsFirst: false })
       .limit(40)
 
     const seen = new Set(excludeIds)
@@ -438,7 +461,7 @@ export async function getFirstMockQuestions(userId: string, examId: string): Pro
       )
     `)
     .eq('session_id', firstSession.id)
-    .order('id', { ascending: true })
+    .order('position', { ascending: true, nullsFirst: false })
 
   const questions: SessionQuestion[] = []
   for (const sa of answers ?? []) {

@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     const supabase = createAdminClient()
 
     const formData = await request.formData()
-    const files = formData.getAll('files') as File[]
+    const files = formData.getAll('files').filter((part): part is File => part instanceof File)
     if (!files || files.length === 0) {
       return NextResponse.json({ error: 'No files provided' }, { status: 400 })
     }
@@ -95,6 +95,16 @@ export async function POST(request: Request) {
         }
         if (!['a', 'b', 'c', 'd', 'e'].includes(correctAnswer)) {
           allInsertErrors.push(`[${file.name}:${i + 2}] correct_answer must be a/b/c/d/e`)
+          fileErrorCount++
+          continue
+        }
+        if (!row.question_text?.trim()) {
+          allInsertErrors.push(`[${file.name}:${i + 2}] question_text is required`)
+          fileErrorCount++
+          continue
+        }
+        if (!row.option_a?.trim() || !row.option_b?.trim() || !row.option_c?.trim() || !row.option_d?.trim()) {
+          allInsertErrors.push(`[${file.name}:${i + 2}] options a, b, c and d are required`)
           fileErrorCount++
           continue
         }

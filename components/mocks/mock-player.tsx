@@ -315,7 +315,9 @@ export default function MockPlayer({
   )
 
   const select = (key: string) => {
-    if (!current || done) return
+    // Once the clock hits zero the paper is closed, even if the automatic
+    // submit failed and the learner is still looking at it.
+    if (!current || done || timedOut) return
     setSelections((prev) => ({ ...prev, [current.id]: key }))
     dirtyRef.current.set(current.id, key)
   }
@@ -627,12 +629,14 @@ export default function MockPlayer({
               onClick={() => setConfirming(true)}
               aria-label={allAnswered ? 'All questions answered - end your exam' : `Only ${answeredCount} of ${total} answered - check before you end your exam`}
               className={`rounded-xl px-5 py-2.5 text-sm font-extrabold text-white min-h-[44px] cursor-pointer transition-colors ${
-                allAnswered
-                  ? 'bg-emerald-600 hover:bg-emerald-500 hover:ring-1 hover:ring-emerald-300'
-                  : 'bg-red-600 hover:bg-red-500 hover:ring-1 hover:ring-red-300'
+                timedOut
+                  ? 'bg-red-700 hover:bg-red-600'
+                  : allAnswered
+                    ? 'bg-emerald-600 hover:bg-emerald-500 hover:ring-1 hover:ring-emerald-300'
+                    : 'bg-red-600 hover:bg-red-500 hover:ring-1 hover:ring-red-300'
               }`}
             >
-              End exam
+              {timedOut ? 'Time is up - submit again' : 'End exam'}
             </button>
           </div>
         </div>

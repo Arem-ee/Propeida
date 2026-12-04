@@ -26,6 +26,20 @@ function isProtectedPath(pathname: string): boolean {
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next()
+  // Refreshed session cookies must travel with redirects too: Supabase rotates
+  // the refresh token, and dropping the new value signs the learner out later.
+  let refreshedCookies: { name: string; value: string; options?: Record<string, unknown> }[] = []
+  const redirectTo = (url: URL) => {
+    const redirect = NextResponse.redirect(url)
+    for (const cookie of refreshedCookies) {
+      redirect.cookies.set(
+        cookie.name,
+        cookie.value,
+        cookie.options as Parameters<typeof redirect.cookies.set>[2],
+      )
+    }
+    return redirect
+  }
 
   const pathname = request.nextUrl.pathname
   const needsAuth = isProtectedPath(pathname) || pathname === '/auth/set-username'
@@ -48,7 +62,7 @@ export async function middleware(request: NextRequest) {
       const url = request.nextUrl.clone()
       url.pathname = '/login'
       url.searchParams.set('redirect', pathname)
-      return NextResponse.redirect(url)
+      return redirectTo(url)
     }
     return response
   }
@@ -62,6 +76,7 @@ export async function middleware(request: NextRequest) {
           return request.cookies.getAll()
         },
         setAll(cookiesToSet: { name: string; value: string; options?: Record<string, unknown> }[]) {
+          refreshedCookies = cookiesToSet
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value)
           })
@@ -88,7 +103,7 @@ export async function middleware(request: NextRequest) {
       const url = request.nextUrl.clone()
       url.pathname = '/login'
       url.searchParams.set('redirect', pathname)
-      return NextResponse.redirect(url)
+      return redirectTo(url)
     }
     return response
   }
@@ -97,17 +112,19 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     url.searchParams.set('redirect', pathname)
-    return NextResponse.redirect(url)
+    return redirectTo(url)
   }
 
   if (user && isAuthPage) {
     const url = request.nextUrl.clone()
     // Honor a safe internal destination (e.g. /login?redirect=/learn);
     // otherwise signed-in users land in the app, not the marketing page.
-    const redirect = request.nextUrl.searchParams.get('redirect')
-    url.pathname = safeInternalPath(redirect)
-    url.search = ''
-    return NextResponse.redirect(url)
+    // Parse the target so a query string survives instead of being pasted
+    // into the pathname.
+    const target = new URL(safeInternalPath(request.nextUrl.searchParams.get('redirect')), request.url)
+    url.pathname = target.pathname
+    url.search = target.search
+    return redirectTo(url)
   }
 
   return response

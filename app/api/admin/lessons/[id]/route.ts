@@ -25,7 +25,12 @@ export async function PUT(
     const patch: Record<string, unknown> = { updated_at: new Date().toISOString() }
     if (typeof body.title === 'string' && body.title.trim()) patch.title = body.title.trim()
     if (typeof body.objective === 'string') patch.objective = body.objective.trim() || null
-    if (body.estimated_minutes === null || Number.isInteger(body.estimated_minutes)) {
+    if (body.estimated_minutes === null) {
+      patch.estimated_minutes = null
+    } else if (body.estimated_minutes !== undefined) {
+      if (!Number.isInteger(body.estimated_minutes) || body.estimated_minutes < 1) {
+        return NextResponse.json({ error: 'estimated_minutes must be a positive integer' }, { status: 400 })
+      }
       patch.estimated_minutes = body.estimated_minutes
     }
     if (typeof body.topic_id === 'string' || body.topic_id === null) {

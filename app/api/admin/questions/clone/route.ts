@@ -33,6 +33,11 @@ export async function POST(request: Request) {
       .eq('question_id', id)
       .maybeSingle()
 
+    // A clone without a key would grade every answer wrong.
+    if (!answer?.correct_answer) {
+      return NextResponse.json({ error: 'This question has no answer key to clone' }, { status: 400 })
+    }
+
     const [{ data: mcs }, { data: topics }] = await Promise.all([
       supabase
         .from('question_misconceptions')
@@ -51,8 +56,8 @@ export async function POST(request: Request) {
         subject_id: question.subject_id,
         question_text: question.question_text,
         options: question.options,
-        correct_answer: answer?.correct_answer ?? '',
-        explanation: answer?.explanation ?? null,
+        correct_answer: answer.correct_answer,
+        explanation: answer.explanation ?? null,
         difficulty: question.difficulty,
         source: question.source ?? 'clone',
       })

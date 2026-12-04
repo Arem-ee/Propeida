@@ -33,7 +33,9 @@ async function handleRefund(
     .maybeSingle()
 
   if (!payment) {
-    return new Response('No matching payment', { status: 200 })
+    // The refund event can arrive before the charge was recorded. Ask
+    // Paystack to retry rather than acknowledging and losing the refund.
+    return new Response('Payment not recorded yet', { status: 500 })
   }
   if (payment.status === 'refunded') {
     // The RPC repairs a partial refund if the entitlement was not expired.
@@ -79,6 +81,10 @@ export async function POST(request: NextRequest) {
   }
 
   const body = await request.text()
+  if (body.length > 64 * 1024) {
+    // content-length can be absent (chunked), so enforce the cap after read.
+    return new Response('Payload too large', { status: 413 })
+  }
   const signature = request.headers.get('x-paystack-signature') ?? ''
 
   if (!verifyWebhookSignature(body, signature)) {
@@ -144,7 +150,9 @@ export async function POST(request: NextRequest) {
     .eq('paystack_reference', reference)
     .maybeSingle()
 
-  if (existingPayment?.status === 'success') {
+  if (existingPayment?.status === 'success' || existingPayment?.status === 'refunded') {
+    // A refunded reference is closed: replayed charge.success events must
+    // never turn a refund back into access.
     log('duplicate charge.success for', reference)
     return new Response('OK', { status: 200 })
   }

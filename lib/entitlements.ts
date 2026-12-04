@@ -195,7 +195,6 @@ export async function getProStatus(userId: string): Promise<ProStatus> {
   const latest = [...rows].sort((a, b) =>
     (b.expires_at ?? '9999-12-31').localeCompare(a.expires_at ?? '9999-12-31'),
   )[0]
-  const first = rows[0]
 
   // Trials read as what they are: a trial, not a purchase.
   const hasJambPro = rows.some((r) => PRODUCT_JAMB.includes(r.product as Product))
@@ -219,7 +218,8 @@ export async function getProStatus(userId: string): Promise<ProStatus> {
     hasJambPro,
     hasPutmePro,
     labels,
-    source: (first?.source ?? null) as ProStatus['source'],
+    // Both fields must describe the same row: the one that expires last.
+    source: (latest?.source ?? null) as ProStatus['source'],
     expiresAt: latest?.expires_at ?? null,
   }
 }

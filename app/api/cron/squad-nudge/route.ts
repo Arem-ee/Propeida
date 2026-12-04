@@ -45,6 +45,13 @@ export async function GET(request: NextRequest) {
       .limit(5000),
   ])
 
+  // A failed read must not look like "nobody was active this week".
+  const readError = membersResult.error ?? sessionsResult.error ?? securedResult.error
+  if (readError) {
+    await reportError('cron/squad-nudge-read', readError)
+    return NextResponse.json({ error: 'Could not read squad activity' }, { status: 500 })
+  }
+
   const bySquad = new Map<string, string[]>()
   for (const row of membersResult.data ?? []) {
     const squadId = row.squad_id as string

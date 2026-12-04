@@ -173,7 +173,8 @@ export async function submitOnboardingCheck(
   }
 
   if (rows.length > 0) {
-    await createAdminClient().from('learning_attempts').insert(rows)
+    const { error: attemptError } = await createAdminClient().from('learning_attempts').insert(rows)
+    if (attemptError) throw new Error('Could not save your placement answers')
     const evidence = new Map<string, { correct: number; total: number }>()
     for (const [subjectId, e] of bySubject) {
       evidence.set(subjectId, { correct: e.correct, total: e.total })

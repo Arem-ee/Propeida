@@ -38,14 +38,15 @@ export async function POST(request: Request) {
 
     let applied = 0
     if (matching.length > 0) {
-      const { error } = await supabase.from('question_topics').upsert(
+      const { data: inserted, error } = await supabase.from('question_topics').upsert(
         matching.map((q) => ({ question_id: q.id, topic_id, role: roleValue })),
         { onConflict: 'question_id,topic_id,role', ignoreDuplicates: true },
-      )
+      ).select('question_id')
       if (error) {
         return NextResponse.json({ error: 'Failed to apply mappings' }, { status: 500 })
       }
-      applied = matching.length
+      // With ignoreDuplicates, only genuinely new mappings come back.
+      applied = inserted?.length ?? 0
     }
 
     return NextResponse.json({ applied, skipped })

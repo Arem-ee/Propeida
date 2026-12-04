@@ -16,6 +16,9 @@ export async function sendPushNotification(
   subscription: { endpoint: string; keys: { p256dh: string; auth: string } },
   payload: { title: string; body: string; icon?: string; url?: string }
 ) {
+  // VAPID details are process-global; set them on first use so every caller
+  // does not have to remember to initialize.
+  if (!initWebPush()) return false
   try {
     await webpush.sendNotification(
       subscription as webpush.PushSubscription,

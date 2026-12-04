@@ -58,10 +58,10 @@ export async function startMockEventSession(eventId: string): Promise<StartMockE
     .select('id')
     .eq('mock_event_id', eventId)
     .eq('user_id', user.id)
-    .eq('status', 'completed')
+    .in('status', ['in_progress', 'completed'])
     .limit(1)
   if (done && done.length > 0) {
-    return { ok: false, error: 'You have already sat this mock event.', errorCode: 'already_done' }
+    return { ok: false, error: 'You already started this mock event, so resume it from Home.', errorCode: 'already_done' }
   }
 
   const defaults = await getMockDefaults(examSlug)
@@ -87,7 +87,7 @@ export async function startMockEventSession(eventId: string): Promise<StartMockE
     // starts race past the app-level check above.
     const code = (err as { code?: string } | null)?.code
     if (code === '23505') {
-      return { ok: false, error: 'You have already sat this mock event.', errorCode: 'already_done' }
+      return { ok: false, error: 'You already started this mock event, so resume it from Home.', errorCode: 'already_done' }
     }
     const message = err instanceof Error ? err.message : 'Could not start the mock event'
     return { ok: false, error: message, errorCode: 'error' }

@@ -209,6 +209,33 @@ export async function createSession(params: CreateSessionParams) {
     throw new Error('This exam has no questions ready yet. Please choose another exam.')
   }
 
+  // A mock event is server-authoritative: the id must name a real event, it
+  // must belong to this exam, be inside its window, and the learner must hold
+  // Pro for that exam. Never let the client attach an event paper or a
+  // leaderboard entry by passing an id.
+  let mockEventId: string | null = null
+  if (params.mockEventId) {
+    if (params.mode !== 'mock') throw new Error('Mock events are exam sessions')
+    const { data: event } = await supabase
+      .from('mock_events')
+      .select('id, exam_id, starts_at, ends_at')
+      .eq('id', params.mockEventId)
+      .maybeSingle()
+    const now = Date.now()
+    if (
+      !event ||
+      event.exam_id !== params.examId ||
+      now < new Date(event.starts_at).getTime() ||
+      now >= new Date(event.ends_at).getTime()
+    ) {
+      throw new Error('This mock event is not open')
+    }
+    if (!(await hasExamAccess(user.id, event.exam_id))) {
+      throw new Error('Pro is required to sit this mock event.')
+    }
+    mockEventId = event.id
+  }
+
   const [examAccess, mockDefaults] = await Promise.all([
     hasExamAccess(user.id, params.examId),
     params.mode === 'mock' ? getMockDefaults(examSlug) : Promise.resolve(null),
@@ -243,18 +270,23 @@ export async function createSession(params: CreateSessionParams) {
   }
 
   let timeLimitSeconds: number | null = null
-  let effectiveCount = params.questionCount
+  // Bound the client-supplied count: an unbounded or null p_limit would
+  // return the whole bank and bulk-insert it as a session.
+  const requestedCount = Number.isFinite(params.questionCount)
+    ? Math.trunc(params.questionCount)
+    : 10
+  let effectiveCount = Math.min(Math.max(1, requestedCount), 400)
 
   if (mockDefaults) {
     if (mockDefaults.time_limit_seconds !== null) {
       timeLimitSeconds = mockDefaults.time_limit_seconds
     }
     if (mockDefaults.question_count !== null) {
-      effectiveCount = mockDefaults.question_count
+      effectiveCount = Math.min(Math.max(1, mockDefaults.question_count), 400)
     }
   }
-  if (params.questionCountOverride && params.questionCountOverride > 0) {
-    effectiveCount = params.questionCountOverride
+  if (params.questionCountOverride && Number.isFinite(params.questionCountOverride)) {
+    effectiveCount = Math.min(Math.max(1, Math.trunc(params.questionCountOverride)), 400)
   }
   // Free JAMB mocks are capped at 300 questions; Pro sits the full paper.
   if (isFreeMock && examSlug === 'jamb') {
@@ -274,11 +306,19 @@ export async function createSession(params: CreateSessionParams) {
 
   const isFree = !hasAccess
 
-  const [session, lockedPool] = await Promise.all([
-    createExamSession(user.id, params.examId, params.mode, timeLimitSeconds, params.mockEventId ?? null),
-    isFree ? isLockedPoolExam(supabase, params.examId) : Promise.resolve(false),
-  ] as const)
-  const questionSeed = params.mockEventId ? `mock-event:${params.mockEventId}` : session.id
+  let session: { id: string; started_at: string }
+  let lockedPool = false
+  try {
+    ;[session, lockedPool] = await Promise.all([
+      createExamSession(user.id, params.examId, params.mode, timeLimitSeconds, mockEventId),
+      isFree ? isLockedPoolExam(supabase, params.examId) : Promise.resolve(false),
+    ] as const)
+  } catch (err) {
+    // A claim taken for a free mock must not survive a failed session start.
+    await releaseClaim()
+    throw err instanceof Error ? err : new Error('Could not start this session')
+  }
+  const questionSeed = mockEventId ? `mock-event:${mockEventId}` : session.id
 
   let questions: SessionQuestion[]
   // JAMB papers keep their real shape (English 60 and 3 electives at 40)
@@ -379,11 +419,6 @@ export async function createSession(params: CreateSessionParams) {
     }
   }
 
-  const rows = questions.map((q) => ({
-    session_id: session.id,
-    question_id: q.id,
-  }))
-
   // Interleaving (practice mode, multi-subject): round-robin the main set
   // by subject so retrieval mixes topics instead of blocking them
   // (Rohrer & Taylor). Single-subject sets pass through untouched.
@@ -430,7 +465,6 @@ export async function createSession(params: CreateSessionParams) {
     if (warmup.length > 0) {
       warmupIds = warmup.map((q) => q.id)
       finalQuestions = [...warmup, ...questions]
-      rows.unshift(...warmup.map((q) => ({ session_id: session.id, question_id: q.id })))
     }
   }
 
@@ -456,7 +490,13 @@ export async function createSession(params: CreateSessionParams) {
   // Session rows are server-authored: the client role holds neither INSERT
   // nor UPDATE on exam_sessions/session_answers. The question set above was
   // selected here, so the service-role write is safe after the auth and
-  // entitlement checks in this action.
+  // entitlement checks in this action. `position` preserves the served order
+  // (warm-up first, then the interleaved set) for review and resume.
+  const rows = finalQuestions.map((q, index) => ({
+    session_id: session.id,
+    question_id: q.id,
+    position: index,
+  }))
   const admin = createAdminClient()
   const { error: answersError } = await admin.from('session_answers').insert(rows)
   if (answersError) {

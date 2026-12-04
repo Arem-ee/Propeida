@@ -157,10 +157,14 @@ export async function PUT(request: Request) {
 
     const update: Record<string, unknown> = {
       exam_id, subject_id, question_text,
-      options: normalizeOptions(options).filter(
-        (o) => o.key !== 'e' || ((o.text ?? '') as string).trim(),
-      ),
       correct_answer, explanation: explanation || null, difficulty,
+    }
+    // Only touch options when the caller sent them: a partial update (for
+    // example a status change) must not erase the stored options.
+    if (options !== undefined) {
+      update.options = normalizeOptions(options).filter(
+        (o) => o.key !== 'e' || ((o.text ?? '') as string).trim(),
+      )
     }
     if (body.cognitive_level !== undefined) {
       if (body.cognitive_level !== null && !['remember', 'understand', 'apply', 'analyze'].includes(body.cognitive_level)) {

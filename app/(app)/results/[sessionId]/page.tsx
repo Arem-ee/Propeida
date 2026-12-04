@@ -81,8 +81,16 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
     )
   }
 
-  const correctCount = data.questions.filter((q) => q.isCorrect === true).length
-  const totalCount = data.questions.length
+  // Mock results deliberately withhold the questions, so the header must read
+  // the score from the result row (and the subject totals) instead of the
+  // empty review list.
+  const isMock = data.session.mode === 'mock'
+  const correctCount = isMock
+    ? data.result.score
+    : data.questions.filter((q) => q.isCorrect === true).length
+  const totalCount = isMock
+    ? data.subjectBreakdown.reduce((sum, sb) => sum + sb.total, 0)
+    : data.questions.length
   const accuracyPct = Math.round(data.result.accuracy * 100)
 
   const daysUntil = (iso: string | null | undefined): string | null => {

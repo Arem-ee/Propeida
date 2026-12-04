@@ -57,11 +57,14 @@ export async function submitInquiry(data: {
     throw new Error('University name is required')
   }
 
-  const combined = [data.organization, data.message].filter(Boolean).join('.\n')
-  const messageError = validateMessage(combined)
-  if (messageError) {
-    if (!data.message) throw new Error(messageError)
+  if (!Object.prototype.hasOwnProperty.call(TYPE_LABELS, data.type)) {
+    throw new Error('Invalid inquiry type')
   }
+
+  const combined = [data.organization, data.message].filter(Boolean).join('.\n')
+  const messageError = validateMessage(data.message)
+  if (messageError) throw new Error(messageError)
+  if (combined.length > MAX_MESSAGE_LENGTH) throw new Error('Message is too long')
 
   const headersList = await headers()
   const ip = getClientIp((name) => headersList.get(name))

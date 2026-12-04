@@ -46,6 +46,12 @@ function CallbackContent() {
       try {
         const res = await fetch(`/api/paystack/verify?reference=${encodeURIComponent(reference)}`)
         const data = await res.json()
+        // A newer poll may have started while this request was in flight;
+        // its status must not be overwritten by this stale answer.
+        if (stopped) {
+          pollingRef.current = false
+          return
+        }
 
         if (data.status === 'success') {
           pollingRef.current = false

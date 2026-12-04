@@ -18,8 +18,14 @@ export async function createClient() {
           cookiesToSet.forEach(({ name, value, options }) => {
             // Preserve the attributes Supabase hands us (maxAge, sameSite,
             // path); dropping them turns refreshed tokens into
-            // browser-session cookies that vanish on close.
-            cookieStore.set(name, value, options as Parameters<typeof cookieStore.set>[2])
+            // browser-session cookies that vanish on close. Server Components
+            // cannot write cookies, so a refresh there is dropped on purpose
+            // instead of crashing the render; middleware persists it.
+            try {
+              cookieStore.set(name, value, options as Parameters<typeof cookieStore.set>[2])
+            } catch {
+              // Read-only render context.
+            }
           })
         },
       },

@@ -451,13 +451,13 @@ export async function leaveSquad(): Promise<void> {
   if (!user) throw new Error('Please sign in again')
 
   const admin = createAdminClient()
-  const { error: flagError } = await admin.from('profiles').update({ squads_enabled: false }).eq('id', user.id)
-  if (flagError) {
-    void reportError('squad/disable-flag', flagError)
-    throw new Error('Could not update your squad settings')
-  }
+  // Leave first: if the RPC fails the learner is still a member and must keep
+  // squads enabled.
   const { error } = await supabase.rpc('leave_my_squad')
   if (error) throw new Error('Could not leave your squad')
+
+  const { error: flagError } = await admin.from('profiles').update({ squads_enabled: false }).eq('id', user.id)
+  if (flagError) void reportError('squad/disable-flag', flagError)
 
   revalidatePath('/squad')
 }
@@ -501,29 +501,24 @@ export async function createSquadMockWindow(startsAt: string): Promise<{ windowI
   const membership = await getMembershipWithExam(admin, user.id)
   if (!membership) throw new Error('Join a squad before scheduling a mock window')
 
-  const { data: existing } = await admin
-    .from('squad_mock_windows')
-    .select('id')
-    .eq('squad_id', membership.squadId)
-    .gte('starts_at', new Date(Date.now() - 60 * 60 * 1000).toISOString())
-    .limit(1)
-    .maybeSingle()
-  if (existing) throw new Error('Your squad already has a mock window')
-
-  const { data, error } = await admin
-    .from('squad_mock_windows')
-    .insert({
-      squad_id: membership.squadId,
-      exam_id: membership.examId,
-      created_by: user.id,
-      starts_at: start.toISOString(),
-    })
-    .select('id')
-    .single()
-  if (error || !data) throw new Error('Could not schedule the mock window')
+  // Check and insert under one lock inside the RPC, so two members clicking at
+  // the same time cannot create two windows.
+  const { data: windowId, error } = await admin.rpc('create_squad_mock_window', {
+    p_squad_id: membership.squadId,
+    p_exam_id: membership.examId,
+    p_created_by: user.id,
+    p_starts_at: start.toISOString(),
+  })
+  if (error || !windowId) {
+    throw new Error(
+      /already has a mock window/i.test(error?.message ?? '')
+        ? 'Your squad already has a mock window'
+        : 'Could not schedule the mock window',
+    )
+  }
 
   revalidatePath('/squad')
-  return { windowId: data.id as string }
+  return { windowId: windowId as string }
 }
 
 export async function cancelSquadMockWindow(windowId: string): Promise<void> {

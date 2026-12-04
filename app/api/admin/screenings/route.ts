@@ -109,8 +109,14 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: err instanceof Error ? err.message : 'Invalid fields' }, { status: 400 })
     }
 
-    const { error } = await supabase.from('school_screenings').update(payload).eq('id', id)
+    const { data: updated, error } = await supabase
+      .from('school_screenings')
+      .update(payload)
+      .eq('id', id)
+      .select('id')
+      .maybeSingle()
     if (error) return NextResponse.json({ error: 'Failed to update screening' }, { status: 500 })
+    if (!updated) return NextResponse.json({ error: 'Screening not found' }, { status: 404 })
     return NextResponse.json({ success: true })
   } catch (err) {
     return adminErrorResponse(err)

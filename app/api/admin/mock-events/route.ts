@@ -49,12 +49,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'The event must end after it starts' }, { status: 400 })
     }
 
-    const { count: attempts } = await supabase
-      .from('mock_events')
-      .select('id', { count: 'exact', head: true })
-      .eq('exam_id', exam_id)
-    const suffix = attempts && attempts > 0 ? `-${attempts + 1}` : ''
-    const slug = `${slugify(name)}${suffix}`
+    // Pick a free slug: a count-based suffix reuses a deleted event's slug.
+    const baseSlug = slugify(name)
+    let slug = baseSlug
+    let suffix = 1
+    while (true) {
+      const { data: taken } = await supabase
+        .from('mock_events')
+        .select('id')
+        .eq('slug', slug)
+        .maybeSingle()
+      if (!taken) break
+      suffix += 1
+      slug = `${baseSlug}-${suffix}`
+    }
 
     const { data, error } = await supabase
       .from('mock_events')
@@ -70,7 +78,7 @@ export async function POST(request: Request) {
       })
       .select('id, slug')
       .single()
-    if (error) return NextResponse.json({ error: error.message ?? 'Failed to create the event' }, { status: 500 })
+    if (error) return NextResponse.json({ error: 'Failed to create the event' }, { status: 500 })
     return NextResponse.json({ success: true, id: data.id, slug: data.slug })
   } catch (err) {
     return adminErrorResponse(err)
@@ -99,8 +107,14 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: 'The event must end after it starts' }, { status: 400 })
     }
 
-    const { error } = await supabase.from('mock_events').update(updates).eq('id', id)
-    if (error) return NextResponse.json({ error: error.message ?? 'Failed to update the event' }, { status: 500 })
+    const { data: updated, error } = await supabase
+      .from('mock_events')
+      .update(updates)
+      .eq('id', id)
+      .select('id')
+      .maybeSingle()
+    if (error) return NextResponse.json({ error: 'Failed to update the event' }, { status: 500 })
+    if (!updated) return NextResponse.json({ error: 'Event not found' }, { status: 404 })
     return NextResponse.json({ success: true })
   } catch (err) {
     return adminErrorResponse(err)

@@ -13,7 +13,10 @@ export async function POST(request: Request) {
 
     const supabase = createAdminClient()
 
-    await supabase.from('session_answers').delete().in('question_id', ids)
+    const { error: answersError } = await supabase.from('session_answers').delete().in('question_id', ids)
+    if (answersError) {
+      return NextResponse.json({ error: 'Failed to remove the questions’ answer history' }, { status: 500 })
+    }
 
     const { error } = await supabase.from('questions').delete().in('id', ids)
     if (error) return NextResponse.json({ error: 'Failed to delete questions' }, { status: 500 })

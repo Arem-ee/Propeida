@@ -49,9 +49,10 @@ export async function getNearestCohort(
   const pick = verifiedDated ?? withDates[0] ?? [...rows].sort((a, b) => b.year - a.year)[0]
   if (!pick) return null
 
+  const startsAt = pick.starts_at ? new Date(pick.starts_at).getTime() : null
   const daysLeft =
-    pick.verified && pick.starts_at
-      ? Math.max(0, Math.ceil((new Date(pick.starts_at).getTime() - now) / 86400000))
+    pick.verified && startsAt !== null && startsAt > now
+      ? Math.max(0, Math.ceil((startsAt - now) / 86400000))
       : null
 
   let weeklyActive = 0
@@ -90,7 +91,7 @@ export async function getExamHorizonDays(
   for (const row of data as { exam_id: string; starts_at: string | null; verified: boolean }[]) {
     if (!allowed.has(row.exam_id)) continue
     if (!row.verified || !row.starts_at) continue
-    const diff = Math.round((new Date(row.starts_at).getTime() - now) / 86400000)
+    const diff = Math.ceil((new Date(row.starts_at).getTime() - now) / 86400000)
     if (diff > 0 && (best === null || diff < best)) best = diff
   }
   return best

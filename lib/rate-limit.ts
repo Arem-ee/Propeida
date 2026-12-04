@@ -30,18 +30,17 @@ export async function checkRateLimit(
   if (!client) return checkMemoryRateLimit(key, maxRequests, windowMs)
 
   try {
-    const count = await client.incr(key)
-    if (count === 1) {
-      // INCR and PEXPIRE are two round trips; if PEXPIRE fails after INCR
-      // lands, the key would live forever and block this IP forever. Roll the
-      // key back instead — the next request then starts the window fresh.
-      try {
-        await client.pexpire(key, windowMs)
-      } catch {
-        await client.del(key).catch(() => {})
-        return checkMemoryRateLimit(key, maxRequests, windowMs)
-      }
-    }
+    // INCR + TTL in one atomic script: a key can never survive without an
+    // expiry (the old two-round-trip version could leave an IP blocked
+    // forever if both PEXPIRE and the compensating DEL failed). PTTL repairs
+    // any legacy key that already lost its TTL.
+    const count = Number(
+      await client.eval(
+        "local c = redis.call('INCR', KEYS[1]) if redis.call('PTTL', KEYS[1]) < 0 then redis.call('PEXPIRE', KEYS[1], ARGV[1]) end return c",
+        [key],
+        [windowMs],
+      ),
+    )
     if (count > maxRequests) {
       return { allowed: false, remaining: 0 }
     }
