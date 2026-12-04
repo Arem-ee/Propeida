@@ -120,6 +120,7 @@ interface MasteryRow {
   subject_id: string
   mastery_score: number
   consecutive_successes: number
+  updated_at: string | null
 }
 
 /**
@@ -198,7 +199,7 @@ export async function applySubjectEvidence(
   // needs `.is(...)`.
   let priorQuery = admin
     .from('learner_topic_mastery')
-    .select('subject_id, mastery_score, consecutive_successes')
+    .select('subject_id, mastery_score, consecutive_successes, updated_at')
     .eq('user_id', userId)
     .is('topic_id', null)
   priorQuery = examId === null ? priorQuery.is('exam_id', null) : priorQuery.eq('exam_id', examId)
@@ -211,59 +212,97 @@ export async function applySubjectEvidence(
 
   const now = new Date()
 
+  // Re-read one subject row with the same path scoping used everywhere.
+  const readPrior = async (subjectId: string): Promise<MasteryRow | null> => {
+    let query = admin
+      .from('learner_topic_mastery')
+      .select('subject_id, mastery_score, consecutive_successes, updated_at')
+      .eq('user_id', userId)
+      .eq('subject_id', subjectId)
+      .is('topic_id', null)
+    query = examId === null ? query.is('exam_id', null) : query.eq('exam_id', examId)
+    const { data } = await query.maybeSingle()
+    return (data as MasteryRow | null) ?? null
+  }
+
   for (const [subjectId, ev] of bySubject) {
     const accuracy = ev.total > 0 ? ev.correct / ev.total : 0
-    const prev = prior.get(subjectId)
-    const prevScore = prev?.mastery_score ?? 0
-    const score = Math.round(
-      Math.min(100, Math.max(0, prevScore + MASTERY_CONFIG.alpha * (accuracy * 100 - prevScore))),
-    )
-    const success = accuracy >= MASTERY_CONFIG.successThreshold
-    const successes = success ? (prev?.consecutive_successes ?? 0) + 1 : 0
-    const nextReviewAt = new Date(now.getTime() + nextReviewInDays(successes, horizonDays) * 86400000)
-    // Secured is a milestone, not a score: fire once when a subject crosses
-    // into secured, never on every later success. Anonymous and best-effort.
-    const newlySecured =
-      statusForScore(score) === 'secured' &&
-      (!prev || statusForScore(prevScore) !== 'secured')
 
-    // Explicit update-or-insert: the uniqueness lives in a partial index
-    // (topic_id IS NULL), which upsert arbiters cannot address.
-    const row = {
-      user_id: userId,
-      exam_id: examId,
-      subject_id: subjectId,
-      topic_id: null,
-      mastery_score: score,
-      status: statusForScore(score),
-      consecutive_successes: successes,
-      last_evidence_at: now.toISOString(),
-      next_review_at: nextReviewAt.toISOString(),
-      updated_at: now.toISOString(),
+    const compute = (prev: MasteryRow | null) => {
+      const prevScore = prev?.mastery_score ?? 0
+      const score = Math.round(
+        Math.min(100, Math.max(0, prevScore + MASTERY_CONFIG.alpha * (accuracy * 100 - prevScore))),
+      )
+      const success = accuracy >= MASTERY_CONFIG.successThreshold
+      const successes = success ? (prev?.consecutive_successes ?? 0) + 1 : 0
+      const nextReviewAt = new Date(now.getTime() + nextReviewInDays(successes, horizonDays) * 86400000)
+      // Secured is a milestone, not a score: fire once when a subject crosses
+      // into secured, never on every later success. Anonymous and best-effort.
+      const newlySecured =
+        statusForScore(score) === 'secured' &&
+        (!prev || statusForScore(prevScore) !== 'secured')
+      return {
+        success,
+        nextReviewAt,
+        newlySecured,
+        row: {
+          user_id: userId,
+          exam_id: examId,
+          subject_id: subjectId,
+          topic_id: null,
+          mastery_score: score,
+          status: statusForScore(score),
+          consecutive_successes: successes,
+          last_evidence_at: now.toISOString(),
+          next_review_at: nextReviewAt.toISOString(),
+          updated_at: now.toISOString(),
+        },
+      }
     }
-    if (prev) {
-      const { error: updateError } = await admin
-        .from('learner_topic_mastery')
-        .update(row)
-        .eq('user_id', userId)
-        .eq('subject_id', subjectId)
-        .is('topic_id', null)
-        .is('exam_id', examId)
-      if (updateError) void reportError('mastery/update', updateError)
-    } else {
-      const { error: insertError } = await admin.from('learner_topic_mastery').insert(row)
-      if (insertError?.code === '23505') {
-        // A concurrent completion inserted first: apply this evidence on top.
-        await admin
+
+    let prev = prior.get(subjectId) ?? null
+    let outcome = compute(prev)
+    let saved = false
+
+    // Optimistic concurrency: the update only matches if nobody changed the
+    // row since we read it. On a miss we re-read and recompute, so two
+    // simultaneous completions both land instead of the last one winning.
+    for (let attempt = 0; attempt < 3 && !saved; attempt++) {
+      if (prev) {
+        let updateQuery = admin
           .from('learner_topic_mastery')
-          .update(row)
+          .update(outcome.row)
           .eq('user_id', userId)
           .eq('subject_id', subjectId)
           .is('topic_id', null)
-          .is('exam_id', examId)
-      } else if (insertError) {
-        void reportError('mastery/insert', insertError)
+        updateQuery = examId === null ? updateQuery.is('exam_id', null) : updateQuery.eq('exam_id', examId)
+        if (prev.updated_at) updateQuery = updateQuery.eq('updated_at', prev.updated_at)
+        const { data: updated, error } = await updateQuery.select('subject_id')
+        if (!error && updated && updated.length > 0) {
+          saved = true
+          break
+        }
+        if (error) void reportError('mastery/update', error)
+        prev = await readPrior(subjectId)
+        outcome = compute(prev)
+      } else {
+        const { error } = await admin.from('learner_topic_mastery').insert(outcome.row)
+        if (!error) {
+          saved = true
+          break
+        }
+        if (error.code === '23505') {
+          // A concurrent completion inserted first: recompute on top of it.
+          prev = await readPrior(subjectId)
+          outcome = compute(prev)
+          continue
+        }
+        void reportError('mastery/insert', error)
+        break
       }
+    }
+    if (!saved) {
+      void reportError('mastery/contended', new Error(`could not persist mastery for subject ${subjectId}`))
     }
 
     // The queue reflects the current model, not history: supersede stale due
@@ -277,19 +316,19 @@ export async function applySubjectEvidence(
     supersede = examId === null ? supersede.is('exam_id', null) : supersede.eq('exam_id', examId)
     await supersede
 
-    if (!success) {
+    if (!outcome.success) {
       await admin.from('review_queue').insert({
         user_id: userId,
         exam_id: examId,
         subject_id: subjectId,
         topic_id: null,
-        due_at: nextReviewAt.toISOString(),
+        due_at: outcome.nextReviewAt.toISOString(),
         state: 'due',
         source_session_id: sourceSessionId,
       })
     }
 
-    if (newlySecured) {
+    if (outcome.newlySecured) {
       void sendCohortGhostPush(userId, subjectId)
     }
   }
