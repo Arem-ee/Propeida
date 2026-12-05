@@ -94,7 +94,7 @@ function init() {
   const showcaseNav = document.getElementById('showcaseNav');
   const pills = document.querySelectorAll('.showcase-pill');
 
-  if (showcaseViewport && showcaseRig && pills.length > 0) {
+  if (showcaseViewport && showcaseRig) {
     let currentPhase = 1;
     const totalPhases = 4;
     const phaseDurations = [3000, 2400, 4200, 3600]; // Duration per phase in ms

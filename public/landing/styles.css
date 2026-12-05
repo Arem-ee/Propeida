@@ -2398,3 +2398,211 @@ body:not(.js-observer-ready) .table-cross-icon path {
 
 /* --- Contrast fix flagged by Lighthouse --- */
 .footer-copyright { color: #94A3B8; }
+
+/* ==========================================================================
+   PHONE REALISM + APP UI (2026-12)
+   ========================================================================== */
+
+/* --- Chassis: layered titanium frame, tighter bezel --- */
+.showcase-phone {
+  height: clamp(700px, 88vh, 760px);
+  background: linear-gradient(150deg, #3A3E47 0%, #14161C 18%, #05060A 52%, #101218 78%, #2B2F37 100%);
+  border-radius: 54px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.09),
+    inset 0 0 0 4px #0A0B0F,
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 0 0 3.5px #15171C,
+    0 0 0 5px #08090C,
+    0 32px 64px -14px rgba(0, 0, 0, 0.7),
+    0 64px 130px -30px rgba(15, 23, 42, 0.4);
+}
+.phone-screen {
+  border-radius: 51px;
+  padding: 3px;
+  background: #000000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+.screen-view {
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  border-radius: 48px;
+}
+.phone-glass-sheen {
+  inset: 4px;
+  border-radius: 50px;
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 22%, transparent 46%),
+    radial-gradient(120% 55% at 82% 6%, rgba(255, 255, 255, 0.09), transparent 60%);
+  mix-blend-mode: screen;
+}
+.phone-dynamic-island {
+  width: 100px;
+  height: 28px;
+  top: 12px;
+  padding-right: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.island-camera {
+  width: 11px;
+  height: 11px;
+  background: radial-gradient(circle at 34% 32%, #243044 0%, #070A10 58%, #02040A 100%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+.hw-btn {
+  background: linear-gradient(180deg, #565B66 0%, #23262D 42%, #0B0E13 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+.ios-status-bar { height: 52px; padding: 14px 26px 0; }
+.status-time { font-size: 0.92rem; }
+.status-5g { font-size: 0.66rem; }
+
+/* --- Paper chaos: a real booklet page --- */
+.screen-chaos {
+  background: radial-gradient(130% 100% at 0% 0%, #FFFEF8 0%, #F8F2E1 60%, #F0E8D3 100%);
+  padding: 56px 20px 26px;
+}
+.paper-texture {
+  opacity: 0.55;
+  background-image: radial-gradient(rgba(120, 100, 60, 0.12) 0.6px, transparent 0.8px);
+  background-size: 5px 5px;
+}
+.paper-stamp { font-size: 0.66rem; letter-spacing: 0.12em; padding-bottom: 8px; margin-bottom: 12px; }
+.paper-qnum { font-size: 0.76rem; }
+.paper-question { font-family: Georgia, 'Times New Roman', serif; font-size: 0.94rem; line-height: 1.5; }
+.paper-options { gap: 10px; }
+.paper-option {
+  padding: 10px 12px;
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(90, 70, 30, 0.05);
+  font-size: 0.84rem;
+}
+.paper-option .opt-key {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 9px;
+  border-radius: 50%;
+  border: 1px solid #D6CBB4;
+  background: #FFFDF7;
+  font-size: 0.68rem;
+}
+.paper-option.is-wrong-picked .opt-key { border-color: #FCA5A5; background: #FFF1F2; color: #B91C1C; }
+.paper-verdict {
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 14px;
+  box-shadow: 0 6px 14px -10px rgba(220, 38, 38, 0.4);
+}
+
+/* --- Clarity app: a real mobile product screen --- */
+.screen-clarity {
+  background: linear-gradient(180deg, #F8FAFC 0%, #EDF1F6 100%);
+  padding: 54px 16px 14px;
+}
+.app-micro-header {
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+.app-crumb { gap: 6px; font-size: 0.72rem; }
+.crumb-back {
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #0F172A;
+  margin-top: -3px;
+  font-weight: 600;
+}
+.cbt-timer { font-variant-numeric: tabular-nums; font-size: 0.7rem; padding: 3px 9px; }
+.app-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.app-progress span {
+  display: block;
+  height: 100%;
+  width: 62%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563EB, #38BDF8);
+}
+.layer-base {
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 14px 30px -18px rgba(15, 23, 42, 0.35), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+.propeida-card-header { margin-bottom: 9px; }
+.propeida-question { font-size: 0.92rem; line-height: 1.45; }
+.propeida-options { gap: 8px; }
+.p-opt {
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
+}
+.p-opt-radio {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #FFFFFF;
+  font-size: 0.62rem;
+}
+.p-opt-wrong .p-opt-radio { border-color: #FCA5A5; background: #FFF1F2; color: #DC2626; }
+.p-opt-correct .p-opt-radio { border-color: #86EFAC; background: #ECFDF5; color: #15803D; }
+.p-opt-tag { font-size: 0.6rem; }
+.layer-mid {
+  border-radius: 20px;
+  padding: 13px 15px;
+  box-shadow: 0 12px 26px -18px rgba(37, 99, 235, 0.4), 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.layer-top { border-radius: 20px; padding: 13px 15px; }
+.app-action-bar {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 10px;
+}
+.app-flag {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #64748B;
+  font-size: 0.95rem;
+}
+.app-primary {
+  flex: 1;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 20px -10px rgba(37, 99, 235, 0.8);
+}
+
+/* --- Mastery modal polish --- */
+.mastery-modal {
+  border-radius: 30px;
+  padding: 30px 22px 24px;
+  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.5);
+}
+.mastery-ring-wrap { width: 108px; height: 108px; }
+.mastery-badge-streak { font-size: 0.72rem; }

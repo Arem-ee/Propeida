@@ -163,30 +163,6 @@
         <p class="showcase-subheading js-reveal-item">
           Past-question booklets give you answers without explanations. Watch how Propeida diagnoses your mistakes and breaks down every step in real-time.
         </p>
-
-        <!-- Interactive Phase Controller Pills -->
-        <div class="showcase-pills-nav js-reveal-item" id="showcaseNav" role="tablist" aria-label="Interactive demonstration steps">
-          <button class="showcase-pill is-active" data-phase="1" role="tab" aria-selected="true" id="pill-phase-1">
-            <span class="pill-num">01</span>
-            <span class="pill-label">Paper Chaos</span>
-            <span class="pill-progress"><span class="pill-progress-fill"></span></span>
-          </button>
-          <button class="showcase-pill" data-phase="2" role="tab" aria-selected="false" id="pill-phase-2">
-            <span class="pill-num">02</span>
-            <span class="pill-label">The Clarity Scan</span>
-            <span class="pill-progress"><span class="pill-progress-fill"></span></span>
-          </button>
-          <button class="showcase-pill" data-phase="3" role="tab" aria-selected="false" id="pill-phase-3">
-            <span class="pill-num">03</span>
-            <span class="pill-label">3D Exploded Diagnostic</span>
-            <span class="pill-progress"><span class="pill-progress-fill"></span></span>
-          </button>
-          <button class="showcase-pill" data-phase="4" role="tab" aria-selected="false" id="pill-phase-4">
-            <span class="pill-num">04</span>
-            <span class="pill-label">Mastery Secured</span>
-            <span class="pill-progress"><span class="pill-progress-fill"></span></span>
-          </button>
-        </div>
       </div>
 
       <!-- 3D Interactive Stage Viewport -->
@@ -283,11 +259,13 @@
                 <!-- App Status Header -->
                 <div class="app-micro-header">
                   <div class="app-crumb">
+                    <span class="crumb-back" aria-hidden="true">&#8249;</span>
                     <span class="crumb-icon">📘</span>
                     <span>English &bull; Lexis &amp; Structure</span>
                   </div>
-                  <span class="cbt-timer">⏱️ 01:24</span>
+                  <span class="cbt-timer">&#9201; 01:24</span>
                 </div>
+                <div class="app-progress" aria-hidden="true"><span></span></div>
 
                 <!-- 3D LAYER 1 (Base): Clean Question Card -->
                 <div class="propeida-layer layer-base" id="layerBase">
@@ -343,6 +321,12 @@
                   <p class="top-chip-body">
                     You confused words with identical sounds. Added to your upcoming Spaced Review deck.
                   </p>
+                </div>
+
+                <!-- Bottom action bar completes the app-screen feel -->
+                <div class="app-action-bar" aria-hidden="true">
+                  <span class="app-flag">&#9873;</span>
+                  <span class="app-primary">Continue</span>
                 </div>
 
                 <!-- STATE 4: CELEBRATION & MASTERY POP (Phase 4) -->
