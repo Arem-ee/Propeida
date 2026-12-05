@@ -2276,6 +2276,10 @@ body:not(.js-observer-ready) .table-cross-icon path {
   -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
 }
+
+/* Three-line headline: 13em measured as exactly 3 lines and scales with the
+   clamp font size, so the rhythm holds at every breakpoint. */
+.hero-headline { max-width: 13em; }
 .hero-students-banner-img {
   animation: hero-float 12s ease-in-out infinite alternate;
   will-change: transform;
