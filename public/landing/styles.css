@@ -2622,23 +2622,7 @@ body:not(.js-observer-ready) .table-cross-icon path {
   gap: clamp(2rem, 5vw, 4.5rem);
 }
 .showcase-copy { max-width: 540px; }
-.showcase-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 1rem;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #2563EB;
-}
-.showcase-kicker .showcase-badge-dot {
-  width: 8px;
-  height: 8px;
-  margin: 0;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
-}
+
 .showcase-copy .section-heading { text-align: left; }
 .showcase-copy .section-heading::after { margin-inline: 0; }
 .showcase-copy .showcase-subheading {
