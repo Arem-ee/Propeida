@@ -2422,6 +2422,59 @@ body:not(.js-observer-ready) .table-cross-icon path {
 .footer-copyright { color: #94A3B8; }
 
 /* ==========================================================================
+   SCROLL REVEALS: varied by element, staggered when they arrive together
+   ========================================================================== */
+
+/* Cards land with weight. */
+.js-observer-ready .exam-card.js-will-reveal {
+  transform: translateY(38px) scale(0.96);
+}
+.js-observer-ready .blog-card.js-will-reveal {
+  transform: translateY(28px) rotate(-1deg) scale(0.98);
+}
+
+/* Rows slide in from the side. */
+.js-observer-ready .table-row.js-will-reveal {
+  transform: translateX(-18px);
+}
+
+/* The map leans in from its own side. */
+.js-observer-ready .map-stage.js-will-reveal {
+  transform: translateX(-56px) rotate(-2deg) scale(0.96);
+}
+
+/* The demo copy slides, the phone settles. */
+.js-observer-ready .showcase-copy .js-will-reveal {
+  transform: translateX(-26px);
+}
+.js-observer-ready .showcase-viewport.js-will-reveal {
+  transform: translateY(30px) scale(0.97);
+}
+
+/* The closing ask grows in. */
+.js-observer-ready .section-cta .js-will-reveal {
+  transform: scale(0.95);
+}
+
+/* Headings draw their rule as they arrive. */
+.section-heading::after {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-standard) 200ms;
+}
+.section-heading.is-revealed::after,
+.is-revealed .section-heading::after,
+body:not(.js-observer-ready) .section-heading::after {
+  transform: scaleX(1);
+}
+.text-center.section-heading::after,
+.text-center .section-heading::after,
+.exams-header .section-heading::after {
+  transform-origin: center;
+}
+.map-story-content .section-heading::after { display: none; }
+
+/* ==========================================================================
    PHONE REALISM + APP UI (2026-12)
    ========================================================================== */
 

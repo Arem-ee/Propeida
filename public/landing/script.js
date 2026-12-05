@@ -174,17 +174,26 @@ function init() {
     document.body.classList.add('js-observer-ready');
 
     const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+      const arriving = entries.filter((entry) => entry.isIntersecting);
+      arriving.forEach((entry, index) => {
         const target = entry.target;
-
+        // Elements that arrive in the same batch stagger in. The timing is
+        // inline only for the reveal, then cleared so later hover motion is
+        // immediate again.
+        const delay = arriving.length > 1 ? Math.min(index, 6) * 90 : 0;
+        target.style.transition =
+          `opacity 800ms var(--ease-standard) ${delay}ms, transform 900ms var(--ease-standard) ${delay}ms`;
+        void target.offsetWidth;
         target.classList.remove('js-will-reveal');
         target.classList.add('is-revealed');
+        window.setTimeout(() => {
+          target.style.transition = '';
+        }, 1000 + delay);
 
         if (target.classList.contains('map-stage')) {
           setTimeout(() => {
             target.classList.add('has-sway');
-          }, 1150);
+          }, 1150 + delay);
         }
 
         obs.unobserve(target);
