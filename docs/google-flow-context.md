@@ -1,20 +1,20 @@
 # Propeida motion context for Google Flow
 
-**What this file is.** A single reference document that gives an AI video model the whole
-Propeida context: what the product is, who it is for, what it actually does, how it looks and
-sounds, and the exact kinetic-typography motion language we want. Paste the master prompt
-(§1) into Flow for a quick start, or paste the block that matches the shot you are making.
-Attach this file as context when the tool supports a reference document.
+**What this file is.** The context an AI video model needs to make Propeida ads: what the
+product does, who it is for, how it looks and sounds, and the exact kinetic-typography
+motion language. Paste the master prompt (§1) for a full ad, or paste one scene block
+(§8) for a single shot. Attach this file as context where the tool supports a reference
+document.
 
-**How to use it in Flow.**
+**Using it in Flow.**
 
-1. Start from §1 for a full ad. For a single shot, paste §9 with the scene you want.
-2. For exact logo, mascot and type fidelity, use image-to-video or first-frame mode with a
-   supplied frame, and paste the matching shot block as the motion instruction.
-3. Keep §10 (negative list) in every prompt. It is what stops the model drifting into
-   generic tech-ad motion.
-4. Generate at the highest frame rate the tool offers, then conform to the delivery spec in
-   §11. Motion judged at 24 fps looks cheap even when the render is smooth.
+1. §1 for a full ad. §8 for one shot.
+2. For exact logo, mascot and type fidelity, use image-to-video or first-frame mode with
+   a supplied frame, and paste the matching scene block as the motion instruction.
+3. Keep §9 (negative list) in every prompt. It is what stops the drift into generic
+   tech-ad motion.
+4. Generate at the highest frame rate available, then conform to §10. Motion judged at
+   24 fps looks cheap even when the render is smooth.
 
 ---
 
@@ -47,7 +47,7 @@ Structure:
    teaches one small idea, a worked example resolves step by step, a wrong answer is
    named kindly and repaired.
 4. Proof (18-24s): a progress ring fills, a review returns before it is forgotten.
-5. Close (24-30s): wordmark, one promise line, "Start free", "propeida.online".
+5. Close (24-30s): wordmark, one promise line, "propeida.online".
 
 Audio: no voice-over. A minimal, warm percussive bed with a soft tick on each word
 landing. Optional one-line Nigerian student voice at the close.
@@ -57,57 +57,60 @@ Finish: crisp, high contrast, no film grain, no vignette, no lens flare.
 
 ---
 
-## 2. Brand snapshot
+## 2. What Propeida is
 
-| Field | Value |
-|---|---|
-| Name | Propeida |
-| Category | Computer-based test (CBT) exam preparation |
-| Core promise | Every session ends with proof you learned something, and you only ever see the next step |
-| One-line position | Learn the topic, answer it, see why it works, then sit a mock that feels like the real hall |
-| Free tier | Real free practice and a first lesson, no card needed |
-| Paid | Depth, volume and personalisation, never access to a foundational idea |
-| Trust line | Questions are built from candidate recollections and checked by hand. Not official questions. No affiliation with JAMB, Post-UTME bodies, or any exam authority. Never claim a score or admission outcome. |
-| Language | Nigerian English, British spelling, plain connected sentences |
-| Tone | Warm, calm, encouraging, never hyped, never childish |
+Propeida is a computer-based test (CBT) exam-preparation platform for Nigerian
+candidates preparing for JAMB UTME and university Post-UTME screens. It replaces paper
+booklets and PDFs with a timed digital exam environment that works on the phone and the
+network a student actually uses.
 
-**Do not say:** "official", "guaranteed", "AI-powered everything", "crack JAMB",
-"top your class", "be number one". We do not rank, threaten streaks, or sell fear.
+**Core promise:** every session ends with proof you learned something, and you only
+ever see the next step.
+
+**Positioning:** learn the topic, answer it, see why it works, then sit a mock that
+feels like the real hall.
+
+**Trust line (keep this true in every ad):** questions are built from candidate
+recollections and checked by hand. They are not official questions. Propeida has no
+affiliation with JAMB, any Post-UTME body, or any exam authority, and it never claims a
+score or an admission outcome.
+
+**Tone:** warm, calm, encouraging. Never hyped, never childish, never fear-based.
 
 ---
 
 ## 3. Audience
 
 **Primary.** Nigerian secondary-school leavers and prospective university students,
-roughly 15 to 19, preparing for JAMB UTME or a university Post-UTME screen. They
-study on a phone, often on a mid-range Android, sometimes on a shared or metered
-connection. They already use free PDFs, paper booklets, YouTube and WhatsApp study
-groups. They are motivated but time-poor and easily discouraged by platforms that
-show a mountain of locked content.
+roughly 15 to 19, preparing for JAMB or a Post-UTME screen. They study on a phone,
+often a mid-range Android, sometimes on a shared or metered connection. They already
+use free PDFs, paper booklets, YouTube and WhatsApp study groups. They are motivated
+but time-poor, and they are quickly discouraged by platforms that show a mountain of
+locked content.
 
-**Secondary.** Parents and guardians who pay for lesson centres and practice apps,
-and who want proof the money is doing something. Small and medium lesson centres in
-Lagos, Ibadan, Abuja, Enugu and Onitsha that need a credible digital practice tool.
+**Secondary.** Parents and guardians who want proof that a lesson centre or practice
+app is doing something, and small lesson centres that need a credible digital practice
+tool.
 
 **Mindset to design for.** "I do not want another app that shouts at me. I want to
-know what to do next, and I want to feel it working." The ad should feel like a
-calm, competent friend who has already read the syllabus, not a hype machine.
+know what to do next, and I want to feel it working." The ad should feel like a calm,
+competent friend who has already read the syllabus, not a hype machine.
 
 **Cultural grounding.** Nigerian names, faces, hairstyles and settings. A blue and
-cream palette that reads calm and trustworthy, not luxury. English is the language
-of the exam, but the warmth is Nigerian.
+cream palette that reads calm and trustworthy, not luxury. English is the language of
+the exam, but the warmth is Nigerian.
 
 ---
 
-## 4. What the product actually does
+## 4. Functionality (what the ads may show)
 
-The learning loop, in order. Every ad should be honest to this sequence.
+The learning loop, in order. Every ad stays honest to this sequence.
 
 1. **Diagnose.** One question before teaching, so the starting point is real.
-2. **Learn one small idea.** A short lesson card, one concept, plain words, a
-   worked example, and a quick inline check.
-3. **Practise with explanation.** Answer one question, get the reason straight
-   away. A wrong option is mapped to a named misconception, then a repair lesson.
+2. **Learn one small idea.** A short lesson card, one concept, plain words, a worked
+   example, and a quick inline check.
+3. **Practise with explanation.** Answer one question, get the reason straight away. A
+   wrong option is mapped to a named misconception, then a repair lesson.
 4. **Sit a timed mock.** Full length, on screen, countdown visible, auto-submit at
    zero. No paper, no PDF, no second screen.
 5. **Review before forgetting.** Topics return on an expanding interval, and each
@@ -115,17 +118,18 @@ The learning loop, in order. Every ad should be honest to this sequence.
 6. **See proof.** Progress shows accuracy so far and what is secure, developing, or
    not started. It is honest about what it measures.
 
-**Signature product ideas worth showing (do not overclaim shipped status):**
+**Strong visual moments to build shots around:**
 
-- The worked example that resolves line by line, with the reason beside every step.
-- The named misconception: "you swapped the base and the power", not "wrong".
-- The review that arrives before the idea fades.
-- The growth tree concept: a named tree that grows only on genuine mastery, never on
-  logins or taps. Use it as a visual metaphor for earned progress, not as a literal
-  feature claim unless the shot is explicitly about the tree.
+- A worked example that resolves line by line, with the reason beside every step.
+- A named misconception: "you swapped the base and the power", not "wrong".
+- A review that arrives before the idea fades.
+- A progress ring that fills and then holds still.
+- The growth-tree idea as a metaphor for earned progress: a named tree that grows only
+  on genuine mastery, never on logins or taps. Use it as a metaphor, not as a literal
+  feature claim.
 
-**What we never show:** leaderboards, rank tables, streak threats, a wall of locked
-lessons, a generic chatbot, or a stock rocket-launch metaphor.
+**Never show:** leaderboards, rank tables, streak threats, a wall of locked lessons, a
+generic chatbot, or a stock rocket-launch metaphor.
 
 ---
 
@@ -134,8 +138,8 @@ lessons, a generic chatbot, or a stock rocket-launch metaphor.
 - British spelling: colour, practise (verb), practice (noun), centre, organise.
 - No em dashes. Use commas, full stops, or "and".
 - Plain, connected sentences. One main idea per sentence. Simple level-4 English.
-- Keep the necessary subject word even when it is long: "misconception",
-  "retrieval", "worked example".
+- Keep the necessary subject word even when it is long: "misconception", "retrieval",
+  "worked example".
 - Numbers and quantities are bolded in working, never shouted in the voice-over.
 - Claims are modest and true. "Shows what improved" not "guarantees mastery".
 - The mascot speaks in short, warm, human lines. It never mocks the learner.
@@ -148,7 +152,7 @@ lessons, a generic chatbot, or a stock rocket-launch metaphor.
 - "A wrong answer is a diagnosis, not a verdict."
 - "It comes back before you forget it."
 - "Every session ends with proof you learned something."
-- "Start free. No card needed."
+- "Start practising."
 - "propeida.online"
 
 ---
@@ -204,10 +208,10 @@ Rule: one blue accent per frame. If everything is blue, nothing is.
 
 ## 7. Motion design system (the core of this document)
 
-**Definition of the look.** Sharp and smooth means two things at once. Sharp is
-timing and precision: arrivals land exactly on the beat, holds are dead still, cuts
-are clean. Smooth is continuity: 60 fps, no stutter, no linear drift, no visible
-jitter, and easing that never starts or stops abruptly.
+**Definition of the look.** Sharp and smooth means two things at once. Sharp is timing
+and precision: arrivals land exactly on the beat, holds are dead still, cuts are clean.
+Smooth is continuity: 60 fps, no stutter, no linear drift, no visible jitter, and
+easing that never starts or stops abruptly.
 
 **Frame and timing.**
 
@@ -240,8 +244,8 @@ jitter, and easing that never starts or stops abruptly.
 
 **Camera.**
 
-- Locked for most shots. One slow push (2 to 4 percent over the shot) is the
-  maximum. No orbit, no handheld shake, no crash zoom.
+- Locked for most shots. One slow push (2 to 4 percent over the shot) is the maximum.
+  No orbit, no handheld shake, no crash zoom.
 - If a move is needed, it is a single deliberate dolly on a straight line.
 
 **Transitions between scenes.**
@@ -260,31 +264,16 @@ jitter, and easing that never starts or stops abruptly.
 
 **Audio.**
 
-- No voice-over for the main cut. A minimal warm percussive bed, a soft tick on
-  each word landing, a low swell into the close.
+- No voice-over for the main cut. A minimal warm percussive bed, a soft tick on each
+  word landing, a low swell into the close.
 - Optional one Nigerian student voice line at the close, recorded, not synthetic.
 - Sound must feel like a calm room, not a trailer.
 
 ---
 
-## 8. Shot grammar (the reusable building blocks)
+## 8. Scene blocks (paste one at a time)
 
-| Shot | Purpose | Motion |
-|---|---|---|
-| Word rise | A single line lands | Word-by-word rise, 96% to 100%, 2% settle |
-| Mask wipe | A phrase reveals | Crisp left-to-right mask, 8 frames |
-| Number resolve | A quantity appears | Count or snap to value, no spin |
-| Ring fill | Progress | 0 to target over 20 to 30 frames, ease-out, then still |
-| Card slide | A product idea | One card enters 24 px, settles, holds |
-| Mascot pop | Warmth beat | Scale 0.75 to 1, 6 frames, small settle, then still |
-| Match cut | Continuity | Blue underline becomes blue button |
-| Hard cut | Scene change | On the beat, no transition |
-
----
-
-## 9. Scene blocks (paste one at a time)
-
-### 9a. Hook (4 seconds)
+### 8a. Hook (4 seconds)
 
 ```text
 Paper background #fffdf8. One line, centred, huge rounded display type in
@@ -296,7 +285,7 @@ A crisp mask wipes each word in the reading direction. The line then holds dead
 still for 30 frames. No camera move. No music yet, only a soft room tone.
 ```
 
-### 9b. Turn (5 seconds)
+### 8b. Turn (5 seconds)
 
 ```text
 Same paper world. The Propeida mascot pops in at the top centre: scale 0.75 to 1
@@ -307,7 +296,7 @@ The word "why" is the only blue (#2563eb) word. Everything else is ink. Hold 30
 frames. A soft percussive tick lands on each word. No camera move.
 ```
 
-### 9c. Mechanism (9 seconds, three shots)
+### 8c. Mechanism (9 seconds, three shots)
 
 ```text
 Shot 1 (3s): A lesson card slides up 24 px and settles. Headline "We teach before
@@ -324,7 +313,7 @@ A ring fills from 0 to 72 percent over 24 frames, eases out, then holds dead sti
 Hard cuts between shots, on the beat. Locked camera throughout.
 ```
 
-### 9d. Proof (6 seconds)
+### 8d. Proof (6 seconds)
 
 ```text
 A progress ring, large, centred, on paper. It fills from 0 to the target over 30
@@ -336,12 +325,12 @@ One blue accent only. No confetti, no burst, no stock celebration. The stillness
 the reward. Hold 30 frames.
 ```
 
-### 9e. Close (6 seconds)
+### 8e. Close (6 seconds)
 
 ```text
 Paper background. The Propeida wordmark in blue display type, centred, settles from
-96% over 8 frames. Beneath it: "Start free. No card needed." in ink, word by word.
-Then "propeida.online" in #3d4b63, masked in over 6 frames.
+96% over 8 frames. Beneath it: "Start practising." in ink, word by word. Then
+"propeida.online" in #3d4b63, masked in over 6 frames.
 
 A single blue underline wipes left to right beneath the wordmark and becomes the
 button shape. Everything holds. Soft warm chord resolves. No fade to black longer
@@ -350,7 +339,7 @@ than 8 frames.
 
 ---
 
-## 10. Negative list (paste into every prompt)
+## 9. Negative list (paste into every prompt)
 
 ```text
 Avoid: generic tech-ad gradients, purple-blue neon, glassmorphism, glowing
@@ -365,7 +354,7 @@ leaderboards, rank tables, streak threats, red error cross marks, confetti burst
 
 ---
 
-## 11. Delivery specification
+## 10. Delivery specification
 
 | Item | Spec |
 |---|---|
@@ -382,7 +371,7 @@ leaderboards, rank tables, streak threats, red error cross marks, confetti burst
 
 ---
 
-## 12. Consistency checklist before approving a render
+## 11. Consistency checklist before approving a render
 
 - [ ] One blue accent per frame, everything else ink on paper.
 - [ ] Every word lands on a spring, rises, settles 2 to 3 percent, then holds still.
