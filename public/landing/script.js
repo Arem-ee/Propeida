@@ -71,12 +71,18 @@ function init() {
       const words = rawText.split(/\s+/);
       heroHeadline.innerHTML = '';
 
-      words.forEach((word) => {
+      words.forEach((word, index) => {
         const span = document.createElement('span');
         span.className = 'hero-word is-revealed';
         span.textContent = word;
         heroHeadline.appendChild(span);
+        // Real spaces keep the sentence readable for screen readers and
+        // copy/paste; the visual gap is the space itself, not a margin.
+        if (index < words.length - 1) {
+          heroHeadline.appendChild(document.createTextNode(' '));
+        }
       });
+      heroHeadline.setAttribute('aria-label', rawText);
     }
   }
 
@@ -155,28 +161,83 @@ function init() {
       });
     });
 
-    // Mouse Parallax on Desktop
-    if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-      showcaseViewport.addEventListener('mousemove', (e) => {
-        const rect = showcaseViewport.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const normX = (e.clientX - centerX) / (rect.width / 2);
-        const normY = (e.clientY - centerY) / (rect.height / 2);
+    // Pointer interaction: hover parallax with a mouse, drag with inertia on
+    // every pointer type, plus a pause while the stage is off-screen.
+    let dragging = false
+    let lastPointerX = 0
+    let lastPointerY = 0
+    let velocityX = 0
+    let velocityY = 0
+    const finePointer = window.matchMedia('(pointer: fine)').matches
+    const clampRotation = (value, min, max) => Math.min(max, Math.max(min, value))
 
-        // Limit tilt to +/- 9 degrees
-        targetRotY = normX * 9;
-        targetRotX = -normY * 8;
-      });
+    showcaseViewport.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return
+      dragging = true
+      lastPointerX = event.clientX
+      lastPointerY = event.clientY
+      velocityX = 0
+      velocityY = 0
+      showcaseViewport.classList.add('is-dragging')
+      showcaseViewport.setPointerCapture?.(event.pointerId)
+    })
 
-      showcaseViewport.addEventListener('mouseleave', () => {
-        targetRotX = 0;
-        targetRotY = 0;
-      });
+    showcaseViewport.addEventListener('pointermove', (event) => {
+      if (dragging) {
+        const dx = event.clientX - lastPointerX
+        const dy = event.clientY - lastPointerY
+        lastPointerX = event.clientX
+        lastPointerY = event.clientY
+        targetRotY = clampRotation(targetRotY + dx * 0.35, -24, 24)
+        targetRotX = clampRotation(targetRotX - dy * 0.3, -20, 20)
+        velocityY = dx * 0.35
+        velocityX = -dy * 0.3
+        return
+      }
+      if (!finePointer || prefersReducedMotion) return
+      const rect = showcaseViewport.getBoundingClientRect()
+      const centerX = rect.left + rect.width / 2
+      const centerY = rect.top + rect.height / 2
+      const normX = (event.clientX - centerX) / (rect.width / 2)
+      const normY = (event.clientY - centerY) / (rect.height / 2)
+
+      // Limit tilt to +/- 9 degrees
+      targetRotY = normX * 9
+      targetRotX = -normY * 8
+    })
+
+    const endDrag = () => {
+      if (!dragging) return
+      dragging = false
+      showcaseViewport.classList.remove('is-dragging')
+    }
+    showcaseViewport.addEventListener('pointerup', endDrag)
+    showcaseViewport.addEventListener('pointercancel', endDrag)
+    showcaseViewport.addEventListener('pointerleave', () => {
+      endDrag()
+      if (!finePointer) return
+      targetRotX = 0
+      targetRotY = 0
+      velocityX = 0
+      velocityY = 0
+    })
+
+    let showcaseVisible = true
+    if ('IntersectionObserver' in window) {
+      const visibilityObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { showcaseVisible = entry.isIntersecting })
+      }, { threshold: 0.05 })
+      visibilityObserver.observe(showcaseViewport)
     }
 
     // Main Animation Loop
     function updateShowcaseLoop() {
+      // Off-screen: keep the frame chain alive but do no work.
+      if (!showcaseVisible) {
+        animFrame = requestAnimationFrame(updateShowcaseLoop);
+        return;
+      }
+
       const now = Date.now();
       const currentDuration = phaseDurations[currentPhase - 1] || 3200;
       const elapsed = now - phaseStartTime;
@@ -196,6 +257,14 @@ function init() {
 
       // Smooth interpolation for 3D Rig
       if (!prefersReducedMotion) {
+        // Inertia: a released drag keeps drifting and decays.
+        if (!dragging && (Math.abs(velocityX) > 0.01 || Math.abs(velocityY) > 0.01)) {
+          targetRotX = clampRotation(targetRotX + velocityX, -20, 20);
+          targetRotY = clampRotation(targetRotY + velocityY, -24, 24);
+          velocityX *= 0.9;
+          velocityY *= 0.9;
+        }
+
         currentRotX += (targetRotX - currentRotX) * 0.08;
         currentRotY += (targetRotY - currentRotY) * 0.08;
 

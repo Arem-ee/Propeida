@@ -2235,3 +2235,166 @@ body:not(.js-observer-ready) .table-cross-icon path {
     stroke-dashoffset: 0 !important;
   }
 }
+
+/* ==========================================================================
+   VISUAL REFINEMENTS (2026-12): hierarchy, placement, motion
+   ========================================================================== */
+
+/* --- Hero: CTA hierarchy, contrast, illustration treatment --- */
+.section-hero {
+  padding-top: clamp(4.5rem, 7vh, 6.75rem);
+}
+
+.hero-cta-row { align-items: center; }
+
+.hero-cta-primary {
+  font-size: 1rem;
+  padding: 0.8rem 1.75rem;
+  min-height: 52px;
+  box-shadow: 0 14px 30px -14px rgba(37, 99, 235, 0.75);
+  transition: background-color 200ms var(--ease-standard),
+              transform 200ms var(--ease-standard),
+              box-shadow 200ms var(--ease-standard);
+}
+.hero-cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 34px -14px rgba(37, 99, 235, 0.8);
+}
+
+.hero-cta-whatsapp {
+  background-color: transparent;
+  color: #0B6B3A;
+  border: 1.5px solid rgba(37, 211, 102, 0.7);
+  font-size: 0.85rem;
+}
+.hero-cta-whatsapp:hover {
+  background-color: rgba(37, 211, 102, 0.12);
+  border-color: #25D366;
+}
+
+.hero-field-wrapper {
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+}
+.hero-students-banner-img {
+  animation: hero-float 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+/* Words carry their own spaces now (added in JS for screen readers). */
+.hero-word { margin-right: 0; }
+
+/* --- Type hierarchy: narrative statements outrank section titles --- */
+.map-story-content .section-heading {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+.map-story-content .section-heading::after { display: none; }
+
+.section-heading::after {
+  content: '';
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: 0.9rem;
+  border-radius: 999px;
+  background: var(--brand-blue);
+  opacity: 0.55;
+}
+.text-center.section-heading::after,
+.text-center .section-heading::after,
+.exams-header .section-heading::after {
+  margin-inline: auto;
+}
+
+/* --- Navbar: frosted scrolled state --- */
+.navbar.is-scrolled {
+  background-color: rgba(250, 248, 245, 0.85);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px -24px rgba(15, 23, 42, 0.5);
+}
+
+/* --- Card elevation system --- */
+.exam-card { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+.exam-card:hover { box-shadow: 0 22px 40px -24px rgba(15, 23, 42, 0.35); }
+.blog-card { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04); }
+.blog-card:hover { box-shadow: 0 24px 44px -26px rgba(15, 23, 42, 0.35); }
+.table-responsive-container { box-shadow: 0 24px 50px -40px rgba(15, 23, 42, 0.4); }
+
+/* --- Showcase: smoother phase morphs and a draggable stage --- */
+.screen-view,
+.propeida-layer,
+.mastery-overlay,
+.mastery-modal {
+  transition: opacity 600ms var(--ease-standard),
+              transform 700ms var(--ease-standard),
+              box-shadow 700ms var(--ease-standard),
+              border-color 700ms var(--ease-standard);
+}
+.showcase-viewport {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.showcase-viewport.is-dragging { cursor: grabbing; }
+
+/* --- Blog: a snap carousel on small screens instead of a long stack --- */
+@media (max-width: 900px) {
+  .blog-grid {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0 1.25rem 0.75rem;
+    max-width: none;
+    margin-left: calc(-1 * clamp(1.25rem, 4vw, 2.5rem));
+    margin-right: calc(-1 * clamp(1.25rem, 4vw, 2.5rem));
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .blog-card {
+    flex: 0 0 min(85%, 360px);
+    scroll-snap-align: start;
+  }
+}
+
+/* --- Mobile sticky primary action --- */
+.mobile-cta-bar { display: none; }
+@media (max-width: 768px) {
+  .mobile-cta-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: rgba(250, 248, 245, 0.92);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+  }
+  .mobile-cta-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 999px;
+    background: var(--brand-blue);
+    color: #FFFFFF;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 12px 24px -12px rgba(37, 99, 235, 0.7);
+  }
+  body { padding-bottom: 76px; }
+}
+
+/* --- Contrast fix flagged by Lighthouse --- */
+.footer-copyright { color: #94A3B8; }
