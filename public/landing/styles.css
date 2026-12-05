@@ -2606,3 +2606,66 @@ body:not(.js-observer-ready) .table-cross-icon path {
 }
 .mastery-ring-wrap { width: 108px; height: 108px; }
 .mastery-badge-streak { font-size: 0.72rem; }
+
+/* ==========================================================================
+   SHOWCASE: static phone beside the description
+   ========================================================================== */
+.showcase-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+.showcase-copy { max-width: 540px; }
+.showcase-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2563EB;
+}
+.showcase-kicker .showcase-badge-dot {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14);
+}
+.showcase-copy .section-heading { text-align: left; }
+.showcase-copy .section-heading::after { margin-inline: 0; }
+.showcase-copy .showcase-subheading {
+  margin: 0;
+  max-width: 46ch;
+  text-align: left;
+}
+
+/* The phone is a fixed stage: no tilt, no drag, only the screen UI moves. */
+.showcase-rig {
+  transform: none !important;
+  transition: none !important;
+}
+.showcase-viewport {
+  min-height: 0;
+  padding: 1rem 0 2rem;
+  cursor: default;
+}
+.showcase-viewport.is-dragging { cursor: default; }
+
+@media (max-width: 960px) {
+  .showcase-split { grid-template-columns: 1fr; }
+  .showcase-copy {
+    max-width: none;
+    text-align: center;
+    margin: 0 auto;
+  }
+  .showcase-copy .section-heading { text-align: center; }
+  .showcase-copy .section-heading::after { margin-inline: auto; }
+  .showcase-copy .showcase-subheading {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .showcase-viewport { padding-top: 0.5rem; }
+}

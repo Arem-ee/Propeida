@@ -90,139 +90,28 @@ function init() {
      3. 3D APPLE-STYLE INTERACTIVE SHOWCASE CONTROLLER
      ========================================================================== */
   const showcaseViewport = document.getElementById('showcaseViewport');
-  const showcaseRig = document.getElementById('showcaseRig');
-  const showcaseNav = document.getElementById('showcaseNav');
-  const pills = document.querySelectorAll('.showcase-pill');
 
-  if (showcaseViewport && showcaseRig) {
+  // The phone never moves: only the UI inside the screen advances, so the
+  // render reads like a product demo instead of a tilting toy.
+  if (showcaseViewport) {
     let currentPhase = 1;
     const totalPhases = 4;
     const phaseDurations = [3000, 2400, 4200, 3600]; // Duration per phase in ms
     let phaseStartTime = Date.now();
-    let isUserPaused = false;
-    let autoTimer = null;
     let animFrame = null;
+    let showcaseVisible = true;
 
-    // Mouse Parallax & Gyro State
-    let targetRotX = 0;
-    let targetRotY = 0;
-    let currentRotX = 0;
-    let currentRotY = 0;
-
-    function getBaseRotation(phase) {
-      switch (phase) {
-        case 1: return { x: 0, y: 0, z: 0 };
-        case 2: return { x: 0, y: -1.5, z: 0 };
-        case 3: return { x: 6, y: -8, z: 1.5 }; // Clean subtle elevation
-        case 4: return { x: 0, y: 0, z: 0 };
-        default: return { x: 0, y: 0, z: 0 };
-      }
-    }
-
-    function setPhase(phase, manual = false) {
+    function setPhase(phase) {
       currentPhase = phase;
       showcaseViewport.setAttribute('data-active', String(phase));
-
-      pills.forEach((p) => {
-        const pPhase = parseInt(p.getAttribute('data-phase'), 10);
-        const isActive = pPhase === phase;
-        p.classList.toggle('is-active', isActive);
-        p.setAttribute('aria-selected', String(isActive));
-
-        const progressFill = p.querySelector('.pill-progress-fill');
-        if (progressFill) {
-          progressFill.style.width = pPhase < phase ? '100%' : '0%';
-        }
-      });
-
       phaseStartTime = Date.now();
-
-      if (manual) {
-        isUserPaused = true;
-        // Resume autoplay after 9 seconds of inactivity
-        clearTimeout(autoTimer);
-        autoTimer = setTimeout(() => {
-          isUserPaused = false;
-          nextPhase();
-        }, 9000);
-      }
     }
 
     function nextPhase() {
-      const next = currentPhase >= totalPhases ? 1 : currentPhase + 1;
-      setPhase(next, false);
+      setPhase(currentPhase >= totalPhases ? 1 : currentPhase + 1);
     }
 
-    // Pill click triggers
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        const phase = parseInt(pill.getAttribute('data-phase'), 10);
-        setPhase(phase, true);
-      });
-    });
-
-    // Pointer interaction: hover parallax with a mouse, drag with inertia on
-    // every pointer type, plus a pause while the stage is off-screen.
-    let dragging = false
-    let lastPointerX = 0
-    let lastPointerY = 0
-    let velocityX = 0
-    let velocityY = 0
-    const finePointer = window.matchMedia('(pointer: fine)').matches
-    const clampRotation = (value, min, max) => Math.min(max, Math.max(min, value))
-
-    showcaseViewport.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'mouse' && event.button !== 0) return
-      dragging = true
-      lastPointerX = event.clientX
-      lastPointerY = event.clientY
-      velocityX = 0
-      velocityY = 0
-      showcaseViewport.classList.add('is-dragging')
-      showcaseViewport.setPointerCapture?.(event.pointerId)
-    })
-
-    showcaseViewport.addEventListener('pointermove', (event) => {
-      if (dragging) {
-        const dx = event.clientX - lastPointerX
-        const dy = event.clientY - lastPointerY
-        lastPointerX = event.clientX
-        lastPointerY = event.clientY
-        targetRotY = clampRotation(targetRotY + dx * 0.35, -24, 24)
-        targetRotX = clampRotation(targetRotX - dy * 0.3, -20, 20)
-        velocityY = dx * 0.35
-        velocityX = -dy * 0.3
-        return
-      }
-      if (!finePointer || prefersReducedMotion) return
-      const rect = showcaseViewport.getBoundingClientRect()
-      const centerX = rect.left + rect.width / 2
-      const centerY = rect.top + rect.height / 2
-      const normX = (event.clientX - centerX) / (rect.width / 2)
-      const normY = (event.clientY - centerY) / (rect.height / 2)
-
-      // Limit tilt to +/- 9 degrees
-      targetRotY = normX * 9
-      targetRotX = -normY * 8
-    })
-
-    const endDrag = () => {
-      if (!dragging) return
-      dragging = false
-      showcaseViewport.classList.remove('is-dragging')
-    }
-    showcaseViewport.addEventListener('pointerup', endDrag)
-    showcaseViewport.addEventListener('pointercancel', endDrag)
-    showcaseViewport.addEventListener('pointerleave', () => {
-      endDrag()
-      if (!finePointer) return
-      targetRotX = 0
-      targetRotY = 0
-      velocityX = 0
-      velocityY = 0
-    })
-
-    let showcaseVisible = true
+    // Pause the UI loop while the stage is off-screen.
     if ('IntersectionObserver' in window) {
       const visibilityObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => { showcaseVisible = entry.isIntersecting })
@@ -238,50 +127,21 @@ function init() {
         return;
       }
 
-      const now = Date.now();
       const currentDuration = phaseDurations[currentPhase - 1] || 3200;
-      const elapsed = now - phaseStartTime;
-
-      if (!isUserPaused && !prefersReducedMotion) {
-        const activePill = document.querySelector(`.showcase-pill[data-phase="${currentPhase}"]`);
-        const fill = activePill ? activePill.querySelector('.pill-progress-fill') : null;
-        if (fill) {
-          const progress = Math.min(100, (elapsed / currentDuration) * 100);
-          fill.style.width = `${progress}%`;
-        }
-
-        if (elapsed >= currentDuration) {
-          nextPhase();
-        }
-      }
-
-      // Smooth interpolation for 3D Rig
-      if (!prefersReducedMotion) {
-        // Inertia: a released drag keeps drifting and decays.
-        if (!dragging && (Math.abs(velocityX) > 0.01 || Math.abs(velocityY) > 0.01)) {
-          targetRotX = clampRotation(targetRotX + velocityX, -20, 20);
-          targetRotY = clampRotation(targetRotY + velocityY, -24, 24);
-          velocityX *= 0.9;
-          velocityY *= 0.9;
-        }
-
-        currentRotX += (targetRotX - currentRotX) * 0.08;
-        currentRotY += (targetRotY - currentRotY) * 0.08;
-
-        const base = getBaseRotation(currentPhase);
-        const totalX = base.x + currentRotX;
-        const totalY = base.y + currentRotY;
-        const totalZ = base.z;
-
-        showcaseRig.style.transform = `rotateX(${totalX.toFixed(2)}deg) rotateY(${totalY.toFixed(2)}deg) rotateZ(${totalZ}deg)`;
+      if (Date.now() - phaseStartTime >= currentDuration) {
+        nextPhase();
       }
 
       animFrame = requestAnimationFrame(updateShowcaseLoop);
     }
 
-    // Initialize in Phase 1
-    setPhase(1, false);
-    animFrame = requestAnimationFrame(updateShowcaseLoop);
+    if (prefersReducedMotion) {
+      // Show the explanatory state once, with no motion.
+      setPhase(3);
+    } else {
+      setPhase(1);
+      animFrame = requestAnimationFrame(updateShowcaseLoop);
+    }
   }
 
   /* ==========================================================================
