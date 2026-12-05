@@ -2785,3 +2785,24 @@ body:not(.js-observer-ready) .section-heading::after {
   }
   .showcase-viewport { padding-top: 0.5rem; }
 }
+
+/* ==========================================================================
+   SECTION SEAMS: each wave continues the section above it, so no hard line
+   ========================================================================== */
+.wave-hero { background-color: #FAF8F5; }
+.wave-showcase { background-color: #FDFBF7; }
+.wave-map { background-color: #FDFBF7; }
+.wave-exams { background-color: #FFFDF4; }
+.wave-comparison { background-color: #F8FAFC; }
+.wave-blog { background-color: #FFF9F5; }
+.wave-cta { background-color: #FFFBEB; }
+
+/* The showcase backdrop is a radial gradient that turns grey-blue at its
+   edges. Fade its top and bottom into the cream sections around it. */
+.section-showcase-3d {
+  background-image:
+    linear-gradient(180deg, #F3F7F5 0%, rgba(243, 247, 245, 0) 10%),
+    linear-gradient(0deg, #FDFBF7 0%, rgba(253, 251, 247, 0) 10%),
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.6) 60%, #E2E8F0 100%),
+    radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.04) 0%, transparent 50%);
+}
