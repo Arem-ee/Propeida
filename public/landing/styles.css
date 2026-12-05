@@ -2405,7 +2405,7 @@ body:not(.js-observer-ready) .table-cross-icon path {
 
 /* --- Chassis: layered titanium frame, tighter bezel --- */
 .showcase-phone {
-  height: clamp(700px, 88vh, 760px);
+  height: clamp(720px, 90vh, 780px);
   background: linear-gradient(150deg, #3A3E47 0%, #14161C 18%, #05060A 52%, #101218 78%, #2B2F37 100%);
   border-radius: 54px;
   padding: 4px;
@@ -2502,7 +2502,8 @@ body:not(.js-observer-ready) .table-cross-icon path {
 /* --- Clarity app: a real mobile product screen --- */
 .screen-clarity {
   background: linear-gradient(180deg, #F8FAFC 0%, #EDF1F6 100%);
-  padding: 54px 16px 14px;
+  /* Bottom padding clears the iOS home indicator. */
+  padding: 54px 16px 28px;
 }
 .app-micro-header {
   padding-bottom: 10px;
