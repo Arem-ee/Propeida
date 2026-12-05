@@ -2613,6 +2613,62 @@ body:not(.js-observer-ready) .table-cross-icon path {
 .mastery-badge-streak { font-size: 0.72rem; }
 
 /* ==========================================================================
+   EXAMS: balanced three-up cards
+   ========================================================================== */
+.exams-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.exam-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: clamp(1.5rem, 2.2vw, 2rem);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+.exam-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent, var(--brand-blue));
+}
+.exam-card-1 {
+  --accent: #F87171;
+  background: linear-gradient(180deg, #FFF7F7 0%, #FEF2F2 100%);
+}
+.exam-card-2 {
+  --accent: #60A5FA;
+  background: linear-gradient(180deg, #F6FAFF 0%, #EFF6FF 100%);
+}
+.exam-card-soon {
+  grid-column: auto;
+  --accent: #F59E0B;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FFFBEB 100%);
+  border: 1.5px dashed #F59E0B;
+}
+.exam-icon {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  color: var(--accent);
+  line-height: 0;
+}
+.exam-icon svg {
+  width: 30px;
+  height: 30px;
+}
+.exam-name { font-size: 1.45rem; }
+.exam-desc { max-width: 34ch; }
+@media (max-width: 900px) {
+  .exams-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .exam-desc { max-width: none; }
+}
+
+/* ==========================================================================
    SHOWCASE: static phone beside the description
    ========================================================================== */
 .showcase-split {
