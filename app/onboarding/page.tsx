@@ -78,7 +78,9 @@ export default function OnboardingPage() {
   const supabase = createClient()
 
   const [step, setStep] = useState<Step>('welcome')
-  const [loading, setLoading] = useState(false)
+  // Gated until the session and profile check below finish: an already
+  // onboarded learner must never see the wizard flash.
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [subjects, setSubjects] = useState<Subject[]>([])
   const [subjectsLoading, setSubjectsLoading] = useState(true)
@@ -113,11 +115,27 @@ export default function OnboardingPage() {
     let cancelled = false
     const checkSession = async () => {
       const { data } = await supabase.auth.getSession()
-      if (!cancelled && !data.session) {
+      if (cancelled) return
+      if (!data.session) {
         router.replace('/login')
+        return
       }
+      // Self-correct: a learner who already finished onboarding should go
+      // home, not walk the wizard again (this is what made the page appear
+      // "randomly" after a transient redirect).
+      const { data: profile, error } = await supabase
+        .from('profiles')
+        .select('onboarding_completed')
+        .eq('id', data.session.user.id)
+        .maybeSingle()
+      if (cancelled) return
+      if (!error && profile?.onboarding_completed) {
+        router.replace('/home')
+        return
+      }
+      setLoading(false)
     }
-    checkSession()
+    void checkSession()
     return () => { cancelled = true }
   }, [supabase, router])
 
