@@ -268,7 +268,7 @@ export default function OnboardingPage() {
                     add({ kind: 'onboarded', message: 'We are glad you are here', mascot: true, duration: 3000 })
                     goNext()
                   }}
-                  className="w-full sm:w-auto rounded-2xl bg-blue-600 px-8 py-4 text-[16px] font-extrabold text-white hover:bg-blue-700 min-h-[56px] cursor-pointer transition-all win-pulse pressable"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-2xl bg-blue-600 px-8 py-4 text-[16px] font-extrabold text-white hover:bg-blue-700 min-h-[56px] cursor-pointer transition-all win-pulse pressable"
                 >
                   Get started
                   <ArrowRight className="h-5 w-5" />
