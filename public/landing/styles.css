@@ -2301,6 +2301,24 @@ body:not(.js-observer-ready) .table-cross-icon path {
 }
 .map-story-content .section-heading::after { display: none; }
 
+/* Two statements, one hierarchy: the problem is a lead-in, the solution is
+   the headline. Equal display sizes made them compete. */
+.map-story-content .story-block:first-child .section-heading {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: #475569;
+}
+.map-story-content .story-block:first-child .story-text {
+  font-size: 0.95rem;
+  color: #64748B;
+}
+.map-story-content .story-block:last-child .section-heading {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  color: #0F172A;
+}
+
 .section-heading::after {
   content: '';
   display: block;
