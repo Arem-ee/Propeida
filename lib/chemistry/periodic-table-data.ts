@@ -28,6 +28,7 @@ export interface ChemicalElement {
   cfg: string;            // Electron configuration (spdf)
   val: string;            // Common valency / oxidation states
   en: number | null;      // Pauling electronegativity
+  tip?: string;           // High-yield JAMB/WAEC exam tip
 }
 
 export const CATEGORY_LABELS: Record<ElementCategory, string> = {
@@ -71,7 +72,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "1s¹",
     "val": "±1",
-    "en": 2.2
+    "en": 2.2,
+    "tip": "JAMB Tip: Hydrogen has no neutrons in its most common isotope (Protium). Can act as +1 cation or -1 hydride anion."
   },
   {
     "z": 2,
@@ -87,7 +89,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "1s²",
     "val": "0",
-    "en": null
+    "en": null,
+    "tip": "JAMB Tip: Has a complete outer duet shell (2 electrons). Totally inert, used in weather balloons because it is non-flammable."
   },
   {
     "z": 3,
@@ -104,7 +107,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[He] 2s¹",
     "val": "+1",
-    "en": 0.98
+    "en": 0.98,
+    "tip": "JAMB Tip: Least dense metal, floats on water. Shows a diagonal relationship with Magnesium in Group 2."
   },
   {
     "z": 4,
@@ -121,7 +125,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[He] 2s²",
     "val": "+2",
-    "en": 1.57
+    "en": 1.57,
+    "tip": "JAMB Tip: Forms covalent rather than ionic bonds due to tiny atomic radius and high polarizing power (Fajans' rule)."
   },
   {
     "z": 5,
@@ -138,7 +143,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[He] 2s² 2p¹",
     "val": "+3",
-    "en": 2.04
+    "en": 2.04,
+    "tip": "JAMB Tip: Only nonmetal/metalloid in Group 13. Forms electron-deficient compounds like BF₃ (Lewis acid)."
   },
   {
     "z": 6,
@@ -155,7 +161,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[He] 2s² 2p²",
     "val": "±4, +2",
-    "en": 2.55
+    "en": 2.55,
+    "tip": "JAMB Tip: Shows catenation (forms endless carbon-carbon chains). Allotropes include Diamond, Graphite, and Fullerenes."
   },
   {
     "z": 7,
@@ -172,7 +179,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[He] 2s² 2p³",
     "val": "±3, +5",
-    "en": 3.04
+    "en": 3.04,
+    "tip": "JAMB Tip: Contains a strong triple bond (N≡N) with high bond energy, making nitrogen chemically inert at room temperature."
   },
   {
     "z": 8,
@@ -189,7 +197,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[He] 2s² 2p⁴",
     "val": "-2",
-    "en": 3.44
+    "en": 3.44,
+    "tip": "JAMB Tip: Second most electronegative element (3.44). Exists as allotropes: Dioxygen (O₂) and Ozone (O₃)."
   },
   {
     "z": 9,
@@ -206,7 +215,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[He] 2s² 2p⁵",
     "val": "-1",
-    "en": 3.98
+    "en": 3.98,
+    "tip": "JAMB Tip: The most electronegative element (3.98). Always has oxidation state -1. Oxidizes water to release oxygen."
   },
   {
     "z": 10,
@@ -223,7 +233,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[He] 2s² 2p⁶",
     "val": "0",
-    "en": null
+    "en": null,
+    "tip": "JAMB Tip: Has a completely filled octet [2, 8]. Zero valency, emits a bright reddish-orange glow in neon signs."
   },
   {
     "z": 11,
@@ -241,7 +252,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ne] 3s¹",
     "val": "+1",
-    "en": 0.93
+    "en": 0.93,
+    "tip": "JAMB Tip: Soft alkali metal with 1 valence electron. Kept under kerosene because it reacts violently with air and moisture."
   },
   {
     "z": 12,
@@ -259,7 +271,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ne] 3s²",
     "val": "+2",
-    "en": 1.31
+    "en": 1.31,
+    "tip": "JAMB Tip: Burns in air with a brilliant white flame to yield MgO. Used in fireworks, flares, and antacid milk of magnesia."
   },
   {
     "z": 13,
@@ -277,7 +290,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ne] 3s² 3p¹",
     "val": "+3",
-    "en": 1.61
+    "en": 1.61,
+    "tip": "JAMB Tip: Extracted by electrolysis of Bauxite. Cryolite (Na₃AlF₆) is added to lower melting point from 2050°C to 950°C."
   },
   {
     "z": 14,
@@ -295,7 +309,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ne] 3s² 3p²",
     "val": "±4",
-    "en": 1.9
+    "en": 1.9,
+    "tip": "JAMB Tip: Second most abundant element in Earth's crust (after Oxygen). Key semiconductor for diodes, transistors, and solar cells."
   },
   {
     "z": 15,
@@ -313,7 +328,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ne] 3s² 3p³",
     "val": "±3, +5",
-    "en": 2.19
+    "en": 2.19,
+    "tip": "JAMB Tip: White phosphorus (P₄) is stored under water to prevent spontaneous combustion. Red phosphorus is used in match heads."
   },
   {
     "z": 16,
@@ -331,7 +347,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ne] 3s² 3p⁴",
     "val": "-2, +4, +6",
-    "en": 2.58
+    "en": 2.58,
+    "tip": "JAMB Tip: Rhombic and Monoclinic sulfur are its main allotropes, with a transition temperature of 96°C."
   },
   {
     "z": 17,
@@ -349,7 +366,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ne] 3s² 3p⁵",
     "val": "-1, +1, +3, +5, +7",
-    "en": 3.16
+    "en": 3.16,
+    "tip": "JAMB Tip: Greenish-yellow suffocating gas. Bleaches damp colored litmus paper via oxidation (forming hypochlorous acid, HOCl)."
   },
   {
     "z": 18,
@@ -367,7 +385,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ne] 3s² 3p⁶",
     "val": "0",
-    "en": null
+    "en": null,
+    "tip": "JAMB Tip: Most abundant noble gas in the atmosphere (~0.93%). Fills incandescent light bulbs to prevent filament oxidation."
   },
   {
     "z": 19,
@@ -386,7 +405,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ar] 4s¹",
     "val": "+1",
-    "en": 0.82
+    "en": 0.82,
+    "tip": "JAMB Tip: More reactive than Sodium because its outer electron is on shell 4, further from the nucleus and easily lost."
   },
   {
     "z": 20,
@@ -405,7 +425,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ar] 4s²",
     "val": "+2",
-    "en": 1
+    "en": 1,
+    "tip": "JAMB Tip: Essential for bones and cement. Burns with a brick-red flame. Its carbonate CaCO₃ is limestone and marble."
   },
   {
     "z": 21,
@@ -481,7 +502,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ar] 3d⁵ 4s¹",
     "val": "+3, +6, +2",
-    "en": 1.66
+    "en": 1.66,
+    "tip": "⭐ Top JAMB Favorite: Has anomalous configuration [Ar] 3d⁵ 4s¹ because half-filled 3d subshell has extra exchange stability!"
   },
   {
     "z": 25,
@@ -519,7 +541,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ar] 3d⁶ 4s²",
     "val": "+2, +3",
-    "en": 1.83
+    "en": 1.83,
+    "tip": "JAMB Tip: Catalyst in Haber process for ammonia synthesis. Readily forms +2 (ferrous, green) and +3 (ferric, reddish-brown) ions."
   },
   {
     "z": 27,
@@ -576,7 +599,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ar] 3d¹⁰ 4s¹",
     "val": "+1, +2",
-    "en": 1.9
+    "en": 1.9,
+    "tip": "⭐ Top JAMB Favorite: Has anomalous configuration [Ar] 3d¹⁰ 4s¹ because completely filled 3d subshell gives maximum stability!"
   },
   {
     "z": 30,
@@ -595,7 +619,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ar] 3d¹⁰ 4s²",
     "val": "+2",
-    "en": 1.65
+    "en": 1.65,
+    "tip": "JAMB Tip: Not technically a transition metal by IUPAC because its Zn²⁺ ion has a completely filled d-subshell (3d¹⁰)."
   },
   {
     "z": 31,
@@ -690,7 +715,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Ar] 3d¹⁰ 4s² 4p⁵",
     "val": "-1, +1, +5",
-    "en": 2.96
+    "en": 2.96,
+    "tip": "JAMB Tip: The only liquid nonmetal at room temperature. Reddish-brown fuming liquid with a sharp, irritating odor."
   },
   {
     "z": 36,
@@ -928,7 +954,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Kr] 4d¹⁰ 5s¹",
     "val": "+1",
-    "en": 1.93
+    "en": 1.93,
+    "tip": "JAMB Tip: Best electrical and thermal conductor of all metals. Used in photographic film as silver halides (AgBr)."
   },
   {
     "z": 48,
@@ -1614,7 +1641,8 @@ export const ELEMENTS: ChemicalElement[] = [
     ],
     "cfg": "[Xe] 4f¹⁴ 5d¹⁰ 6s²",
     "val": "+1, +2",
-    "en": 2
+    "en": 2,
+    "tip": "JAMB Tip: The only liquid metal at standard room temperature. Used in thermometers and barometers; highly toxic vapors."
   },
   {
     "z": 81,
