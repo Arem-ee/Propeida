@@ -744,7 +744,7 @@
       "slug": "characteristics-of-living-things",
       "topic": "living-organisms",
       "title": "Characteristics of Living Things",
-      "objective": "Distinguish living from non-living things using the seven life processes, and explain how each process keeps an organism or species running.",
+      "objective": "Differentiate living from non-living things using MR NIGER D, distinguish plant and animal life processes, and identify each process from exam descriptions.",
       "estimatedMinutes": 10,
       "blocks": [
         {
@@ -752,8 +752,8 @@
           "content": {
             "heading": "Characteristics of living things",
             "paragraphs": [
-              "An object is classified as **living** only if it performs all **seven life processes**: **movement**, **respiration**, **nutrition**, **irritability** (sensitivity), **growth**, **excretion**, and **reproduction**.",
-              "Non-living things often mimic one sign on its own, a bus moves, a crystal grows, and a candle uses oxygen, but only living organisms carry out all seven together."
+              "Biology separates living organisms from non-living things using eight shared life processes remembered as **MR NIGER D**: **M**ovement, **R**espiration, **N**utrition, **I**rritability, **G**rowth, **E**xcretion, **R**eproduction, and **D**eath.",
+              "Non-living objects can copy one sign on their own, a car moves, a salt crystal increases in size, and a candle uses oxygen, so only an organism carrying out all these processes together is alive."
             ],
             "bullets": []
           }
@@ -761,52 +761,52 @@
         {
           "type": "text",
           "content": {
-            "heading": "The seven-process checklist",
+            "heading": "MR NIGER D: Movement, Irritability, Growth, Reproduction and Death",
             "paragraphs": [
-              "Non-living things can copy one sign of life on their own, so one single clue never proves an object is alive.",
-              "A living organism runs all seven processes together: **movement**, **respiration**, **nutrition**, **irritability** (sensitivity), **growth**, **excretion**, and **reproduction**.",
-              "A **virus** sits on the borderline because it carries genetic material and reproduces inside a host cell, yet outside a host it cannot feed, respire, excrete, or grow on its own."
+              "**Movement** is changing position of the whole body (**locomotion**, common in animals) or body parts (such as a plant shoot bending towards light); **irritability** (sensitivity) is detecting and responding to a **stimulus** such as light, heat, or touch (like *Mimosa pudica* folding its leaves).",
+              "**Growth** is a permanent, irreversible increase in size, dry mass, and complexity built from within by cell division and assimilation, whereas **reproduction** produces new offspring of the same kind so the species continues.",
+              "**Death** is the permanent stopping of all vital life processes at the end of an organism’s lifespan."
             ],
             "bullets": [
-              "All seven processes must be present; one sign alone proves nothing.",
-              "Growth in living things builds new cells from within, never by sticking layers outside.",
-              "Movement includes internal transport inside cells and vessels, not only walking or swimming."
+              "Locomotion moves the whole body; plants show movement in parts (tropisms).",
+              "Growth builds new protoplasm from inside, never by adding layers outside.",
+              "Reproduction keeps the species alive; death ends the individual’s life processes."
             ],
-            "takeaway": "Life is the complete seven-process engine, never one isolated sign.",
+            "takeaway": "Living things move, sense stimuli, grow from within, reproduce, and eventually die.",
             "check": {
-              "question": "A salt crystal in a beaker increases in size overnight. Which life process does it imitate, and why is it still non-living?",
+              "question": "A salt crystal in a beaker increases in size overnight. Why is this not biological growth?",
               "options": [
-                "Growth, because it adds salt layers from outside rather than dividing cells from within",
-                "Nutrition, because it absorbs salt without releasing energy",
-                "Reproduction, because it splits into smaller crystals",
-                "Respiration, because it uses oxygen in the water"
+                "A crystal adds salt layers on the outside rather than building new cells from within",
+                "A crystal grows too slowly to count as living",
+                "Growth only happens in animals, never in plants",
+                "Biological growth is temporary and reverses when dry"
               ],
               "answer": 0,
-              "why": "Living growth happens from the inside through cell division and assimilation, whereas a crystal only stacks extra material onto its outer surface.",
+              "why": "Biological growth is a permanent increase in size and dry mass from inside via assimilation and cell division, whereas a crystal only stacks material externally.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Identify the apparent sign",
-                  "explanation": "Increasing in size looks like growth.",
+                  "title": "Recall the definition of biological growth",
+                  "explanation": "Living growth builds new protoplasm and cells from assimilated food inside the organism.",
                   "workings": [
-                    "Crystal size increases -> resembles growth"
+                    "Living growth = internal assimilation + cell division"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Test how the increase happens",
-                  "explanation": "A crystal grows by adding salt particles on the outside, not by making new cells inside, and it has no respiration or excretion.",
+                  "title": "Compare with the salt crystal",
+                  "explanation": "A crystal grows by accretion (adding salt particles to its outer surface) and performs no respiration or excretion.",
                   "workings": [
-                    "External layering != internal cell division -> non-living"
+                    "External layering != living growth"
                   ]
                 }
               ],
-              "summaryVerdict": "The crystal mimics growth by external layering, so it is non-living.",
-              "takeawayRule": "Living growth builds from within; non-living growth only adds on from outside."
+              "summaryVerdict": "The crystal grows by external layering, not internal cell division.",
+              "takeawayRule": "Living growth builds from within; non-living growth only adds layers outside."
             },
             "visual": {
               "kind": "compare",
-              "caption": "The same visible sign can come from a living engine or an outside force.",
+              "caption": "Living organisms and non-living mimics differ in how each process works.",
               "columns": [
                 "Living things",
                 "Non-living things"
@@ -814,23 +814,23 @@
               "rows": [
                 {
                   "feature": "Growth",
-                  "left": "From inside by cell division",
-                  "right": "By adding material outside"
+                  "left": "Permanent, from inside by cell division",
+                  "right": "External layering or temporary swelling"
                 },
                 {
                   "feature": "Movement",
-                  "left": "Whole body or internal parts",
+                  "left": "Self-driven whole body or part movement",
                   "right": "Moved only by an outside force"
                 },
                 {
                   "feature": "Respiration",
-                  "left": "Releases energy from food",
-                  "right": "No metabolic respiration"
+                  "left": "Breaks down food inside cells for energy",
+                  "right": "No cellular metabolism"
                 },
                 {
-                  "feature": "Response",
-                  "left": "Reacts to stimuli",
-                  "right": "No response of its own"
+                  "feature": "Irritability",
+                  "left": "Detects and responds to stimuli",
+                  "right": "No self-directed response"
                 }
               ]
             }
@@ -839,96 +839,96 @@
         {
           "type": "text",
           "content": {
-            "heading": "The energy pipeline: nutrition and respiration",
+            "heading": "Nutrition and Respiration: Fuel and Energy",
             "paragraphs": [
-              "Every living cell needs power to stay organised, and that power flows through a two-step pipeline: first **nutrition** brings in fuel, then **respiration** unlocks the energy inside it.",
-              "**Autotrophs** such as green plants build their own food using sunlight in photosynthesis, while **heterotrophs** such as humans, fungi, and most bacteria obtain ready-made food from other organisms.",
-              "**Respiration** breaks down food inside cells to release usable energy; **aerobic respiration** uses oxygen, whereas **anaerobic respiration** works without oxygen and yields far less energy."
+              "**Nutrition** is how organisms obtain and use food for energy, growth, and repair: green plants are **autotrophs** that manufacture food by photosynthesis, while animals, fungi, and most bacteria are **heterotrophs** that depend on ready-made food.",
+              "Heterotrophic modes include **holozoic** feeding (ingesting solid food), **saprophytic** feeding (absorbing dissolved nutrients from dead matter), and **parasitic** feeding (living on or in a host).",
+              "**Respiration** is the chemical breakdown of food (such as glucose) inside living cells to release energy; **aerobic respiration** uses oxygen, **anaerobic respiration** releases less energy without oxygen, and **breathing** is only gas exchange."
             ],
             "bullets": [
-              "Nutrition supplies the raw fuel; respiration releases the energy inside cells.",
-              "Breathing is only gas exchange at the lungs or gills, never respiration itself.",
-              "Holozoic feeders ingest solids; saprophytes absorb from dead matter; parasites live on a host."
+              "Autotrophs make food (photosynthesis); heterotrophs consume ready-made food.",
+              "Respiration releases energy inside cells; breathing only moves gases in and out.",
+              "Aerobic respiration yields far more energy than anaerobic respiration."
             ],
-            "takeaway": "Nutrition brings fuel into the workshop; respiration turns that fuel into working energy.",
+            "takeaway": "Nutrition supplies food; cellular respiration unlocks the energy inside it.",
             "check": {
-              "question": "Which process actually releases energy from food inside a living cell?",
+              "question": "Which statement accurately separates respiration from breathing?",
               "options": [
-                "Breathing",
-                "Respiration",
-                "Photosynthesis",
-                "Egestion"
+                "Breathing releases energy from glucose, while respiration moves air",
+                "Respiration breaks down food inside cells to release energy, while breathing is gas exchange",
+                "Plants only breathe and never respire",
+                "Anaerobic respiration uses more oxygen than aerobic respiration"
               ],
               "answer": 1,
-              "why": "Respiration is the controlled chemical breakdown of food inside cells to release energy, while breathing only moves air in and out.",
+              "why": "Respiration is the biochemical breakdown of food inside cells to release energy; breathing is merely the physical exchange of oxygen and carbon dioxide.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Separate gas movement from energy release",
-                  "explanation": "Breathing only exchanges oxygen and carbon dioxide; photosynthesis stores energy in food rather than releasing it.",
+                  "title": "Define respiration",
+                  "explanation": "Respiration occurs inside every living cell to break down food and release usable energy.",
                   "workings": [
-                    "Breathing = gas exchange; Photosynthesis = food making"
+                    "Food + (O2) -> Energy released in cells"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Match the cellular energy step",
-                  "explanation": "Respiration breaks down glucose inside cells to release energy for life processes.",
+                  "title": "Define breathing",
+                  "explanation": "Breathing only moves air in and out of respiratory surfaces such as lungs or gills.",
                   "workings": [
-                    "Food breakdown inside cells -> respiration"
+                    "Breathing = physical gas exchange only"
                   ]
                 }
               ],
-              "summaryVerdict": "Respiration is the cellular process that releases energy from food.",
-              "takeawayRule": "Do not confuse breathing (moving gases) with respiration (releasing energy in cells)."
+              "summaryVerdict": "Respiration is cellular energy release; breathing is gas exchange.",
+              "takeawayRule": "Never confuse breathing (gas movement) with respiration (energy release in cells)."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Clearing waste, sensing danger and continuing the species",
+            "heading": "Excretion vs Egestion, and Plants vs Animals",
             "paragraphs": [
-              "Every living cell produces chemical waste during metabolism, so **excretion** removes **metabolic waste** such as carbon dioxide, urea, and excess salts made inside cells.",
-              "Do not confuse excretion with **egestion**, which pushes out undigested food from the gut that never entered the body cells in the first place.",
-              "**Sensitivity** (irritability) lets an organism detect and respond to a **stimulus** such as light, heat, or touch, while **reproduction** keeps the species alive across generations even though an individual can survive without it."
+              "**Excretion** removes toxic **metabolic waste** produced by chemical reactions inside cells (such as carbon dioxide, urea, and excess mineral salts); if left inside, these wastes poison the cells.",
+              "Do not confuse excretion with **egestion**, which removes undigested food from the gut as faeces because that material never entered the body cells.",
+              "Both plants and animals share **MR NIGER D**, yet they differ in detail: plants make their own food, grow mainly at root and shoot tips throughout life, and have no specialised excretory organs, whereas animals feed heterotrophically, show locomotion, and use kidneys, lungs, and skin."
             ],
             "bullets": [
-              "Excretion removes waste made inside cells; egestion removes undigested gut waste.",
-              "Sensitivity is reacting to a stimulus such as light, heat, or touch.",
-              "Reproduction protects the species, not the survival of one individual."
+              "Excretion = cell-made metabolic waste (urea, CO2); egestion = undigested gut waste.",
+              "Plants: autotrophic, tip growth, no locomotion, no specialised excretory organs.",
+              "Animals: heterotrophic, whole-body growth, locomotion, specialised excretory organs."
             ],
-            "takeaway": "Identify each process by what happened to the material, not just which organ released it.",
+            "takeaway": "Excretion clears cell waste; egestion clears undigested gut food.",
             "check": {
-              "question": "Passing undigested food out of the alimentary canal as faeces is an example of which process?",
+              "question": "Why is passing faeces from the anus classified as egestion rather than excretion?",
               "options": [
-                "Excretion",
-                "Egestion",
-                "Secretion",
-                "Respiration"
+                "Faeces contain toxic urea made by liver cells",
+                "Undigested food in faeces never entered body cells or took part in metabolism",
+                "Excretion only happens through the lungs",
+                "Egestion only occurs in green plants"
               ],
               "answer": 1,
-              "why": "Undigested food never entered the body cells or took part in metabolism, so removing it from the gut is egestion.",
+              "why": "Excretion removes waste formed by cellular metabolism; faeces consist of undigested food residue that stayed inside the gut tube and never entered the cells.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Check whether the material came from cell metabolism",
-                  "explanation": "Excretion removes chemical waste produced inside cells, such as urea or carbon dioxide.",
+                  "title": "Test whether the waste came from cell metabolism",
+                  "explanation": "Urea, carbon dioxide, and sweat salts are made or processed by cells, so removing them is excretion.",
                   "workings": [
                     "Cell metabolic waste -> excretion"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Classify undigested gut material",
-                  "explanation": "Faeces consist of food residue that stayed inside the digestive tube and never entered cells.",
+                  "title": "Classify undigested food residue",
+                  "explanation": "Undigested food passes straight through the alimentary canal without entering cells.",
                   "workings": [
                     "Undigested gut residue -> egestion"
                   ]
                 }
               ],
-              "summaryVerdict": "Removing undigested food from the gut is egestion, not excretion.",
-              "takeawayRule": "Excretion is cell waste; egestion is undigested gut waste."
+              "summaryVerdict": "Passing undigested food is egestion because it never entered cells.",
+              "takeawayRule": "Ask whether the material came from inside cells (excretion) or only passed through the gut (egestion)."
             }
           }
         },
@@ -937,38 +937,38 @@
           "content": {
             "title": "Exam tip",
             "tone": "tip",
-            "body": "When a question describes an action, ask what job it does: releasing energy from food is respiration, removing cell-made waste is excretion, removing undigested food is egestion, and reacting to light or touch is sensitivity."
+            "body": "In SS1 and JAMB questions, remember MR NIGER D: always separate respiration from breathing, excretion from egestion, and plant part-movement from animal locomotion."
           }
         },
         {
           "type": "worked_example",
           "content": {
-            "problem": "A student claims a burning candle is alive because it uses oxygen, gives out heat, and grows shorter as it burns. Test this claim using the seven life processes.",
-            "finalAnswer": "The burning candle is non-living because it lacks cells, nutrition, internal growth, excretion, sensitivity, and reproduction.",
+            "problem": "A student argues that a petrol-powered car is alive because it takes in fuel, moves along the road, and gives out exhaust gases. Evaluate this claim using MR NIGER D.",
+            "finalAnswer": "The car is non-living because it lacks cells, internal growth, irritability, reproduction, and biological metabolism.",
             "steps": [
               {
                 "stepNumber": 1,
-                "instruction": "Test whether heat and oxygen use count as biological respiration.",
-                "hint": "Biological respiration releases energy from food inside living cells.",
-                "explanation": "A candle flame oxidises wax in open air, not food inside cells, so it has combustion rather than cellular respiration."
+                "instruction": "Compare fuel burning in an engine with nutrition and respiration.",
+                "hint": "Ask whether a car assimilates food into living cells.",
+                "explanation": "A car burns petrol in a metal cylinder, not inside living cells, so it has mechanical combustion rather than biological nutrition or cellular respiration."
               },
               {
                 "stepNumber": 2,
-                "instruction": "Check growth, nutrition, and excretion.",
-                "hint": "Ask whether the candle feeds, builds new cells, or removes metabolic waste.",
-                "explanation": "The candle actually loses wax instead of growing from within, takes in no food for assimilation, and performs no cellular excretion."
+                "instruction": "Test movement, growth, and excretion.",
+                "hint": "Can a car move on its own, grow bigger by cell division, or excrete cell waste?",
+                "explanation": "A car only moves when driven by an operator, never grows from within, and releases exhaust fumes from fuel rather than metabolic cell waste."
               },
               {
                 "stepNumber": 3,
-                "instruction": "Check sensitivity and reproduction.",
-                "hint": "Can a candle sense a stimulus or produce new candles?",
-                "explanation": "A candle cannot detect or respond to stimuli on its own, and it cannot reproduce new candles."
+                "instruction": "Test irritability and reproduction.",
+                "hint": "Can a car sense stimuli or produce baby cars?",
+                "explanation": "A car has no biological sensitivity to stimuli and cannot reproduce new cars."
               },
               {
                 "stepNumber": 4,
-                "instruction": "Check to confirm: verify against the full seven-process rule.",
-                "hint": "Life requires all seven processes together, not one superficial match.",
-                "explanation": "Even though a flame mimics gas exchange and heat release, failing nutrition, cell-based growth, sensitivity, and reproduction proves the candle is non-living."
+                "instruction": "Check to confirm: apply the all-processes rule.",
+                "hint": "Does matching one or two superficial signs make an object living?",
+                "explanation": "No; an object must perform all life processes in MR NIGER D through living cells, so failing growth, reproduction, irritability, and cellular metabolism confirms the car is non-living."
               }
             ]
           }
@@ -976,67 +976,66 @@
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: Growth from within, not adding on",
+            "heading": "Go deeper: MR NIGER CAD, competition and adaptation",
             "paragraphs": [
-              "A stalactite hanging in a limestone cave and a mango seedling in a pot both increase in size over a year, yet biology puts them on opposite sides of the living line.",
-              "The stalactite grows by **accretion**: mineral water drips over its outer surface and leaves calcium carbonate behind, layer after layer, without changing or rebuilding anything inside.",
-              "The mango seedling grows by **assimilation** and **cell division**: water, mineral salts, and sugars enter its living cells, get rebuilt into new cytoplasm and cell walls, and one cell divides into two.",
-              "That internal engine also explains why a living organism repairs a cut on a stem or skin, whereas a chipped crystal stays chipped unless external solution deposits fresh layers on top.",
-              "Watch a common exam trap with dry bean seeds: soaking dry beans in water makes them swell within hours, yet that swelling is reversible physical absorption until the embryo begins cell division and germination."
+              "Some Nigerian textbooks extend **MR NIGER D** to **MR NIGER CAD** by adding **C**ompetition and **A**daptation because both are visible across every habitat.",
+              "**Competition** is the struggle among organisms for limited resources such as sunlight, water, mineral salts, food, space, and mates; for example, maize seedlings planted too close together grow tall and thin as they compete for light.",
+              "**Adaptation** is the possession of special structural, physiological, or behavioural features that help an organism survive in its habitat, such as a cactus having spines instead of broad leaves to cut water loss, or a fish having gills and a streamlined body for swimming.",
+              "Remember also the difference between **assimilation** and **accretion**: living things grow by assimilating digested nutrients into new protoplasm inside cells, whereas a stalactite or salt crystal grows by accretion (adding outside layers without changing what lies inside).",
+              "Watch out for soaked dry seeds in practical questions: dry bean seeds swell rapidly by absorbing water, yet that swelling reverses on drying and is not true growth until the embryo begins cell division and germination.",
+              "Both **competition** and **adaptation** link directly to ecology and evolution later in the JAMB syllabus, showing why living things are shaped by their environment rather than existing in isolation."
             ],
             "bullets": [
-              "Living growth is permanent, irreversible, and driven from inside by cell division and assimilation.",
-              "Non-living growth is external layering (accretion) or reversible swelling from water.",
-              "Dry seeds soaking up water swell temporarily; germination with cell division is true growth."
+              "Competition: struggle for limited light, water, food, space, or mates.",
+              "Adaptation: inherited features that fit an organism to its habitat."
             ]
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: Movement, locomotion and transport",
+            "heading": "Go deeper: Why a virus sits on the borderline of life",
             "paragraphs": [
-              "Students often think plants do not move because they stay rooted in one spot, which confuses **locomotion** with **movement**.",
-              "**Locomotion** is moving the whole body from place to place, which animals use to hunt food, escape predators, find shelter, or locate mates.",
-              "**Movement** is much wider: it includes a green shoot bending towards window light (**phototropism**), a mimosa leaf folding when touched, and cytoplasm streaming around inside a single plant cell.",
-              "Inside your own body, blood pumping through arteries, cilia sweeping mucus out of airways, and food pushed along the gut by muscular waves are all forms of movement that keep cells supplied.",
-              "Even single-celled organisms such as **Chlamydomonas** and **Euglena** use whip-like **flagella** to swim towards light, showing that movement happens at every level of organisation."
+              "Once you know the full **MR NIGER D** checklist, it becomes clear why biologists treat a **virus** as a special borderline case.",
+              "Outside a living cell, a virus can be crystallised like a mineral and shows zero nutrition, respiration, growth, excretion, or sensitivity.",
+              "Once it enters a specific living **host cell** (bacterial, plant, or animal), it uses the host’s enzymes and ribosomes to copy its own nucleic acid (**DNA** or **RNA**) and assemble new virus particles.",
+              "Examples tested in Nigerian exams include **HIV**, **poliovirus**, **bacteriophages** (viruses that infect bacteria), and **tobacco mosaic virus (TMV)**.",
+              "Because a virus carries genetic material and reproduces inside a host yet lacks a cellular structure and independent metabolism, JAMB questions classify it at the **borderline** between living and non-living things."
             ],
             "bullets": [
-              "Locomotion means changing location with the whole body, common in animals.",
-              "Plants show movement through tropisms, opening and closing stomata, and internal cell streaming.",
-              "Internal transport of blood, water, and food counts as biological movement."
+              "Outside a host: inert crystal with no metabolism.",
+              "Inside a host: reproduces using host cell machinery.",
+              "Viruses lack cytoplasm, cell membranes, and independent respiration."
             ]
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: Why a virus sits on the borderline",
+            "heading": "Go deeper: Plant and animal differences tested in JAMB",
             "paragraphs": [
-              "Outside a living cell, a **virus** behaves like a speck of dust: scientists can crystallise tobacco mosaic virus in a lab bottle, and it shows zero respiration, feeding, excretion, or growth.",
-              "Once that same virus attaches to and enters a bacterium, plant cell, or animal cell, it hijacks the host cell machinery to copy its own genetic material and assemble hundreds of new virus particles.",
-              "Because it has DNA or RNA and reproduces inside a host, yet lacks its own cellular metabolism and cannot survive independently, biologists place a virus at the **borderline** between living and non-living things.",
-              "In JAMB questions, whenever an option asks why a virus is not fully living, look for the fact that it has no independent metabolism and reproduces only inside a living host cell.",
-              "Compare that with a bacterium such as *Escherichia coli*, which feeds, respires, excretes, responds to chemicals, and divides by binary fission completely on its own in nutrient broth.",
-              "Even simpler non-living mimics such as a glowing ember or a swelling sponge lack a membrane-bound cell, lack genetic instructions that direct their own repair, and cannot pass traits to offspring.",
-              "Whenever an exam gives a borderline example, test all seven processes in order rather than stopping at the first dramatic clue."
+              "Exam questions frequently test how the same life process appears differently in a flowering plant (such as a mango tree) and a mammal (such as a goat).",
+              "In **nutrition**, plants are **autotrophic** (making glucose from carbon dioxide and water using chlorophyll and sunlight), whereas animals are **heterotrophic** and must ingest ready-made food.",
+              "In **growth**, most plants show **indefinite (unlimited) growth** at specialised tips (**apical meristems**) throughout life, whereas animals show **definite (limited) growth** across the whole body that stops at maturity.",
+              "In **irritability**, plants respond slowly by growing towards or away from stimuli (**tropisms**), whereas animals use nervous and hormonal systems to respond rapidly.",
+              "In **movement**, animals show **locomotion** (moving the whole body from place to place using muscles, limbs, or wings), whereas most flowering plants stay rooted and move only parts such as shoots, roots, and petals.",
+              "In **excretion**, animals use specialised organs (kidneys, skin, lungs) to remove urea and carbon dioxide quickly, whereas plants store harmless waste crystals inside vacuoles or shed them when old leaves and bark fall off.",
+              "Meanwhile, in **reproduction**, both plants and animals can reproduce sexually using gametes or asexually (such as cassava stem cuttings in plants or binary fission in *Amoeba*), keeping each species alive across generations."
             ],
             "bullets": [
-              "Outside a host: inert crystal with no respiration, nutrition, or excretion.",
-              "Inside a host: reproduces by hijacking the host cell machinery.",
-              "Viruses lack a cellular structure of their own."
+              "Plants: autotrophic, tip growth throughout life, slow tropic responses.",
+              "Animals: heterotrophic, whole-body growth to maturity, fast nervous responses."
             ]
           }
         },
         {
           "type": "guided_question",
           "content": {
-            "question": "A motorcar takes in petrol, releases energy to move, and gives out exhaust fumes. Explain clearly why it is still classified as non-living.",
+            "question": "State the eight characteristics in MR NIGER D and explain two clear ways a green plant and an animal carry out these characteristics differently.",
             "hints": [
-              "Compare petrol combustion in an engine with cellular respiration inside living cells.",
-              "Check whether the car grows by cell division, reproduces, or responds to stimuli on its own.",
-              "State the rule that all seven life processes must be present together."
+              "List Movement, Respiration, Nutrition, Irritability, Growth, Excretion, Reproduction, and Death.",
+              "Compare how plants and animals obtain food (autotrophic vs heterotrophic).",
+              "Compare how they move (part movement vs locomotion) or grow (tip growth vs whole-body growth)."
             ]
           }
         }
