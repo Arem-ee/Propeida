@@ -67,15 +67,7 @@ otherwise the agent-authoring-spec wins over habit and memory.
 - **Worked examples use the v2 walkthrough shape:** `problem`, `finalAnswer`,
   and numbered `steps` with `stepNumber`, `instruction`, `hint`, `explanation`.
   Show the whole solution, no per-step typing gate, final answer at the bottom.
-- **Maths explanations are patient-tutor walkthroughs.** Lead with a concrete
-  everyday analogy, then a plain one- or two-sentence rule, then numbered
-  stages that build from intuition to mechanics to shortcuts to edge cases.
-  Say the *why* in plain English beside every operation. One small mental leap
-  per step. Give major stages breathing room, state the final answer plainly
-  at the bottom, translate every formal term on first use while keeping the
-  textbook's necessary words, and end with a takeaway tied back to the
-  analogy. Use our renderer's bold/tokens/maths-only lines, not chat `$...$`
-  or `---`.
+- **Explanations use the crisp, concrete-direct walkthrough shape (2026-12-05 owner override).** Lead with a direct, plain-English rule paired with a 1-line concrete anchor or real numerical case (use a brief analogy only when a mechanism is genuinely invisible or abstract, never a multi-sentence story opener), then numbered stages that build from mechanics to edge cases. Say the *why* in plain English beside every operation. One small mental leap per step. Give major stages breathing room, state the final answer plainly at the bottom, and translate every formal term on first use while keeping the textbook's necessary words. Use our renderer's bold/tokens/maths-only lines, not chat `$...$` or `---`.
 - **British spelling and punctuation** throughout; no em dashes in lessons.
 - **Bold the key quantities** in working; keep bold inside `**...**` (the
   renderer turns it into `<strong>`).
@@ -118,5 +110,17 @@ otherwise the agent-authoring-spec wins over habit and memory.
 Sentence length: **write proper, connected sentences, not fragments**. Join
 related ideas with and/so/then/because; one main idea per sentence; simple
 level-4 English, keeping any word a correct definition cannot lose. The old
+"prefer several short sentences" wording was wrong and has been removed from
+all three documents.
+
+Lesson style (2026-12-05, overrides the multi-sentence analogy rule):
+**crisp, concrete, and direct for older exam-prep students**. Cognitive Load
+Theory (worked examples + direct instruction) and the Expertise Reversal Effect
+show that time-pressured senior-secondary / JAMB learners grasp topics faster
+from a direct plain-English rule + 1-line concrete anchor (real numbers or a
+real case), scannable mechanics, zero-skip worked examples, and immediate checks
+with distractor rationales. Do not open cards with multi-sentence fables or
+forced analogies; use a brief 1-line analogy only when a mechanism is genuinely
+invisible or abstract.
 "prefer several short sentences" wording was wrong and has been removed from
 all three documents.

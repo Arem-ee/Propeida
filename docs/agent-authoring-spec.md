@@ -184,26 +184,28 @@ not a law) but never reduce content to fit a counter. Depth (`Go deeper:`
 sections): 600–900 words, at least two sections; depth sections appear only
 at the end of the lesson. One lesson, one concept.
 
-R.16 Every section card opens with the situation, then the concept; ends
-on a one-line takeaway; carries an inline check with a `why` line and
-procedural `steps` for the check's own answer. Inline checks are JAMB-style,
-four options, plus a `why` string every time.
+R.16 Every section card opens directly with the rule and a 1-line concrete
+anchor (no multi-sentence story openers); ends on a one-line takeaway; carries
+an inline check with a `why` line and procedural `steps` for the check's own
+answer. Inline checks are JAMB-style, four options, plus a `why` string every
+time.
 
-R.17 **Patient-tutor walkthrough shape (maths).** Every maths explanation,
-in a card, worked example or check feedback, follows this shape:
- 1. a two or three sentence concrete analogy from everyday life, true for the
-    whole topic, named before formal terms;
- 2. a one or two sentence plain summary of the main rule;
- 3. numbered stages (`operation` field in worked examples) that build from
-    intuition to mechanics to shortcuts to edge cases;
- 4. a plain-English "why" beside every operation, never a bare rule;
- 5. one small mental leap per step, even when the prose is already short;
- 6. bullets or a compact table for quick comparison, separate cards or steps
+R.17 **Crisp, concrete-direct walkthrough shape (2026-12-05 owner override).**
+Every explanation, in a card, worked example or check feedback, follows this
+shape (replacing the older 2–3 sentence everyday-analogy opener):
+ 1. a direct one- or two-sentence plain-English summary of the rule, paired
+    with a 1-line concrete anchor or real numerical case (use a brief analogy
+    only when a mechanism is genuinely invisible or abstract);
+ 2. numbered stages (`instruction` / `stepNumber` in v2 worked examples) that
+    build from core mechanics to shortcuts and edge cases;
+ 3. a plain-English "why" beside every operation, never a bare rule;
+ 4. one small mental leap per step, even when the prose is already short;
+ 5. bullets or a compact table for quick comparison, separate cards or steps
     for major stages;
- 7. the final answer stated plainly at the bottom after the working;
- 8. formal terms introduced with their everyday translation, with the
+ 6. the final answer stated plainly at the bottom after the working;
+ 7. formal terms introduced with their everyday translation, with the
     textbook's necessary words kept;
- 9. one plain takeaway sentence tying the topic back to the opening analogy.
+ 8. one plain takeaway sentence summarising the core rule.
 - Formatting in this renderer: `**bold**`, `{{sub:x}}`, `{{sup:x}}`,
   `{{frac:x|y}}`, maths-only lines as plain lines (auto panels). Chat-style
   `$...$`, `$$...$$` and `---` are not consumed here; do not use them.

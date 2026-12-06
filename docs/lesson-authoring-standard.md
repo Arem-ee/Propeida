@@ -134,12 +134,12 @@ example or the feedback under a check, is written the way a patient tutor
 talks a student through a problem at a table. The student should feel the
 topic is intuitive and effortless, not that a textbook has been compressed.
 
-- **Lead with a concrete analogy.** Open with two or three sentences that
-  anchor the whole idea in an everyday physical picture (a bag size, a bundle
-  of counters, sharing oranges) before any formal term appears. The analogy
-  must stay true for the whole topic and be tied back to at the end.
-- **A one- or two-sentence plain summary of the main rule** follows the
-  analogy, so the learner knows what they are about to do before the steps.
+- **Lead with a direct rule and a 1-line concrete anchor (2026-12-05 owner
+  override).** Older exam-prep students prefer crisp, direct instruction over
+  multi-sentence stories (per Cognitive Load Theory and the Expertise Reversal
+  Effect). Open with a one- or two-sentence plain summary of the rule paired
+  with a real number or concrete case; use a brief 1-line analogy only when a
+  mechanism is genuinely invisible or abstract.
 - **Numbered stages with clear headings.** In cards, use the card heading and
   prose stages; in worked examples, use the numbered `operation` field as the
   step heading ("Step 1: Write the place worths"). Progress from basic
