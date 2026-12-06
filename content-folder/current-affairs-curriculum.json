@@ -36,7 +36,7 @@
       "slug": "nigerian-government",
       "topic": "nigerian-government",
       "title": "Nigerian Government",
-      "objective": "Place Nigerian institutions in the right arm and tier of government, and trace a bill from introduction to presidential assent or veto override.",
+      "objective": "Identify Nigeria’s three arms of government (Sections 4–6), classify powers under the Exclusive, Concurrent and Residual lists, and trace all stages of a bill becoming law.",
       "estimatedMinutes": 10,
       "blocks": [
         {
@@ -44,8 +44,8 @@
           "content": {
             "heading": "Nigerian Government",
             "paragraphs": [
-              "Nigeria’s **1999 Constitution** prevents concentrated power by splitting authority across **three arms** (legislature, executive, judiciary) and **three tiers** (Federal, **36 States** plus the **FCT**, and **774 Local Government Areas**).",
-              "To place any agency or resolve a legal clash, check which arm’s power it exercises and which legislative list covers the issue."
+              "Under the **1999 Constitution of the Federal Republic of Nigeria (as amended)**, power is separated across **three arms** (legislature, executive, judiciary) and shared across **three tiers** (Federal, **36 States** plus the **FCT**, and **774 Local Government Areas**).",
+              "To classify any Nigerian agency or resolve a federal-state conflict, check which arm’s constitutional power it exercises and which legislative list covers the subject."
             ],
             "bullets": []
           }
@@ -53,18 +53,18 @@
         {
           "type": "text",
           "content": {
-            "heading": "Three arms, three checks",
+            "heading": "Three arms of government (Sections 4, 5 and 6)",
             "paragraphs": [
-              "The **legislature** makes the laws and controls public spending; at federal level this is the bicameral **National Assembly** (the **Senate** and the **House of Representatives**), and in each state it is the **House of Assembly**.",
-              "The **executive** carries out the laws and runs day-to-day administration through the **President**, **Vice President**, **Governors**, ministers, commissioners, and the civil service.",
-              "The **judiciary** interprets the Constitution and settles disputes through courts rising from Magistrate and High Courts to the **Court of Appeal** and the **Supreme Court**."
+              "**Section 4** vests **legislative power** (making, altering, and repealing laws, approving budgets, confirming nominees, and impeachment) in the bicameral **National Assembly** (**Senate** and **House of Representatives**) at federal level and each **State House of Assembly**.",
+              "**Section 5** vests **executive power** (enforcing the Constitution and running daily government) in the **President** (with Vice President, Ministers, and civil service) and **State Governors**.",
+              "**Section 6** vests **judicial power** (interpreting laws and settling disputes) in courts rising from Magistrate and High Courts to the **Court of Appeal** and the **Supreme Court**."
             ],
             "bullets": [
-              "Legislature: makes laws, approves budgets, confirms nominees, and can impeach.",
-              "Executive: implements policy, commands the armed forces, and runs ministries.",
-              "Judiciary: interprets laws, settles disputes, and can strike down unconstitutional acts."
+              "Section 4 (Legislature): National Assembly (Senate + House) & State Houses of Assembly.",
+              "Section 5 (Executive): President/Ministers & Governors/Commissioners.",
+              "Section 6 (Judiciary): High Courts, Court of Appeal, Supreme Court."
             ],
-            "takeaway": "Every federal or state body belongs to the arm whose power it exercises: making law, running policy, or judging disputes.",
+            "takeaway": "Sections 4, 5, and 6 divide lawmaking, execution, and adjudication across three separate arms.",
             "check": {
               "question": "When the Nigerian Senate screens and confirms a ministerial nominee, which arm of government is exercising a check?",
               "options": [
@@ -74,7 +74,7 @@
                 "The civil service"
               ],
               "answer": 1,
-              "why": "The Senate is part of the National Assembly (the legislature), and confirming presidential nominees is a legislative check on executive appointments.",
+              "why": "The Senate is part of the National Assembly (the legislature under Section 4), and confirming nominees is a legislative check on executive appointments.",
               "steps": [
                 {
                   "stepNumber": 1,
@@ -87,32 +87,31 @@
                 {
                   "stepNumber": 2,
                   "title": "Check the constitutional purpose",
-                  "explanation": "Screening nominees stops the President from appointing ministers without legislative oversight.",
+                  "explanation": "Screening nominees prevents the President from appointing ministers without legislative oversight.",
                   "workings": [
                     "Legislative check on executive power"
                   ]
                 }
               ],
               "summaryVerdict": "Senate confirmation is a check exercised by the legislature.",
-              "takeawayRule": "Match the institution first (Senate = legislature), then check which power it is using."
+              "takeawayRule": "Match the institution first (Senate = legislature), then check which power it exercises."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Three tiers and the legislative lists",
+            "heading": "Three tiers and the legislative lists (Second Schedule)",
             "paragraphs": [
-              "Nigeria is a **federation** with power shared across three tiers: the **Federal Government**, **36 States** (plus the **Federal Capital Territory**), and **774 Local Government Areas**.",
-              "The **1999 Constitution** (as amended) divides lawmaking into three lists: the **Exclusive List** (federal only, such as defence and currency), the **Concurrent List** (both federal and state, such as education and electricity), and the **Residual List** (left to the states).",
-              "If a state law clashes with a valid federal law on the Concurrent List, **federal law prevails** under the doctrine of covering the field."
+              "Nigeria’s **Second Schedule** divides lawmaking between the Federal Government and the **36 States** (plus **FCT** and **774 LGAs**) using three lists.",
+              "The **Exclusive Legislative List** belongs solely to the **National Assembly** (defence, currency, foreign affairs, immigration, aviation, police); the **Concurrent Legislative List** is shared by both federal and state legislatures (education, health, agriculture); and the **Residual List** (matters omitted from both lists, such as chieftaincy and local markets) belongs to the **States**.",
+              "Under the **supremacy clause**, whenever a state law conflicts with a valid federal law on the Concurrent List, **federal law prevails**."
             ],
             "bullets": [
-              "36 states + FCT + 774 Local Government Areas.",
-              "Exclusive = federal only; Concurrent = federal and state; Residual = states.",
-              "On concurrent matters, federal law overrides a conflicting state law."
+              "Exclusive = Federal only; Concurrent = Federal & State; Residual = States.",
+              "On Concurrent conflicts, federal law prevails (state law is void to the extent of inconsistency)."
             ],
-            "takeaway": "The legislative lists tell you which tier can act, and federal law wins any concurrent clash.",
+            "takeaway": "The legislative lists assign each subject to a tier, and federal law wins any concurrent clash.",
             "check": {
               "question": "A state law conflicts with a valid federal Act on a matter in the Concurrent Legislative List. Which law prevails?",
               "options": [
@@ -149,18 +148,17 @@
         {
           "type": "text",
           "content": {
-            "heading": "How a bill becomes law",
+            "heading": "How a bill becomes law in Nigeria",
             "paragraphs": [
-              "A proposed law starts as a **bill** (an executive bill from the President or a private member bill from a lawmaker) and goes through **First Reading** (title read) and **Second Reading** (debate on its main principles).",
-              "Next, a **committee** examines the bill clause by clause and holds public hearings before returning it for **Third Reading** and a final vote; the other chamber of the National Assembly must pass the same text.",
-              "Finally, the **President** signs the bill (**assent**) to make it an **Act**, or withholds assent (a **veto**), which the National Assembly can override with a **two-thirds majority** in both chambers."
+              "A proposed law (**bill**) passes **First Reading** (title read by the Clerk, no debate), **Second Reading** (debate on general principles), **Committee Stage** (clause-by-clause scrutiny and public hearing), **Report Stage**, and **Third Reading** (final vote).",
+              "Because the National Assembly is bicameral, the second chamber must pass the same text (**concurrence**) before sending it to the **President** for **assent**, turning the bill into an **Act**.",
+              "If the President withholds assent (**veto**), the National Assembly can override the veto by passing the bill again with a **two-thirds (2/3) majority** in both chambers."
             ],
             "bullets": [
-              "First reading introduces; second reading debates principles; committee checks details.",
-              "Both Senate and House of Representatives must pass matching versions.",
-              "Presidential assent makes it law; a two-thirds vote in each chamber overrides a veto."
+              "Stages: First Reading -> Second Reading -> Committee -> Report -> Third Reading -> Concurrence -> Assent.",
+              "Presidential veto can be overridden by a 2/3 majority in both chambers."
             ],
-            "takeaway": "A bill must clear both chambers and either presidential assent or a two-thirds override.",
+            "takeaway": "A bill must clear all readings in both chambers and receive assent or a two-thirds override.",
             "check": {
               "question": "What majority does the National Assembly need to override a presidential veto on a bill?",
               "options": [
@@ -183,7 +181,7 @@
                 {
                   "stepNumber": 2,
                   "title": "Check the required threshold",
-                  "explanation": "A simple majority is not enough; both the Senate and the House of Representatives must pass it again by at least two-thirds.",
+                  "explanation": "A simple majority is not enough; both the Senate and House must pass it again by at least two-thirds.",
                   "workings": [
                     "2/3 Senate + 2/3 House = veto overridden"
                   ]
@@ -197,23 +195,24 @@
               "caption": "A federal bill must pass both chambers before reaching the President.",
               "steps": [
                 {
-                  "label": "Bill drafted"
+                  "label": "First & Second Reading",
+                  "detail": "introduction and debate"
                 },
                 {
-                  "label": "Second reading",
-                  "detail": "debate in principle"
+                  "label": "Committee & Report",
+                  "detail": "clause scrutiny"
                 },
                 {
-                  "label": "Committee stage",
-                  "detail": "scrutiny and hearing"
+                  "label": "Third Reading",
+                  "detail": "final chamber vote"
                 },
                 {
-                  "label": "Third reading",
-                  "detail": "both chambers"
+                  "label": "Concurrence",
+                  "detail": "other chamber agrees"
                 },
                 {
-                  "label": "Presidential assent",
-                  "detail": "or 2/3 override"
+                  "label": "Assent or 2/3 Override",
+                  "detail": "becomes an Act"
                 }
               ]
             }

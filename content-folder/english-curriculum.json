@@ -183,7 +183,7 @@
       "slug": "comprehension-tips",
       "topic": "comprehension-question-skills",
       "title": "Comprehension Tips",
-      "objective": "Read a comprehension passage with a clear search plan, locate textual evidence, and eliminate unsupported or extreme options.",
+      "objective": "Identify main ideas and topic sentences, infer implied meanings and writer tone, decode vocabulary in context, and eliminate unsupported JAMB distractors.",
       "estimatedMinutes": 10,
       "blocks": [
         {
@@ -191,8 +191,8 @@
           "content": {
             "heading": "Comprehension tips",
             "paragraphs": [
-              "Reading the **comprehension questions first** turns a passage into a targeted search for names, causes, contrasts, and attitudes instead of slow guesswork.",
-              "Every correct JAMB answer must be backed by **direct textual evidence** in the passage, never by outside general knowledge."
+              "Reading the **questions first** turns a JAMB comprehension passage into a targeted search for names, causes, contrasts, and attitudes instead of slow guesswork.",
+              "Every correct answer must come strictly from **textual evidence** inside the passage, never from outside general knowledge."
             ],
             "bullets": []
           }
@@ -200,18 +200,18 @@
         {
           "type": "text",
           "content": {
-            "heading": "Read the questions first to set your search",
+            "heading": "Read the questions first and skim for main points",
             "paragraphs": [
-              "Before touching paragraph one, read the five questions quickly so you know which names, reasons, and attitudes matter.",
-              "Check the **question word**: **what** wants a fact, **why** wants a cause, **how** wants a method, and **infer** asks for a conclusion proved by clues in the text.",
-              "Every right option must be anchored in the **passage itself**, because a statement can be 100% true in real life and still be wrong if the writer never stated or implied it."
+              "Before reading paragraph one, scan the comprehension questions and note key nouns, dates, and **question words**: **what** asks for a stated fact, **why** asks for a cause, and **infer/imply** asks for a logical deduction.",
+              "Next, skim the passage once to spot each paragraph’s **topic sentence** (usually the opening or closing line) and its genre (description, narration, exposition, or argument).",
+              "Never let real-world knowledge override the text: a statement can be true outside the exam hall and still be wrong if the writer never stated or implied it."
             ],
             "bullets": [
-              "Scan the questions before reading the passage.",
-              "Let the question word (why, how, infer) tell you what evidence to hunt.",
-              "Never use outside world knowledge to override what the passage actually says."
+              "Scan the questions first to set a clear search target.",
+              "Find each paragraph’s topic sentence to map where ideas sit.",
+              "Answer strictly from the passage, never from outside knowledge."
             ],
-            "takeaway": "Reading the questions first turns a slow passage into a targeted search.",
+            "takeaway": "Question-first scanning and topic sentences turn comprehension into an exact evidence search.",
             "check": {
               "question": "A question asks: \"Why did the village council fail to dig the borehole?\" What kind of evidence must you hunt for?",
               "options": [
@@ -226,7 +226,7 @@
                 {
                   "stepNumber": 1,
                   "title": "Spot the question word",
-                  "explanation": "The question opens with \"Why\", which always asks for a cause or motive.",
+                  "explanation": "\"Why\" always asks for a cause, motive, or reason.",
                   "workings": [
                     "\"Why\" -> cause or reason"
                   ]
@@ -248,20 +248,20 @@
         {
           "type": "text",
           "content": {
-            "heading": "Map the passage and follow signal words",
+            "heading": "Vocabulary in context, grammar functions and signal words",
             "paragraphs": [
-              "Read each paragraph for its main job (usually stated in the **topic sentence**): is it introducing a problem, giving an example, or turning to the opposite side?",
-              "Slow down at **signal words** because examiners love testing turns: **however**, **yet**, and **although** signal contrast, while **therefore** and **consequently** signal a conclusion.",
-              "When you hit an unfamiliar word, do not panic or stop: read the sentence before and after it for a built-in clue, contrast, or example."
+              "When JAMB asks for the meaning of a word **as used in the passage**, ignore its primary dictionary sense if it clashes with the sentence; read the line before and after, then test each option directly in the blank.",
+              "Watch **signal words** that mark how ideas connect: **however**, **yet**, and **although** signal contrast; **therefore** and **consequently** signal results.",
+              "For **grammatical function** questions (e.g. noun clause, adverbial clause of reason) and **idioms/figures of speech**, check what role the underlined expression plays in its own sentence."
             ],
             "bullets": [
-              "Note each paragraph’s main job so you know where to look back.",
-              "Watch contrast signals (however, although, yet) and result signals (therefore, thus).",
-              "Use surrounding context clues to decode unfamiliar words."
+              "Test vocabulary options directly inside the surrounding sentence.",
+              "Contrast signals (however, although, yet) often mark the writer’s real stance.",
+              "Check grammatical function by asking what job the clause does in the sentence."
             ],
-            "takeaway": "Signal words and topic sentences tell you where the writer turns and where answers sit.",
+            "takeaway": "Surrounding context and signal words decide both vocabulary meaning and logical turns.",
             "check": {
-              "question": "In the sentence \"The road was cheap to build; however, it washed away in one rainy season\", what does \"however\" signal?",
+              "question": "In \"The road was cheap to build; however, it washed away in one rainy season\", what does \"however\" signal?",
               "options": [
                 "A cause",
                 "An example",
@@ -269,12 +269,12 @@
                 "A definition"
               ],
               "answer": 2,
-              "why": "\"However\" signals a sharp contrast between the cheap cost in the first clause and the poor durability in the second.",
+              "why": "\"However\" signals a contrast between the low building cost in the first clause and the poor durability in the second.",
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Compare the two halves around \"however\"",
-                  "explanation": "The first half sounds positive (cheap to build), while the second half is negative (washed away).",
+                  "explanation": "The first half is positive (cheap to build), while the second half is negative (washed away).",
                   "workings": [
                     "Positive idea -> however -> negative outcome"
                   ]
@@ -296,28 +296,28 @@
         {
           "type": "text",
           "content": {
-            "heading": "Spot the three classic wrong-option traps",
+            "heading": "Inference, writer’s tone and eliminating traps",
             "paragraphs": [
-              "JAMB comprehension distractors usually fail in three predictable ways: **extreme wording** (**always**, **never**, **everyone**), **outside truth** (true in life but absent from the text), or **distortion** (twisting what the passage actually said).",
-              "For **writer’s tone or attitude** questions, check the adjectives and verbs the writer chose: is the writer praising, warning, mocking, or reporting neutrally?",
-              "For **pronoun reference** questions (\"what does *it* refer to?\"), look backwards to the nearest singular or plural noun that fits the grammar and meaning."
+              "**Inference** questions (*\"The author implies that...\"*) require a logical deduction from clues in the text, not a word-for-word repetition.",
+              "For **mood, tone, and attitude** questions (objective, critical, satirical, optimistic, apprehensive), examine the writer’s **adjectives and verbs**: words like *shortsighted* and *disastrous* signal a **critical** tone, not neutral reporting.",
+              "Eliminate the three classic JAMB traps: **half-truths** (true detail + twisted conclusion), **extreme words** (**always**, **never**, **all**), and **outside-knowledge** options not backed by the passage."
             ],
             "bullets": [
-              "Reject extreme words like always, never, and completely unless the text uses them.",
-              "Reject true-sounding statements that are not in the passage.",
-              "Match tone questions to the writer’s actual adjectives and attitude."
+              "Inference = logical deduction proved by clues, not word-for-word repetition.",
+              "Adjectives and verbs reveal whether tone is neutral, critical, or satirical.",
+              "Reject half-truths, extreme absolutes, and out-of-passage facts."
             ],
-            "takeaway": "Eliminate extreme, unsupported, and twisted options; the option backed by exact lines wins.",
+            "takeaway": "Check tone through word choice and eliminate half-truths, extremes, and unsupported claims.",
             "check": {
               "question": "Which option should you always eliminate in a JAMB comprehension question?",
               "options": [
                 "An option paraphrasing a sentence in paragraph two",
-                "An option that is true in real life but never mentioned in the passage",
+                "An option that is true in real life but never stated or implied in the passage",
                 "An option that matches the writer’s cautious tone",
                 "An option supported by two clues in the text"
               ],
               "answer": 1,
-              "why": "Comprehension tests what is in the passage, so an outside real-world fact that the passage never states or implies is unsupported and wrong.",
+              "why": "Comprehension tests only what is in the passage, so an outside real-world fact that the passage never states or implies is unsupported and wrong.",
               "steps": [
                 {
                   "stepNumber": 1,
@@ -347,16 +347,16 @@
                   "label": "Read the questions"
                 },
                 {
-                  "label": "Map the paragraphs"
+                  "label": "Skim for topic sentences"
                 },
                 {
                   "label": "Locate the evidence"
                 },
                 {
-                  "label": "Match the question type"
+                  "label": "Check tone & context"
                 },
                 {
-                  "label": "Eliminate and choose"
+                  "label": "Eliminate traps"
                 }
               ]
             }

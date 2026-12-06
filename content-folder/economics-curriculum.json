@@ -191,7 +191,7 @@
     {
       "slug": "basic-concepts",
       "title": "Scarcity, Choice and Opportunity Cost",
-      "objective": "Explain wants, scarcity, choice, scale of preference, opportunity cost, and how the production possibility frontier shows trade-offs.",
+      "objective": "Define wants, scarcity, scale of preference, choice, opportunity cost, and apply the Production Possibility Curve (PPC/PPF) to economic problems.",
       "estimatedMinutes": 10,
       "blocks": [
         {
@@ -199,8 +199,8 @@
           "content": {
             "heading": "Scarcity, choice and opportunity cost",
             "paragraphs": [
-              "Economics studies how individuals, firms, and governments allocate **scarce resources** among unlimited **wants**.",
-              "For example, a student with **N5,000** who wants a textbook, shoes, and data must rank them and give up the next best option: its **opportunity cost**."
+              "Economics studies how individuals, firms, and governments allocate **scarce resources** among unlimited **human wants**.",
+              "Ande’s *Essential Economics* builds this from five linked ideas: **wants**, **scarcity**, **scale of preference**, **choice**, and **opportunity cost** (real cost)."
             ],
             "bullets": []
           }
@@ -208,18 +208,18 @@
         {
           "type": "text",
           "content": {
-            "heading": "Wants, scarcity and choice",
+            "heading": "Wants, scarcity, scale of preference and choice",
             "paragraphs": [
-              "**Scarcity** means resources (land, labour, capital, and entrepreneurship) are limited compared with the unlimited wants chasing them, and that gap never disappears even in rich countries.",
-              "Do not confuse scarcity with a **shortage**: a shortage is a temporary supply gap (like a fuel queue before tankers arrive), whereas scarcity is permanent.",
-              "Because you cannot buy everything at once, you arrange your wants in a **scale of preference** from most pressing to least pressing and make a **rational choice** by comparing benefit against cost."
+              "**Human wants (ends)** are unlimited and insatiable, whereas the **resources (means)** to satisfy them (land, labour, capital, and entrepreneurship (are limited; that permanent gap is **scarcity**, the central problem of economics.",
+              "Do not confuse **scarcity** with a **shortage** (a temporary supply gap like a brief fuel queue); scarcity never disappears.",
+              "Because we cannot satisfy every want, we rank unsatisfied wants in order of priority on a **scale of preference** and make a **choice** by selecting the most pressing want."
             ],
             "bullets": [
               "Wants are unlimited; resources are limited (scarcity).",
               "Scarcity is permanent; a shortage is temporary.",
-              "A scale of preference ranks wants from highest priority to lowest."
+              "Scale of preference ranks wants from most to least pressing."
             ],
-            "takeaway": "Scarcity is the permanent gap between wants and resources, and it forces a ranked choice.",
+            "takeaway": "Scarcity forces us to rank wants on a scale of preference and choose.",
             "check": {
               "question": "A fuel queue at filling stations that disappears two days later when tankers deliver is best described as ______.",
               "options": [
@@ -229,7 +229,7 @@
                 "a scale of preference"
               ],
               "answer": 1,
-              "why": "The supply gap was temporary and disappeared once more petrol arrived, whereas scarcity is the permanent condition of limited resources.",
+              "why": "The supply gap was temporary and disappeared once tankers delivered, whereas scarcity is the permanent gap between unlimited wants and limited resources.",
               "steps": [
                 {
                   "stepNumber": 1,
@@ -242,7 +242,7 @@
                 {
                   "stepNumber": 2,
                   "title": "Contrast with scarcity",
-                  "explanation": "Scarcity exists permanently because human wants always exceed available resources.",
+                  "explanation": "Scarcity exists permanently in every economy because wants exceed resources.",
                   "workings": [
                     "Permanent gap = scarcity; temporary = shortage"
                   ]
@@ -278,18 +278,18 @@
         {
           "type": "text",
           "content": {
-            "heading": "Opportunity cost and the three basic questions",
+            "heading": "Opportunity cost and the basic economic problems",
             "paragraphs": [
-              "If a state government has **N40 billion** and chooses to build a hospital instead of a highway, the money spent is **N40 billion** (**money cost**), while the highway it gave up is the **opportunity cost**.",
-              "**Opportunity cost** is always the **next best alternative forgone**, never the cash paid and never a bundle of every rejected option.",
-              "Every society faces three basic economic questions because of scarcity: **what** goods to produce, **how** to produce them efficiently, and **for whom** to distribute them."
+              "**Opportunity cost** (also called **real cost** or **alternative cost**) is the **next best alternative forgone** when a choice is made; if **N5,000** buys an Economics textbook instead of shoes, the opportunity cost is the **shoes**, not the N5,000 (**money cost**).",
+              "Only the highest-ranked forgone alternative counts, not every rejected option.",
+              "Because of scarcity, every society must answer three basic economic problems (**what to produce**, **how to produce**, and **for whom to produce**: alongside **efficiency of resource use** across production, distribution, and consumption."
             ],
             "bullets": [
-              "Opportunity cost = next best alternative forgone, not the naira paid.",
-              "Production creates goods; distribution shares them; consumption uses them.",
-              "What, how, and for whom are the three basic economic questions."
+              "Opportunity cost (real cost) = next best alternative forgone, not money cost.",
+              "Three basic problems: what, how, and for whom to produce.",
+              "Production creates goods; distribution shares them; consumption uses them."
             ],
-            "takeaway": "The true economic cost of any choice is the single best alternative you gave up.",
+            "takeaway": "Real cost is the single best alternative forgone, and scarcity creates the three basic questions.",
             "check": {
               "question": "A farmer uses his plot to plant maize instead of cassava (his second choice). What is his opportunity cost?",
               "options": [
@@ -299,75 +299,75 @@
                 "The land itself"
               ],
               "answer": 1,
-              "why": "Opportunity cost is the next best alternative use of the scarce resource (the land), which was planting cassava.",
+              "why": "Opportunity cost is the next best alternative use of the scarce land, which was planting cassava.",
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Identify the chosen use and the next best alternative",
-                  "explanation": "The farmer chose maize; his second-ranked use for that same plot was cassava.",
+                  "explanation": "The farmer chose maize; his second-ranked use for the plot was cassava.",
                   "workings": [
                     "Chosen = maize; Next best forgone = cassava"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Exclude money outlays and revenue",
-                  "explanation": "Seed cost is money cost, not opportunity cost.",
+                  "title": "Separate real cost from money cost",
+                  "explanation": "Seed outlay is money cost, not opportunity cost.",
                   "workings": [
                     "Opportunity cost = cassava forgone"
                   ]
                 }
               ],
               "summaryVerdict": "The opportunity cost is the cassava he did not plant.",
-              "takeawayRule": "Ignore the money paid; look at the next best real alternative given up."
+              "takeawayRule": "Ignore the money paid; identify the next best real alternative given up."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "The production possibility frontier",
+            "heading": "The Production Possibility Curve (PPC / PPF)",
             "paragraphs": [
-              "Imagine an economy that can only make tractors and rice: using more workers and steel for tractors leaves fewer for rice, and a **production possibility frontier (PPF)** draws that trade-off as a curve.",
-              "Any point **on the curve** shows **efficient** use of all resources, any point **inside the curve** means resources are **idle or wasted**, and any point **outside the curve** is **unattainable** today.",
-              "Moving along the curve shows **opportunity cost** directly, while more resources or better technology **shifts the whole PPF outward** (economic growth)."
+              "The **Production Possibility Curve (PPC)** or **Frontier (PPF)** shows the maximum combinations of two goods an economy can produce with fixed resources and technology.",
+              "Its **downward (negative) slope** directly illustrates **opportunity cost**: producing more of one good requires sacrificing some of the other.",
+              "Points **on the curve** show **full efficiency**, points **inside the curve** show **unemployed or wasted resources**, points **outside** are **unattainable** today, and more resources or better technology **shifts the entire curve outward** (economic growth)."
             ],
             "bullets": [
-              "On the PPF = efficient; inside = unemployed resources; outside = unattainable.",
-              "A movement along the PPF shows opportunity cost.",
-              "Economic growth shifts the entire PPF outward."
+              "Downward slope = scarcity and opportunity cost.",
+              "On PPC = efficient; inside = unemployment/waste; outside = unattainable.",
+              "Economic growth shifts the PPC outward."
             ],
-            "takeaway": "The PPF turns scarcity into a boundary and opportunity cost into a slope.",
+            "takeaway": "The PPC graphs scarcity, choice, opportunity cost, efficiency, and growth on one curve.",
             "check": {
-              "question": "What does a point lying strictly inside a country’s production possibility frontier represent?",
+              "question": "What does a point lying strictly inside a country’s Production Possibility Curve represent?",
               "options": [
                 "Full efficiency with zero waste",
                 "An output level impossible to reach",
-                "Unemployed or inefficiently used resources",
+                "Unemployed or under-utilised resources",
                 "An improvement in technology"
               ],
               "answer": 2,
-              "why": "Inside the frontier, the economy could produce more of one or both goods without giving anything up, meaning resources are idle or wasted.",
+              "why": "Inside the PPC, the economy could produce more of one or both goods without sacrificing anything, meaning resources are idle or wasted.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Recall the three PPF zones",
-                  "explanation": "On the curve is full efficiency; outside is unattainable with current resources; inside is below capacity.",
+                  "title": "Recall the three PPC zones",
+                  "explanation": "On the curve is full employment; outside is unattainable; inside is below capacity.",
                   "workings": [
-                    "Inside PPF -> below maximum output"
+                    "Inside PPC -> below maximum output"
                   ]
                 },
                 {
                   "stepNumber": 2,
                   "title": "Interpret below-capacity output",
-                  "explanation": "Producing below capacity means workers, machines, or land are unemployed or poorly used.",
+                  "explanation": "Producing inside the frontier means labour, capital, or land is unemployed or used inefficiently.",
                   "workings": [
-                    "Inside PPF = idle or wasted resources"
+                    "Inside PPC = unemployed or wasted resources"
                   ]
                 }
               ],
-              "summaryVerdict": "A point inside the PPF shows unemployed or wasted resources.",
-              "takeawayRule": "On = efficient, inside = waste/unemployment, outside = unattainable."
+              "summaryVerdict": "A point inside the PPC shows unemployed or under-utilised resources.",
+              "takeawayRule": "On = efficient, inside = unemployment/waste, outside = unattainable."
             }
           }
         },

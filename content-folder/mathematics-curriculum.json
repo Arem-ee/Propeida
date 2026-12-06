@@ -225,7 +225,7 @@
       "slug": "surds",
       "topic": "surds",
       "title": "Surds",
-      "objective": "Simplify surds, combine like surds, and rationalise denominators including conjugates.",
+      "objective": "Simplify surds, perform basic operations on like surds, and rationalise monomial and binomial denominators using conjugates.",
       "estimatedMinutes": 14,
       "blocks": [
         {
@@ -233,8 +233,8 @@
           "content": {
             "heading": "Surds",
             "paragraphs": [
-              "A **surd** is an irrational root left in root form, such as **√2** or **√3**, so its value stays exact instead of being rounded off as a never-ending decimal (**1.4142...**).",
-              "By contrast, **√4 = 2** and **√9 = 3** are **not** surds because their roots simplify to exact whole numbers."
+              "A **surd** is an irrational root left in root form, such as **√2**, **√3**, or **√5**, so its exact value is preserved instead of being rounded to a never-ending decimal (**1.4142...**).",
+              "By contrast, **√4 = 2** and **√9 = 3** are **not** surds because their roots simplify cleanly to rational whole numbers."
             ],
             "bullets": []
           }
@@ -242,23 +242,21 @@
         {
           "type": "text",
           "content": {
-            "heading": "What a surd is and how to simplify one",
+            "heading": "Simplifying and combining surds",
             "paragraphs": [
-              "A **rational number** can be written as a clean fraction of two whole numbers, like **3**, **0.5** or **√9 = 3**, while an **irrational number** cannot.",
-              "A **surd** is an irrational root left with its root sign, so **√2** and **√5** are surds, while **√16 = 4** is not.",
-              "You cannot subtract inside roots because **√25 − √9 = 2**, whereas **√(25 − 9) = 4**.",
-              "Split the number into its largest **perfect square** factor (**4, 9, 16, 25...**) and the leftover factor, then take the root of the square part.",
-              "√12 = √(4 × 3) = √4 × √3 = 2√3",
-              "Only **like surds** with the same root combine, so **2√3 + 5√3 = 7√3**, while **2√3 + 5√2** stays separate."
+              "A **rational number** can be written as a fraction **p/q** of two integers, whereas an **irrational number** cannot; a **surd** is an irrational root like **√2** or **√12**.",
+              "To simplify a surd, factor the number inside into its largest **perfect square** (**4, 9, 16, 25, 36...**) times the remaining factor, then take the root of the square part:",
+              "√48 = √(16 × 3) = √16 × √3 = 4√3",
+              "Only **like surds** (having the same number under the root) can be added or subtracted (**3√2 + 5√2 = 8√2**), while multiplication and division combine directly under one root (**√a × √b = √(ab)**)."
             ],
             "bullets": [
-              "A surd is an exact irrational root such as √2 or √5.",
               "Pull out the largest perfect square factor first.",
-              "Only like surds (same number under the root) add or subtract."
+              "Only like surds add or subtract; √25 − √9 = 2, never √16.",
+              "Multiply and divide inside the root: √a × √b = √(ab)."
             ],
-            "takeaway": "Split out the largest perfect square, then combine only matching roots.",
+            "takeaway": "Factor out the largest perfect square, and add or subtract only like surds.",
             "check": {
-              "question": "Which expression is equal to √48 in simplest form?",
+              "question": "Which expression equals √48 in simplest surd form?",
               "options": [
                 "4√3",
                 "2√12",
@@ -266,7 +264,7 @@
                 "3√4"
               ],
               "answer": 0,
-              "why": "The largest perfect square inside 48 is 16, and √16 = 4, so √48 = √(16 × 3) = 4√3.",
+              "why": "The largest perfect square factor of 48 is 16, and √16 = 4, so √48 = √(16 × 3) = 4√3.",
               "steps": [
                 {
                   "stepNumber": 1,
@@ -279,13 +277,13 @@
                 {
                   "stepNumber": 2,
                   "title": "Take the square root of 16",
-                  "explanation": "√16 equals 4, while 3 stays under the root sign.",
+                  "explanation": "√16 = 4, while 3 remains inside the root.",
                   "workings": [
                     "√48 = √16 × √3 = 4√3"
                   ]
                 }
               ],
-              "summaryVerdict": "48 splits into 16 × 3, and taking √16 = 4 gives 4√3.",
+              "summaryVerdict": "48 = 16 × 3, and taking √16 = 4 gives 4√3.",
               "takeawayRule": "Always pull out the largest perfect square factor, not a smaller one like 4."
             }
           }
@@ -293,17 +291,16 @@
         {
           "type": "text",
           "content": {
-            "heading": "Rationalising the denominator",
+            "heading": "Rationalising monomial and binomial denominators",
             "paragraphs": [
-              "Dividing by an endless root like **√2 = 1.4142...** by hand is messy, so we clear roots out of the bottom of a fraction.",
-              "Multiplying top and bottom by the same non-zero expression is multiplying by **1**, so the value stays the same while the bottom becomes a clean whole number.",
-              "When the bottom is a single surd like **√b**, multiply top and bottom by **√b** because **√b × √b = b**.",
-              "When the bottom has two terms like **a + √b**, multiply top and bottom by its **conjugate** **a − √b** (same terms with the middle sign flipped), so the root terms cancel out.",
+              "**Rationalising the denominator** removes surds from the bottom of a fraction by multiplying both numerator and denominator by an expression equal to **1**.",
+              "For a **monomial** denominator like **2 / √3**, multiply top and bottom by **√3** because **√3 × √3 = 3**.",
+              "For a **binomial** denominator like **a + √b** or **√x − √y**, multiply top and bottom by its **conjugate** (flipping only the middle sign, e.g. **a − √b**), using the **difference of two squares**:",
               "(a + √b)(a − √b) = a{{sup:2}} − b"
             ],
             "bullets": [
-              "Single surd bottom √b: multiply top and bottom by √b.",
-              "Two-term bottom a + √b: multiply top and bottom by a − √b."
+              "Monomial √b: multiply top and bottom by √b.",
+              "Binomial a + √b: multiply top and bottom by conjugate a − √b."
             ],
             "visual": {
               "kind": "flow",
@@ -314,7 +311,7 @@
                   "detail": "in the denominator"
                 },
                 {
-                  "label": "Single or two terms?"
+                  "label": "Monomial or binomial?"
                 },
                 {
                   "label": "Use √b or conjugate"
@@ -324,7 +321,7 @@
                 }
               ]
             },
-            "takeaway": "Multiply top and bottom by √b or the conjugate so the bottom becomes rational.",
+            "takeaway": "Multiply top and bottom by √b or the conjugate so the denominator becomes rational.",
             "check": {
               "question": "What is the conjugate of 3 − √5?",
               "options": [
@@ -334,11 +331,11 @@
                 "3 − 5"
               ],
               "answer": 0,
-              "why": "The conjugate keeps both terms the same and flips only the sign between them, turning 3 − √5 into 3 + √5.",
+              "why": "The conjugate keeps both terms identical and flips only the middle sign, turning 3 − √5 into 3 + √5.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Keep the two terms unchanged",
+                  "title": "Keep both terms unchanged",
                   "explanation": "The first term is 3 and the second term is √5.",
                   "workings": [
                     "3 and √5"
@@ -347,9 +344,9 @@
                 {
                   "stepNumber": 2,
                   "title": "Flip the middle sign",
-                  "explanation": "Change the minus sign to a plus sign so their product becomes 3² − 5 = 4.",
+                  "explanation": "Changing minus to plus gives (3 − √5)(3 + √5) = 9 − 5 = 4.",
                   "workings": [
-                    "(3 − √5)(3 + √5) = 9 − 5 = 4"
+                    "Conjugate = 3 + √5"
                   ]
                 }
               ],
@@ -361,17 +358,16 @@
         {
           "type": "text",
           "content": {
-            "heading": "Comparing and equating surds",
+            "heading": "Comparing, ordering and equating surds",
             "paragraphs": [
-              "To compare sizes like **3√2** and **2√5** without a calculator, push the outside number back inside the square root by squaring it.",
+              "To compare sizes like **3√2** and **2√5** without a calculator, push the outside number back under the square root by squaring it:",
               "3√2 = √(9 × 2) = √18",
               "2√5 = √(4 × 5) = √20",
-              "Since **20** is bigger than **18**, **2√5** is bigger than **3√2**.",
-              "If **a + b√k = c + d√k** where **a, b, c, d** are rational and **√k** is a surd, match the rational parts (**a = c**) and the surd coefficients (**b = d**) separately."
+              "Since **20 > 18**, **2√5** is strictly larger than **3√2**; similarly, when JAMB writes **a + b√k = c + d√k** with **a, b, c, d** rational and **√k** a surd, equate the rational parts (**a = c**) and the surd coefficients (**b = d**) separately without mixing them together."
             ],
             "bullets": [
-              "To compare surds, move the outside number inside by squaring it.",
-              "In a + b√k = c + d√k, equate rational parts and surd parts separately."
+              "Square outside numbers to compare surds under one root.",
+              "Equate rational parts and surd parts separately."
             ],
             "takeaway": "Square outside numbers to compare sizes, and match rational and surd parts separately.",
             "check": {
@@ -383,27 +379,27 @@
                 "p = 5, q = 3"
               ],
               "answer": 0,
-              "why": "The rational part p matches 7, and the √3 coefficient q matches −2.",
+              "why": "The rational part p equals 7, and the √3 coefficient q equals −2.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Match the rational parts",
-                  "explanation": "The terms without √3 must be equal.",
+                  "title": "Equate the rational parts",
+                  "explanation": "Terms without √3 must match on both sides.",
                   "workings": [
                     "p = 7"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Match the √3 coefficients",
-                  "explanation": "The number multiplying √3 on the left must equal the one on the right, keeping its minus sign.",
+                  "title": "Equate the √3 coefficients",
+                  "explanation": "Keep the minus sign in front of 2√3.",
                   "workings": [
                     "q = −2"
                   ]
                 }
               ],
-              "summaryVerdict": "Equating rational and surd parts gives p = 7 and q = −2.",
-              "takeawayRule": "Keep the minus sign when matching surd coefficients."
+              "summaryVerdict": "Matching rational and √3 parts gives p = 7 and q = −2.",
+              "takeawayRule": "Keep the sign attached when equating surd coefficients."
             }
           }
         },

@@ -259,16 +259,16 @@
     {
       "slug": "definition-scope-government",
       "title": "Definition and Scope of Government",
-      "objective": "Define government as an institution, distinguish government from the state, and explain its core characteristics and functions.",
+      "objective": "Define government from three perspectives (institution, process, academic field), state its characteristics and primary/secondary functions, and distinguish it from the state.",
       "estimatedMinutes": 10,
       "blocks": [
         {
           "type": "text",
           "content": {
-            "heading": "Government in one sentence",
+            "heading": "Government in three meanings",
             "paragraphs": [
-              "**Government** is the set of institutions with binding authority to make, enforce, and interpret laws for a society and to supply shared **public goods** funded by taxes.",
-              "Private firms build goods they can sell to individual buyers, whereas government handles law, defence, and shared infrastructure such as public roads and bridges."
+              "Dibie’s *Essential Government* defines **government** in three ways: as an **institution of the state** (the legislature, executive, and judiciary that make, enforce, and interpret laws), as the **process or art of governing**, and as an **academic field of study**.",
+              "Its scope covers political institutions, citizenship and rights, political parties and ideologies, public administration, and international relations."
             ],
             "bullets": []
           }
@@ -276,96 +276,92 @@
         {
           "type": "text",
           "content": {
-            "heading": "What government is and how it works",
+            "heading": "Characteristics of government",
             "paragraphs": [
-              "Unlike a club or a business, **government** holds **legitimate force**, a **defined jurisdiction**, a **hierarchy of offices**, and the power to collect **taxes**.",
-              "It operates through three arms: the **legislature** makes laws, the **executive** enforces them and runs daily administration, and the **judiciary** interprets laws and settles disputes.",
-              "Do not confuse **government** with the **state**: the **state** is the permanent political community (territory, population, government, and sovereignty), whereas government is the replaceable machinery that rules it."
+              "As an institution of the state, government has six defining features in Nigerian textbooks: **political power** (authority to command obedience and enforce decisions), **law and a constitution** (binding rules limiting governmental power), and **revenue** (taxes, tariffs, and levies to fund public work).",
+              "It also requires **personnel** (civil servants, judges, police officers, and ministers who run daily administration), **public support and legitimacy** (citizens’ moral acceptance of its right to rule), and a defined **territorial jurisdiction** within which its binding authority applies across the country."
             ],
             "bullets": [
-              "Government makes, enforces, and interprets binding rules.",
-              "Characteristics include taxing power, jurisdiction, hierarchy, and legitimate force.",
-              "The state is permanent; the government is its temporary ruling machinery."
+              "Six characteristics: power, law, revenue, personnel, legitimacy, jurisdiction.",
+              "Its three organs are the legislature, executive, and judiciary."
             ],
-            "takeaway": "Government is the ruling machinery of a permanent state, working through three arms.",
+            "takeaway": "Government combines binding power, law, revenue, personnel, legitimacy, and jurisdiction.",
             "check": {
               "question": "Which of these is a characteristic of government rather than a function it performs?",
               "options": [
-                "It has a defined jurisdiction and a hierarchy of offices",
+                "It has a defined territorial jurisdiction, revenue, and personnel",
                 "It builds highways and public hospitals",
                 "It defends the country against external attack",
                 "It settles disputes between citizens in court"
               ],
               "answer": 0,
-              "why": "Jurisdiction and hierarchy describe what government is structured like (a characteristic), whereas roads, defence, and dispute settlement are jobs it does (functions).",
+              "why": "Jurisdiction, revenue, and personnel describe what government has as an institution (characteristics), whereas roads, defence, and justice are duties it performs (functions).",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Separate \"what it is\" from \"what it does\"",
-                  "explanation": "Characteristics describe structure and authority; functions describe services and duties.",
+                  "title": "Separate structure/features from duties",
+                  "explanation": "Characteristics are the built-in features of government; functions are the services it delivers.",
                   "workings": [
-                    "Structure/authority = characteristic; service/duty = function"
+                    "Features = characteristics; duties = functions"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Classify the four options",
-                  "explanation": "Building roads, defending borders, and settling disputes are all actions government performs for citizens.",
+                  "title": "Classify the options",
+                  "explanation": "Roads, defence, and settling disputes are all functions.",
                   "workings": [
-                    "Jurisdiction and hierarchy -> characteristic"
+                    "Jurisdiction, revenue, personnel -> characteristics"
                   ]
                 }
               ],
-              "summaryVerdict": "Defined jurisdiction and hierarchy describe a characteristic of government.",
-              "takeawayRule": "Characteristics tell you what government has; functions tell you what government does."
+              "summaryVerdict": "Territorial jurisdiction, revenue, and personnel are characteristics of government.",
+              "takeawayRule": "Characteristics describe what government has; functions describe what government does."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Why societies need government: functions and public goods",
+            "heading": "Primary and secondary functions of government",
             "paragraphs": [
-              "Private shops supply bread and phones well because a seller can refuse anyone who does not pay, yet street lights, national defence, and flood drainage benefit everyone at once.",
-              "Because private firms cannot easily charge every beneficiary for these **public goods**, government steps in using **tax revenue** to build and maintain them.",
-              "Beyond public goods, government maintains **law and order**, protects **fundamental rights**, regulates the economy, and conducts **foreign relations** with other independent states."
+              "Government performs **primary (essential) functions** that justify the state’s existence: **maintaining law and order** through the police, **protecting lives and property**, **defending borders against external aggression** via the armed forces, and **administering justice** through independent courts.",
+              "It also performs **secondary (welfare and developmental) functions** to raise citizens’ standard of living: providing **social amenities** (roads, public schools, hospitals, pipe-borne water, electricity), **managing the economy** (controlling inflation, regulating trade, creating jobs), and conducting **foreign relations** with other independent states."
             ],
             "bullets": [
-              "Public goods (defence, street lights, trunk roads) are shared and under-supplied by markets.",
-              "Core functions include law and order, defence, rights protection, and diplomacy.",
-              "Taxes fund these shared public functions."
+              "Primary functions: law and order, defence, justice, security of life and property.",
+              "Secondary functions: roads, schools, health, economic management, diplomacy."
             ],
-            "takeaway": "Government maintains order, protects rights, and supplies public goods that markets cannot.",
+            "takeaway": "Primary functions keep order and security; secondary functions deliver welfare and development.",
             "check": {
-              "question": "A private company refuses to build a rural bridge because it cannot charge every pedestrian who crosses. Which function of government does building that bridge illustrate?",
+              "question": "Which duty is a primary (essential) function of government rather than a secondary welfare function?",
               "options": [
-                "Conducting foreign relations",
-                "Providing public goods",
-                "Appointing diplomats",
-                "Adjudicating criminal trials"
+                "Building a public university",
+                "Defending the country’s borders against external attack",
+                "Controlling market inflation",
+                "Providing pipe-borne water"
               ],
               "answer": 1,
-              "why": "Shared infrastructure like a public bridge that markets cannot profitably charge for is a classic public good provided by government.",
+              "why": "Border defence, law and order, and justice are primary essential functions, whereas universities, inflation control, and water supply are secondary welfare functions.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Identify why the private firm stepped back",
-                  "explanation": "The firm cannot exclude non-payers, so it cannot earn a reliable profit.",
+                  "title": "Identify essential survival functions",
+                  "explanation": "A state cannot exist without security, law and order, justice, and defence.",
                   "workings": [
-                    "Non-excludable shared benefit -> public good"
+                    "Defence -> primary essential function"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Match to the government function",
-                  "explanation": "Supplying shared roads, bridges, and defence is the public-goods function of government.",
+                  "title": "Group the welfare/economic functions",
+                  "explanation": "Education, water, and inflation management improve welfare and development.",
                   "workings": [
-                    "Rural bridge -> providing public goods"
+                    "Universities, inflation, water -> secondary functions"
                   ]
                 }
               ],
-              "summaryVerdict": "Building the bridge illustrates providing public goods.",
-              "takeawayRule": "When markets cannot exclude non-payers, government supplies the public good."
+              "summaryVerdict": "Defending borders is a primary essential function of government.",
+              "takeawayRule": "Security, law, defence, and justice are primary; amenities and economic policy are secondary."
             }
           }
         },
@@ -374,16 +370,14 @@
           "content": {
             "heading": "Government versus the state",
             "paragraphs": [
-              "When soldiers overthrew Nigeria’s First Republic in January 1966, the Prime Minister and cabinet left office, yet Nigeria’s borders, population, and existence as a **state** remained intact.",
-              "A **state** has four fixed elements: **territory**, **population**, **government**, and **sovereignty** (supreme authority free from external control).",
-              "Because **government** is only one element of the state, elections or military coups replace the government while the state itself continues without interruption for ordinary citizens across the entire country."
+              "A **state** is a permanent political community with four fixed elements: **territory**, **population**, **government**, and **sovereignty** (supreme authority free from external control).",
+              "**Government** is only the **temporary agency or machinery** through which the state exercises its authority; when Nigeria experienced the January 1966 military coup or civilian handovers between republics, the government changed while the Nigerian state, its international borders, its sovereignty, and its citizens remained completely intact."
             ],
             "bullets": [
-              "Four elements of a state: territory, population, government, and sovereignty.",
-              "The state is permanent and sovereign; government is temporary and replaceable.",
-              "A coup or election changes the government, never the state."
+              "State = territory + population + government + sovereignty (permanent).",
+              "Government = replaceable ruling machinery (temporary)."
             ],
-            "takeaway": "The state is permanent and sovereign; government is its replaceable ruling agent.",
+            "takeaway": "The state is permanent and sovereign; government is its temporary ruling machinery.",
             "check": {
               "question": "A military coup removes a president and dissolves parliament. What has changed?",
               "options": [
@@ -393,27 +387,27 @@
                 "The existence of the state itself"
               ],
               "answer": 1,
-              "why": "A coup replaces the rulers and institutions of government, while the state’s territory, population, and continuity remain.",
+              "why": "A coup replaces the ruling machinery (government), while the state’s territory, population, and continuity remain.",
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Check the four elements of a state",
-                  "explanation": "Territory, population, and sovereignty do not vanish when rulers change.",
+                  "explanation": "Territory, population, and sovereignty remain when rulers change.",
                   "workings": [
                     "Borders and citizens stay -> state continues"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Identify what was replaced",
-                  "explanation": "The president and parliament are part of the ruling machinery, which is the government.",
+                  "title": "Identify what changed",
+                  "explanation": "The president and parliament are the ruling agency, which is the government.",
                   "workings": [
                     "Rulers replaced -> government changed"
                   ]
                 }
               ],
               "summaryVerdict": "A coup changes the government, not the state.",
-              "takeawayRule": "Rulers come and go; the state outlives every government."
+              "takeawayRule": "Governments come and go; the state outlives every government."
             },
             "visual": {
               "kind": "compare",

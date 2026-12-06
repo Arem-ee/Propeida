@@ -127,7 +127,7 @@
       "slug": "atomic-structure",
       "topic": "atomic-structure-and-bonding",
       "title": "Atomic Structure",
-      "objective": "Describe protons, neutrons and electrons, compute mass and atomic numbers, and calculate relative atomic mass from isotopes.",
+      "objective": "Trace the key atomic models (Dalton, Thomson, Rutherford, Bohr), compute protons, neutrons and electrons from A and Z, and calculate relative atomic mass from isotopes.",
       "estimatedMinutes": 15,
       "blocks": [
         {
@@ -135,8 +135,8 @@
           "content": {
             "heading": "Atomic Structure",
             "paragraphs": [
-              "Every **atom** consists of a dense central **nucleus** (containing **protons** and **neutrons**) surrounded by **electrons** arranged in shells.",
-              "Protons and neutrons determine the atom’s mass and identity, while the outer **electrons** control how the atom bonds and reacts."
+              "Every **atom** consists of a tiny, dense **nucleus** holding **protons** and **neutrons**, surrounded by **electrons** moving in energy shells.",
+              "Protons fix which element an atom is, neutrons add mass and create **isotopes**, and outer electrons control every chemical reaction."
             ],
             "bullets": []
           }
@@ -144,48 +144,48 @@
         {
           "type": "text",
           "content": {
-            "heading": "The three sub-atomic particles",
+            "heading": "Sub-atomic particles and how scientists discovered them",
             "paragraphs": [
-              "At the centre of every atom sits a tiny, heavy **nucleus** holding **protons** (charge **+1**, relative mass **1**) and **neutrons** (charge **0**, relative mass **1**).",
-              "Around the nucleus move **electrons** (charge **−1**, relative mass about **1/1840**, almost zero), which balance the positive protons in a neutral atom so the overall charge is zero.",
-              "An **ion** forms when an atom gains or loses electrons so the charges no longer cancel: losing electrons leaves a positive **cation**, while gaining electrons makes a negative **anion**."
+              "**John Dalton** proposed that matter is made of indivisible atoms, **J. J. Thomson** discovered the negative **electron**, and **Ernest Rutherford**’s gold-foil experiment proved the atom is mostly empty space with a tiny positive **nucleus**.",
+              "**Niels Bohr** then explained why electrons do not fall into the nucleus by placing them in fixed energy shells (**K, L, M, N**).",
+              "Inside the nucleus sit **protons** (charge **+1**, mass **1**) and **neutrons** (charge **0**, mass **1**), balanced in a neutral atom by **electrons** (charge **−1**, mass **1/1840**)."
             ],
             "bullets": [
-              "Proton: +1 charge, mass 1, inside nucleus.",
-              "Neutron: 0 charge, mass 1, inside nucleus.",
-              "Electron: −1 charge, negligible mass, in shells outside nucleus."
+              "Proton: +1 charge, relative mass 1, in nucleus.",
+              "Neutron: 0 charge, relative mass 1, in nucleus.",
+              "Electron: −1 charge, relative mass 1/1840, in shells."
             ],
-            "takeaway": "Protons and neutrons give the atom its mass; electrons give it its chemistry.",
+            "takeaway": "Rutherford found the dense nucleus; Bohr placed electrons in fixed shells.",
             "check": {
-              "question": "Which particle has a negative charge and almost zero mass compared with a proton?",
+              "question": "Which observation in Rutherford’s gold-foil experiment proved that an atom is mostly empty space?",
               "options": [
-                "Electron",
-                "Proton",
-                "Neutron",
-                "Nucleus"
+                "Most alpha particles passed straight through the foil undeflected",
+                "All alpha particles bounced straight back",
+                "Electrons were deflected by neutrons",
+                "The gold foil melted under the beam"
               ],
               "answer": 0,
-              "why": "An electron carries a −1 charge and has a mass about 1/1840 of a proton.",
+              "why": "Because almost all alpha particles passed straight through without hitting anything, most of the atom’s volume must be empty space around a tiny nucleus.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Check the charge of each particle",
-                  "explanation": "Protons are +1, neutrons are 0, and electrons are −1.",
+                  "title": "Link observation to atomic structure",
+                  "explanation": "If an atom were solid throughout, alpha particles would bounce back.",
                   "workings": [
-                    "Negative charge = electron"
+                    "Most alpha particles pass straight through -> mostly empty space"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Confirm the relative mass",
-                  "explanation": "Electrons have mass 1/1840, which is negligible compared with protons and neutrons (mass 1).",
+                  "title": "Account for the few sharp deflections",
+                  "explanation": "Only the rare particles hitting the tiny positive nucleus bounced back.",
                   "workings": [
-                    "Electron mass ≈ 1/1840"
+                    "Rare bounce-backs -> small, dense, positive nucleus"
                   ]
                 }
               ],
-              "summaryVerdict": "The electron is the negatively charged particle with negligible mass.",
-              "takeawayRule": "Almost all the mass of an atom sits in the nucleus."
+              "summaryVerdict": "Undeflected alpha particles proved the atom is mostly empty space.",
+              "takeawayRule": "Most pass through = empty space; few bounce back = tiny dense positive nucleus."
             }
           }
         },
@@ -194,16 +194,16 @@
           "content": {
             "heading": "Atomic number, mass number and isotopes",
             "paragraphs": [
-              "The **atomic number (Z)** is the number of **protons**, and it decides which element the atom is, so every carbon atom has **6** protons and changing that count makes a completely different element.",
-              "The **mass number (A)** is the total count of **protons + neutrons** in the nucleus, because electrons weigh almost nothing, so **neutrons = A − Z**.",
-              "**Isotopes** are atoms of the same element (same **Z**) with different numbers of neutrons (different **A**), such as **carbon-12** and **carbon-14**, which behave identically in reactions."
+              "The **atomic number (Z)** is the number of **protons** in the nucleus (established by **Henry Moseley**), and it uniquely identifies the element; in a neutral atom, electrons equal **Z**.",
+              "The **mass number (A)** is the sum of **protons + neutrons**, so **neutrons = A − Z**.",
+              "**Isotopes** are atoms of the same element (same **Z**) with different neutron counts (different **A**), such as **chlorine-35** and **chlorine-37**; they share the same chemical reactions because their electron shells are identical, while physical properties like density differ."
             ],
             "bullets": [
-              "Atomic number Z = protons (defines the element).",
-              "Mass number A = protons + neutrons.",
-              "Isotopes = same protons, different neutrons."
+              "Atomic number Z = protons (fixes the element).",
+              "Mass number A = protons + neutrons; neutrons = A − Z.",
+              "Isotopes = same Z, different A; same chemical properties."
             ],
-            "takeaway": "Protons fix the element; neutrons can vary to create isotopes.",
+            "takeaway": "Protons fix the element; neutrons vary to form isotopes with identical chemistry.",
             "check": {
               "question": "An atom of sodium is written as {{sup:23}}{{sub:11}}Na. How many neutrons does it have?",
               "options": [
@@ -240,17 +240,18 @@
         {
           "type": "text",
           "content": {
-            "heading": "Electron shells and chemical behaviour",
+            "heading": "Electron shells, ions and relative atomic mass",
             "paragraphs": [
-              "Electrons do not crowd randomly around the nucleus; they fill **shells** from the inside out, holding up to **2** in the first shell and **8** in the second and third shells (for the first 20 elements).",
-              "Thus **sodium** (**Z = 11**) arranges its 11 electrons as **2, 8, 1**, leaving **1** lonely **valence electron** in its outermost shell.",
-              "Atoms react to reach a full outer shell (**duplet** of 2 or **octet** of 8), so sodium eagerly loses that 1 outer electron to form **Na{{sup:+}}** while chlorine (**2, 8, 7**) eagerly grabs 1 to form **Cl{{sup:-}}**."
+              "Electrons fill shells from inside out following **2n{{sup:2}}** (**K = 2**, **L = 8**, and **M = 8** for the first 20 elements), so **sodium** (**Z = 11**) has arrangement **2, 8, 1** with **1** outer **valence electron**.",
+              "An **ion** forms when an atom loses electrons to become a positive **cation** (like **Na{{sup:+}}**) or gains electrons to become a negative **anion** (like **Cl{{sup:-}}**), while protons never change.",
+              "**Relative atomic mass (A{{sub:r}})** is the weighted average mass of an element’s isotopes compared to **1/12** of a **carbon-12** atom, which is why chlorine (**75% Cl-35**, **25% Cl-37**) has **A{{sub:r}} = 35.5**."
             ],
             "bullets": [
-              "Shell capacities (first 20 elements): 2, 8, 8, 2.",
-              "The outer (valence) electrons decide how an atom bonds."
+              "First 20 elements fill shells as 2, 8, 8, 2.",
+              "Ions gain or lose electrons; proton count stays fixed.",
+              "Relative atomic mass is a weighted average against carbon-12."
             ],
-            "takeaway": "Outer-shell electrons drive every chemical reaction.",
+            "takeaway": "Outer electrons drive bonding and ion formation; isotopes explain fractional atomic masses.",
             "check": {
               "question": "What is the electron arrangement of a neutral oxygen atom (Z = 8)?",
               "options": [
@@ -260,27 +261,27 @@
                 "2, 4, 2"
               ],
               "answer": 0,
-              "why": "The first shell takes 2 electrons, leaving 8 − 2 = 6 electrons for the second shell.",
+              "why": "The K shell holds 2 electrons, leaving 8 − 2 = 6 electrons for the L shell.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Fill the first shell",
+                  "title": "Fill the K (first) shell",
                   "explanation": "The innermost shell holds at most 2 electrons.",
                   "workings": [
-                    "Shell 1 = 2, remaining = 8 − 2 = 6"
+                    "K = 2, remaining = 8 − 2 = 6"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Place the rest in shell 2",
-                  "explanation": "Shell 2 can hold up to 8, so all 6 remaining electrons fit there.",
+                  "title": "Place the remaining 6 in the L shell",
+                  "explanation": "The L shell holds up to 8 electrons, so all 6 fit.",
                   "workings": [
-                    "Configuration = 2, 6"
+                    "Arrangement = 2, 6"
                   ]
                 }
               ],
-              "summaryVerdict": "Eight electrons fill as 2 in the first shell and 6 in the second.",
-              "takeawayRule": "Fill inner shells completely (2, then 8) before starting the next shell."
+              "summaryVerdict": "Eight electrons fill as 2 in the K shell and 6 in the L shell.",
+              "takeawayRule": "Fill inner shells completely (2, then 8) before opening the next shell."
             }
           }
         },

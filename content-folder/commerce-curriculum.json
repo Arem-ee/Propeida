@@ -143,7 +143,7 @@
       "slug": "meaning-scope-commerce",
       "topic": "commerce",
       "title": "What Commerce Is",
-      "objective": "Define commerce, separate trade from the aids to trade, distinguish commerce from industry and economics, and identify the role of e-commerce.",
+      "objective": "Define commerce, classify trade and the six aids to trade by the hindrances they remove, distinguish commerce from industry and economics, and explain e-commerce.",
       "estimatedMinutes": 10,
       "blocks": [
         {
@@ -151,8 +151,8 @@
           "content": {
             "heading": "Commerce",
             "paragraphs": [
-              "**Commerce** is the system of **trade** (buying and selling) plus the **aids to trade** that move goods and services from producers to final consumers.",
-              "For example, moving yams from a farm in Benue to a buyer in Lagos requires traders, lorries, warehouses, banks, and insurance."
+              "**Commerce** is **trade** (buying and selling goods and services) plus the **aids to trade** that move those goods from producers to final consumers.",
+              "In Longe’s *Essential Commerce*, production is incomplete until the good reaches the final user, so commerce acts as the distribution bridge between factories or farms and buyers."
             ],
             "bullets": []
           }
@@ -160,76 +160,75 @@
         {
           "type": "text",
           "content": {
-            "heading": "Follow the yam: trade and aids to trade",
+            "heading": "Scope of commerce: Trade and Aids to Trade",
             "paragraphs": [
-              "Every exchange faces five practical barriers: distance between buyer and seller, time gaps between harvest and sale, payment risk, damage in transit, and lack of market information.",
-              "**Trade** is the actual buying and selling of goods and services, split into **home trade** (within one country) and **foreign trade** (across borders).",
-              "**Aids to trade** are the support services that solve those hurdles: **transport**, **warehousing**, **banking**, **insurance**, **advertising**, and **communication**."
+              "**Trade** is the exchange of goods and services for money and splits into **home trade** (wholesale and retail inside one country) and **foreign trade** (**import**, **export**, and **entrepot** across international borders).",
+              "**Aids to trade** are six support services that remove specific barriers: **transport** removes distance, **warehousing** removes time gaps, **banking** removes capital and payment barriers, **insurance** removes risk, **advertising** removes buyer ignorance, and **communication** removes lack of contact between traders and buyers."
             ],
             "bullets": [
-              "Trade is the act of buying and selling (wholesale, retail, import, export).",
-              "Aids to trade are the services that remove distance, time, finance, risk, and information barriers.",
-              "Commerce equals trade plus aids to trade."
+              "Home trade: wholesale (bulk) and retail (small units to consumers).",
+              "Foreign trade: import (buying in), export (selling out), entrepot (re-exporting).",
+              "Aids to trade: transport, warehousing, banking, insurance, advertising, communication."
             ],
-            "takeaway": "Trade swaps ownership; aids to trade solve the distance, time, money, and risk problems around that swap.",
+            "takeaway": "Commerce equals trade plus the six aids that remove exchange barriers.",
             "check": {
-              "question": "Which of these activities is trade rather than an aid to trade?",
+              "question": "Which aid to trade removes the hindrance of time between seasonal harvest and year-round demand?",
               "options": [
-                "A bank granting a loan to an importer",
-                "A supermarket buying cartons of milk to resell",
-                "A haulage truck carrying goods to Kano",
-                "An insurer covering a warehouse against fire"
+                "Transport",
+                "Warehousing",
+                "Insurance",
+                "Advertising"
               ],
               "answer": 1,
-              "why": "Buying goods to resell is the actual exchange of ownership (trade), whereas banking, transport, and insurance only support that exchange.",
+              "why": "Warehousing stores goods safely from harvest until buyers demand them, removing the hindrance of time.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Check which activity transfers ownership of goods",
-                  "explanation": "Trade means buying and selling goods; aids to trade provide support services without buying the goods to resell.",
+                  "title": "Identify the hindrance in the question",
+                  "explanation": "The problem is a time gap between harvest and consumption.",
                   "workings": [
-                    "Supermarket buys and resells milk -> trade"
+                    "Time gap -> time utility"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Verify the other three options",
-                  "explanation": "Banking finances trade, haulage moves goods, and insurance spreads risk, so all three are aids to trade.",
+                  "title": "Match to the six aids to trade",
+                  "explanation": "Transport solves distance, insurance solves risk, advertising solves ignorance, and warehousing solves time.",
                   "workings": [
-                    "Bank, truck, insurer = aids to trade"
+                    "Hindrance of time -> warehousing"
                   ]
                 }
               ],
-              "summaryVerdict": "The supermarket buying and reselling milk is trade.",
-              "takeawayRule": "If money is earned by buying and reselling, it is trade; if earned by supporting the process, it is an aid to trade."
+              "summaryVerdict": "Warehousing removes the hindrance of time.",
+              "takeawayRule": "Transport = distance; warehousing = time; banking = finance; insurance = risk; advertising = ignorance."
             },
             "visual": {
               "kind": "flow",
-              "caption": "Commerce bridges the gap from producer to consumer without making a new physical good.",
+              "caption": "Commerce carries goods from producer to consumer through trade and aids to trade.",
               "steps": [
                 {
                   "label": "Producer",
-                  "detail": "Farmer harvests yam"
+                  "detail": "Makes or harvests goods"
                 },
                 {
-                  "label": "Trader",
-                  "detail": "Buys and resells"
+                  "label": "Wholesaler",
+                  "detail": "Buys in bulk"
                 },
                 {
                   "label": "Transporter",
-                  "detail": "Moves the load"
+                  "detail": "Removes distance"
                 },
                 {
                   "label": "Warehouse",
-                  "detail": "Stores until demand"
+                  "detail": "Removes time gap"
                 },
                 {
                   "label": "Retailer",
-                  "detail": "Sells at the market"
+                  "detail": "Sells to final buyers"
                 },
                 {
                   "label": "Consumer",
-                  "detail": "Buys to eat"
+                  "detail": "Uses the good"
                 }
               ]
             }
@@ -238,17 +237,18 @@
         {
           "type": "text",
           "content": {
-            "heading": "Commerce, industry and economics",
+            "heading": "Characteristics, industry and economics",
             "paragraphs": [
-              "A quarry blasts limestone (**extractive industry**), a factory grinds it into cement (**manufacturing industry**), and a builder pours concrete (**construction**); all three create or assemble physical goods, so they belong to **industry**, not commerce.",
-              "**Commerce** starts where production ends, moving finished or raw goods through trade and support services to whoever needs them in shops or homes.",
-              "**Economics** asks how a society chooses to use scarce resources, whereas **commerce** studies the practical institutions, documents, and channels that carry out exchange in real markets every day."
+              "Commerce has clear characteristics: it is a branch of **tertiary production**, driven by the **profit motive**, based on **exchange of value**, and backed by **documentation** (invoices, receipts, bills of lading).",
+              "Do not confuse **commerce** with **industry** or **economics**: **industry** creates physical goods through **extraction** (mining, farming, fishing), **manufacturing** (turning raw materials into finished goods), and **construction**, whereas commerce distributes those goods.",
+              "**Economics** studies how societies allocate scarce resources among competing wants; **commerce** studies the practical channels and institutions of exchange in real markets."
             ],
             "bullets": [
-              "Industry makes, extracts, or builds physical goods; commerce distributes and supports exchange.",
-              "Economics studies scarcity and choice; commerce studies business exchange and distribution."
+              "Industry extracts, manufactures, or builds; commerce distributes and supports.",
+              "Economics studies scarcity and allocation; commerce studies exchange.",
+              "Commerce creates place, time, and possession utility."
             ],
-            "takeaway": "Industry creates physical goods; commerce moves and supports their sale.",
+            "takeaway": "Industry creates physical goods; commerce distributes them; economics studies scarcity.",
             "check": {
               "question": "A company mines tin ore in Plateau State and sells it to a smelter. What branch of production is the mining itself?",
               "options": [
@@ -263,9 +263,9 @@
                 {
                   "stepNumber": 1,
                   "title": "Focus on the named activity",
-                  "explanation": "The question asks about the mining itself, not the transport or banking behind the sale.",
+                  "explanation": "The question asks about mining itself, not transport or banking.",
                   "workings": [
-                    "Mining = extracting raw material from nature"
+                    "Mining = extracting raw material"
                   ]
                 },
                 {
@@ -278,7 +278,7 @@
                 }
               ],
               "summaryVerdict": "Mining is extractive industry, not commerce.",
-              "takeawayRule": "Farming, mining, and manufacturing are always industry, even when the output is sold."
+              "takeawayRule": "Farming, mining, and manufacturing are always industry."
             }
           }
         },
@@ -287,46 +287,45 @@
           "content": {
             "heading": "Functions of commerce and e-commerce",
             "paragraphs": [
-              "Commerce creates **place utility** (moving goods via transport), **time utility** (storing seasonal goods in warehouses), and **possession utility** (transferring ownership through trade).",
-              "It also widens consumer choice, creates jobs across retail and logistics, and connects buyers and sellers faster through **e-commerce** (buying, selling, and paying over the internet).",
-              "Whether a customer orders shoes on an app or at Balogun Market, the same commercial chain still needs payment clearance, storage, and delivery."
+              "Commerce bridges gaps between producers and consumers, creates **employment**, raises the **standard of living** by widening choice, encourages **specialisation**, and generates **government revenue** through taxes and customs duties.",
+              "**E-commerce** (electronic commerce) conducts buying, selling, and digital payment over the **internet**, operating **24/7** across borders through models such as **B2B** (business-to-business), **B2C** (business-to-consumer, like Jumia and Konga), and **C2C** (consumer-to-consumer, like Jiji).",
+              "Even online, every order still depends on digital banking, warehousing, and courier transport to reach the final buyer safely and on time."
             ],
             "bullets": [
-              "Commerce adds place, time, and possession utility.",
-              "E-commerce moves ordering and payment online while relying on delivery and storage.",
-              "Banking finances trade; insurance spreads risk; advertising informs buyers."
+              "Functions: bridging gaps, jobs, higher living standards, specialisation, tax revenue.",
+              "E-commerce operates 24/7 via digital payments (B2B, B2C, C2C)."
             ],
-            "takeaway": "Commerce makes goods available in the right place, at the right time, and in the right hands.",
+            "takeaway": "Commerce powers jobs, specialisation, and choice, and e-commerce moves that exchange online.",
             "check": {
-              "question": "Which commercial function allows seasonal maize harvested in September to be sold smoothly in March?",
+              "question": "An online marketplace where individual Nigerians sell used phones directly to other individuals is an example of which e-commerce model?",
               "options": [
-                "Insurance",
-                "Warehousing",
-                "Advertising",
-                "Extraction"
+                "B2B",
+                "B2C",
+                "C2C",
+                "Entrepot"
               ],
-              "answer": 1,
-              "why": "Warehousing stores goods between harvest and consumption, creating time utility and keeping supply steady.",
+              "answer": 2,
+              "why": "When private individuals sell directly to other consumers online, the model is Consumer-to-Consumer (C2C).",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Spot the barrier being solved",
-                  "explanation": "The problem is a time gap between harvest (September) and demand (March).",
+                  "title": "Identify who is selling and buying",
+                  "explanation": "Both the seller and the buyer are private consumers, not businesses.",
                   "workings": [
-                    "Time gap -> time utility"
+                    "Consumer selling to Consumer -> C2C"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Match the aid to trade",
-                  "explanation": "Warehousing holds stock safely until buyers need it.",
+                  "title": "Compare with B2B and B2C",
+                  "explanation": "B2B is business-to-business and B2C is a store selling to consumers.",
                   "workings": [
-                    "Storage over time -> warehousing"
+                    "Correct model: C2C"
                   ]
                 }
               ],
-              "summaryVerdict": "Warehousing bridges the time gap between harvest and sale.",
-              "takeawayRule": "Transport solves distance; warehousing solves time; insurance solves risk."
+              "summaryVerdict": "Individual-to-individual online sales are C2C e-commerce.",
+              "takeawayRule": "Match the two sides of the trade: B = Business, C = Consumer."
             }
           }
         },

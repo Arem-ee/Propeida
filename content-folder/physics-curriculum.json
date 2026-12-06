@@ -195,7 +195,7 @@
       "slug": "measurements-and-units",
       "topic": "measurements-and-units",
       "title": "Measurements and Units",
-      "objective": "Distinguish fundamental and derived quantities, choose the right measuring instrument, and check equations with dimensions.",
+      "objective": "Distinguish fundamental and derived quantities, read metre rules, vernier calipers and micrometers with zero error, and test equations with dimensions.",
       "estimatedMinutes": 15,
       "blocks": [
         {
@@ -203,8 +203,8 @@
           "content": {
             "heading": "Measurements and Units",
             "paragraphs": [
-              "Every physical measurement compares an unknown quantity against a fixed international standard called an **SI unit**, ensuring **1 metre** means the exact same length everywhere.",
-              "Physics builds all measurements from **seven fundamental quantities** (such as length, mass, and time) and checks equations using **dimensions**."
+              "Every physical measurement compares an unknown size against an agreed **SI unit**, ensuring **1 metre** or **1 kilogram** means the exact same quantity everywhere.",
+              "Anyakoha’s *New School Physics* groups all quantities into **fundamental** and **derived** quantities, matches each length or mass to the right instrument, and uses **dimensions** to test whether an equation is physically valid."
             ],
             "bullets": []
           }
@@ -214,15 +214,14 @@
           "content": {
             "heading": "Fundamental and derived quantities",
             "paragraphs": [
-              "A **fundamental quantity** is measured directly on its own without combining other quantities, and mechanics rests on three: **length** (metre, **m**), **mass** (kilogram, **kg**), and **time** (second, **s**).",
-              "A **derived quantity** combines base ones by multiplying or dividing: **speed** is distance over time (**m/s**) and **force** is mass times acceleration (**kg m s{{sup:-2}}**, called the **newton**, **N**).",
-              "Think of fundamental units as raw bricks and derived units as walls built from those bricks, so every derived unit can always be unpacked back into base units."
+              "**Fundamental quantities** are basic physical quantities that cannot be defined in terms of other quantities; the seven SI base quantities are **length** (**metre, m**), **mass** (**kilogram, kg**), **time** (**second, s**), **temperature** (**kelvin, K**), **electric current** (**ampere, A**), **amount of substance** (**mole, mol**), and **luminous intensity** (**candela, cd**).",
+              "**Derived quantities** are obtained by multiplying or dividing fundamental quantities: **speed** is distance divided by time (**m s{{sup:-1}}**), **density** is mass divided by volume (**kg m{{sup:-3}}**), and **force** is mass multiplied by acceleration (**kg m s{{sup:-2}}**, called the **newton**, **N**)."
             ],
             "bullets": [
-              "Fundamental: length (m), mass (kg), time (s), temperature (K), current (A), amount (mol), luminous intensity (cd).",
-              "Derived: speed (m/s), acceleration (m/s²), force (N), energy (J), pressure (Pa)."
+              "Fundamental: m, kg, s, K, A, mol, cd.",
+              "Derived: area (m²), volume (m³), speed (m/s), force (N), pressure (Pa)."
             ],
-            "takeaway": "Seven fundamental units build every derived unit in physics.",
+            "takeaway": "Seven fundamental SI units combine to build every derived unit in physics.",
             "check": {
               "question": "Which of these is a fundamental SI quantity?",
               "options": [
@@ -232,44 +231,45 @@
                 "Pressure"
               ],
               "answer": 0,
-              "why": "Mass (kilogram) is one of the seven base SI quantities, while force, velocity and pressure are derived from combinations of base quantities.",
+              "why": "Mass (kilogram) is one of the seven fundamental SI quantities; force, velocity, and pressure are derived by combining base quantities.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Recall the three mechanics base quantities",
-                  "explanation": "Length, mass and time are measured directly without combining other quantities.",
+                  "title": "Check the seven SI base quantities",
+                  "explanation": "Length, mass, time, temperature, current, amount of substance, and luminous intensity are fundamental.",
                   "workings": [
-                    "Length (m), Mass (kg), Time (s)"
+                    "Mass (kg) -> fundamental"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Rule out the derived ones",
-                  "explanation": "Force, velocity and pressure all combine length, mass or time.",
+                  "title": "Confirm the others are derived",
+                  "explanation": "Velocity (m/s), force (kg m/s²), and pressure (N/m²) all combine base units.",
                   "workings": [
-                    "Mass is fundamental"
+                    "Force, velocity, pressure -> derived"
                   ]
                 }
               ],
-              "summaryVerdict": "Mass is a fundamental quantity; force, velocity and pressure are derived.",
-              "takeawayRule": "If a unit can be broken into simpler units like m/s, it is derived."
+              "summaryVerdict": "Mass is a fundamental quantity; force, velocity, and pressure are derived.",
+              "takeawayRule": "If a unit breaks down into simpler units like m/s, the quantity is derived."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Instruments and the size they measure",
+            "heading": "Measuring instruments and reading precision",
             "paragraphs": [
-              "Physics matches each measuring instrument to the **reading accuracy** required by the size of the object being measured.",
-              "A **metre rule** reads to **1 mm** (**0.1 cm**), a **vernier caliper** reads to **0.1 mm** for pipe diameters and depths, and a **micrometer screw gauge** reads to **0.01 mm** for thin wire.",
-              "**Mass** is measured on a **beam balance** (where gravity cancels out), while **weight** is a gravitational force read on a **spring balance**."
+              "Each length instrument has a fixed **least count** (smallest accurate reading): a **metre rule** reads to **0.1 cm** (**1 mm**), a **vernier caliper** reads external/internal diameters and depths to **0.01 cm** (**0.1 mm**), and a **micrometer screw gauge** reads thin wire or paper thickness to **0.01 mm** (**0.001 cm**).",
+              "For both vernier and micrometer scales, **Total Reading = Main Scale Reading + (Coinciding Scale Line × Least Count)**, after subtracting a positive **zero error** or adding a negative one.",
+              "**Mass** is measured on a **beam balance** (comparing against standard masses so gravity cancels), **volume** of irregular solids uses a **measuring cylinder** (displacement), and **weight** is measured with a **spring balance**."
             ],
             "bullets": [
-              "Metre rule: 1 mm (0.1 cm); vernier caliper: 0.1 mm (0.01 cm); micrometer screw gauge: 0.01 mm (0.001 cm).",
+              "Metre rule: 0.1 cm (1 mm); vernier caliper: 0.01 cm (0.1 mm); micrometer: 0.01 mm.",
+              "Subtract positive zero error; add negative zero error.",
               "Beam balance measures mass; spring balance measures weight."
             ],
-            "takeaway": "Each step from metre rule to vernier caliper to micrometer sharpens precision ten times.",
+            "takeaway": "Match the instrument to the object’s size and always correct for zero error.",
             "check": {
               "question": "Which instrument is best for measuring the diameter of a thin copper wire?",
               "options": [
@@ -279,44 +279,44 @@
                 "Spring balance"
               ],
               "answer": 0,
-              "why": "A micrometer screw gauge reads to 0.01 mm, which is fine enough for a thin wire, while a metre rule only reads to 1 mm.",
+              "why": "A micrometer screw gauge has a least count of 0.01 mm, fine enough for a thin wire, whereas a metre rule only reads to 1 mm.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Match the object size to the tool precision",
-                  "explanation": "A thin wire is around 1 mm or less across, so you need 0.01 mm precision.",
+                  "title": "Match wire thickness to least count",
+                  "explanation": "A thin wire is roughly 1 mm or less across, so you need 0.01 mm precision.",
                   "workings": [
-                    "Micrometer screw gauge = 0.01 mm"
+                    "Micrometer least count = 0.01 mm"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Eliminate coarser or wrong-quantity tools",
-                  "explanation": "A spring balance measures force, and a metre rule or tape is too coarse.",
+                  "title": "Rule out coarser or wrong-quantity tools",
+                  "explanation": "A spring balance measures force, while a metre rule or tape is too coarse.",
                   "workings": [
-                    "Correct tool: micrometer screw gauge"
+                    "Best tool: micrometer screw gauge"
                   ]
                 }
               ],
-              "summaryVerdict": "A micrometer screw gauge has the 0.01 mm precision needed for thin wire.",
-              "takeawayRule": "Use a micrometer for wire thickness, a vernier caliper for tube diameters, and a metre rule for longer lengths."
+              "summaryVerdict": "A micrometer screw gauge gives the 0.01 mm precision needed for thin wire.",
+              "takeawayRule": "Use a micrometer for wires, a vernier caliper for tube diameters, and a metre rule for longer lengths."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Dimensions as a built-in lie detector",
+            "heading": "Dimensions and checking equations",
             "paragraphs": [
-              "You cannot add **3 metres** to **5 seconds**, because only physical quantities with matching **dimensions** can ever be added, subtracted, or equated in physics.",
-              "Mechanics uses **[M]** for mass, **[L]** for length, and **[T]** for time, giving speed **[L T{{sup:-1}}]** and acceleration **[L T{{sup:-2}}]**.",
-              "Checking dimensions on both sides of an equation catches algebra slips immediately, while pure numbers such as **2** or **π** have no dimensions and drop out completely during dimensional checks and derivations."
+              "Only quantities with identical **dimensions** can ever be added, subtracted, or equated in physics; mechanics writes **[M]** for mass, **[L]** for length, and **[T]** for time.",
+              "From these base dimensions, **velocity** is **[L T{{sup:-1}}]** , **acceleration** is **[L T{{sup:-2}}]** , **force** is **[M L T{{sup:-2}}]** , **work or energy** is **[M L{{sup:2}} T{{sup:-2}}]** , and **pressure** is **[M L{{sup:-1}} T{{sup:-2}}]**.",
+              "Checking that every term on both sides of a physical equation shares the same dimensions proves **dimensional homogeneity**, though pure dimensionless numbers like **2** or **π** drop out."
             ],
             "bullets": [
-              "Dimensions use [M] for mass, [L] for length, and [T] for time.",
-              "Every added or equated term in a valid equation must share identical dimensions."
+              "Base mechanics dimensions: [M], [L], [T].",
+              "Every term added or equated in a valid formula must have identical dimensions."
             ],
-            "takeaway": "Dimensions check whether an equation makes physical sense before you plug in numbers.",
+            "takeaway": "Dimensions verify whether a formula is physically consistent before you substitute numbers.",
             "check": {
               "question": "What are the dimensions of force (mass × acceleration)?",
               "options": [
@@ -330,10 +330,10 @@
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Write the dimensions of mass and acceleration",
-                  "explanation": "Mass is [M], and acceleration is change in speed per time, which is [L T^-2].",
+                  "title": "Write dimensions of mass and acceleration",
+                  "explanation": "Mass is [M] and acceleration is length divided by time squared, [L T^-2].",
                   "workings": [
-                    "Mass = [M], Acceleration = [L T^-2]"
+                    "[m] = [M], [a] = [L T^-2]"
                   ]
                 },
                 {
@@ -341,12 +341,12 @@
                   "title": "Multiply them together",
                   "explanation": "Force = mass × acceleration.",
                   "workings": [
-                    "[F] = [M] × [L T^-2] = [M L T^-2]"
+                    "[F] = [M L T^-2]"
                   ]
                 }
               ],
               "summaryVerdict": "Multiplying [M] by [L T^-2] gives [M L T^-2].",
-              "takeawayRule": "Build the dimensions of any derived quantity from its defining formula."
+              "takeawayRule": "Build any quantity’s dimensions directly from its defining formula."
             }
           }
         },
