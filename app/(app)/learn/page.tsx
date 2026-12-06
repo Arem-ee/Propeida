@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import {
   BookOpen,
   Sigma,
@@ -13,6 +12,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { getLearnSubjects } from '@/lib/actions/learn-subjects'
+import PendingLink from '@/components/nav-pending-link'
 
 export const metadata = {
   title: 'Learn',
@@ -55,9 +55,10 @@ export default async function LearnPage() {
             const meta = SUBJECT_META[subject.slug] ?? FALLBACK_META
             const Icon = meta.icon
             return (
-              <Link
+              <PendingLink
                 key={subject.slug}
                 href={`/learn/${subject.slug}`}
+                idleMark={<ChevronRight className="h-6 w-6 shrink-0 text-gray-300 transition-transform group-hover:translate-x-1 group-hover:text-blue-600" />}
                 className="group flex items-center gap-4 rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)] hover:border-blue-300 hover:shadow-[0_12px_32px_-16px_rgba(37,99,235,0.4)] transition-all min-h-[76px]"
               >
                 <span className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl ${meta.tile} text-white shadow-[0_8px_20px_-8px_rgba(16,28,51,0.4)]`}>
@@ -72,8 +73,7 @@ export default async function LearnPage() {
                     {subject.lessonCount} lesson{subject.lessonCount === 1 ? '' : 's'}
                   </span>
                 </span>
-                <ChevronRight className="h-6 w-6 shrink-0 text-gray-300 transition-transform group-hover:translate-x-1 group-hover:text-blue-600" />
-              </Link>
+              </PendingLink>
             )
           })}
         </div>

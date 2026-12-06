@@ -15,6 +15,7 @@ import { getProStatus } from '@/lib/entitlements'
 import { FREE_LESSON_COUNT } from '@/lib/freemium'
 import { createClient } from '@/lib/supabase/server'
 import { MathText } from '@/components/lessons/math-text'
+import PendingLink from '@/components/nav-pending-link'
 
 export async function generateMetadata({ params }: { params: Promise<{ subject: string }> }) {
   const { subject } = await params
@@ -167,7 +168,7 @@ export default async function SubjectLessonsPage({ params }: { params: Promise<{
                   return (
                     <li key={topic.id}>
                       {topic.lesson ? (
-                        <Link
+                        <PendingLink
                           href={`/learn/${subject}/${topic.lesson.slug}`}
                           className={`flex items-start gap-3 rounded-2xl border p-3.5 transition-colors ${
                             isRecommended
@@ -176,7 +177,7 @@ export default async function SubjectLessonsPage({ params }: { params: Promise<{
                           }`}
                         >
                           {body}
-                        </Link>
+                        </PendingLink>
                       ) : (
                         <div className="flex items-start gap-3 rounded-2xl border border-gray-100 bg-gray-50/50 p-3.5">
                           {body}
