@@ -1887,22 +1887,22 @@
         {
           "type": "text",
           "content": {
-            "heading": "Column worths in any base",
+            "heading": "Place value in any base",
             "paragraphs": [
-              "In base ten, **3 456** means 3 thousands, 4 hundreds, 5 tens and 6 units, so the columns are worth **1000, 100, 10 and 1**. Each column is ten times the one on its right.",
-              "Other bases work the same way, only the group size changes. In base five the columns are worth **25, 5 and 1**, and those are just the powers of five: **5{{sup:2}} = 25**, **5{{sup:1}} = 5** and **5{{sup:0}} = 1**.",
+              "In base ten, **3 456** means 3 thousands, 4 hundreds, 5 tens and 6 units, so the place values are **1000, 100, 10 and 1**. Each column is ten times the one on its right.",
+              "Other bases work the same way, only the group size changes. In base five the place values are **25, 5 and 1**, and those are just the powers of five: **5{{sup:2}} = 25**, **5{{sup:1}} = 5** and **5{{sup:0}} = 1**.",
               "So **142{{sub:5}}** means:",
               "142{{sub:5}} = 1 × 25 + 4 × 5 + 2 × 1",
               "No digit is ever as big as the base. Five units would make one full group of five, and that group moves into the next column, so base five only uses **0, 1, 2, 3 and 4**."
             ],
             "bullets": [
-              "Base ten columns are worth 1000, 100, 10 and 1.",
-              "In base five the columns are worth 25, 5 and 1, the powers of five.",
+              "Base ten place values are 1000, 100, 10 and 1.",
+              "In base five they are 25, 5 and 1, the powers of five.",
               "Digits stop one short of the base."
             ],
-            "takeaway": "The base fixes the column worths, and every digit is smaller than the base.",
+            "takeaway": "The base fixes the place values, and every digit is smaller than the base.",
             "check": {
-              "question": "What are the column worths, from the right, in base four?",
+              "question": "What are the place values, from the right, in base four?",
               "options": [
                 "1, 4, 16",
                 "1, 4, 8",
@@ -1915,7 +1915,7 @@
                 {
                   "stepNumber": 1,
                   "title": "Start at the right",
-                  "explanation": "The first column is always worth 1, because 4⁰ = 1.",
+                  "explanation": "The first place value is always 1, because 4⁰ = 1.",
                   "workings": [
                     "4^0 = 1"
                   ]
@@ -1932,13 +1932,13 @@
                 {
                   "stepNumber": 3,
                   "title": "Write them in order",
-                  "explanation": "From the right, the worths are 1, 4 and 16.",
+                  "explanation": "From the right, the place values are 1, 4 and 16.",
                   "workings": [
                     "1, 4, 16"
                   ]
                 }
               ],
-              "summaryVerdict": "The column worths in base four are the powers of four: 1, 4 and 16.",
+              "summaryVerdict": "The place values in base four are the powers of four: 1, 4 and 16.",
               "takeawayRule": "Every column is the base times the column on its right."
             }
           }
@@ -1948,21 +1948,21 @@
           "content": {
             "heading": "Converting to base ten",
             "paragraphs": [
-              "To convert a number from any base to base ten, multiply each digit by its column worth and add them up. For **43{{sub:5}}**, the 4 sits in the column worth 5 and the 3 sits in the column worth 1.",
+              "To convert a number from any base to base ten, multiply each digit by its place value and add them up. For **43{{sub:5}}**, the 4 counts fives and the 3 counts ones.",
               "4 × 5 = 20",
               "3 × 1 = 3",
               "20 + 3 = 23",
-              "So **43{{sub:5}} = 23** in base ten. The same rule works for a part after the point. In base five, the first place after the point is worth **1/5** and the next is **1/25**, because each step right divides by the base.",
+              "So **43{{sub:5}} = 23** in base ten. The same rule works for a part after the point. In base five, the first place after the point has value **1/5** and the next has value **1/25**, because each step right divides by the base.",
               "12.4{{sub:5}} = 1 × 5 + 2 × 1 + 4 × 1/5",
               "= 5 + 2 + 0.8",
               "= 7.8",
               "So **12.4{{sub:5}} = 7.8** in base ten."
             ],
             "bullets": [
-              "Multiply each digit by its column worth, then add.",
-              "After the point, the column worths are fractions: 1/5, then 1/25 in base five."
+              "Multiply each digit by its place value, then add.",
+              "After the point, the place values are fractions: 1/5, then 1/25 in base five."
             ],
-            "takeaway": "Open the number out into column worths, multiply, and add.",
+            "takeaway": "Open the number out into place values, multiply, and add.",
             "check": {
               "question": "What is 21{{sub:4}} in base ten?",
               "options": [
@@ -1972,19 +1972,19 @@
                 "6"
               ],
               "answer": 0,
-              "why": "The columns in base four are worth 4 and 1, and 2 × 4 + 1 × 1 = 9.",
+              "why": "The place values in base four are 4 and 1, and 2 × 4 + 1 × 1 = 9.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Write the column worths",
-                  "explanation": "From the right, the columns are worth 1 and 4.",
+                  "title": "Write the place values",
+                  "explanation": "From the right, the place values are 1 and 4.",
                   "workings": [
                     "4 and 1"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Multiply each digit by its column worth",
+                  "title": "Multiply each digit by its place value",
                   "explanation": "The 2 sits over the 4, and the 1 sits over the 1.",
                   "workings": [
                     "2 × 4 = 8",
@@ -2000,8 +2000,8 @@
                   ]
                 }
               ],
-              "summaryVerdict": "In base four the columns are worth 4 and 1, so 21 in base four is 2 × 4 + 1 × 1 = 9.",
-              "takeawayRule": "Multiply each digit by its column worth, then add."
+              "summaryVerdict": "In base four the place values are 4 and 1, so 21 in base four is 2 × 4 + 1 × 1 = 9.",
+              "takeawayRule": "Multiply each digit by its place value, then add."
             }
           }
         },
@@ -2101,13 +2101,13 @@
             "steps": [
               {
                 "stepNumber": 1,
-                "instruction": "Find the worth of each column.",
+                "instruction": "Find the place value of each column.",
                 "hint": "Count places from the right, starting at 0.",
-                "explanation": "The right digit sits in the column worth **1** (4{{sup:0}} = 1), and the next digit sits in the column worth **4** (4{{sup:1}} = 4)."
+                "explanation": "The right digit has place value **1** (4{{sup:0}} = 1), and the next digit has place value **4** (4{{sup:1}} = 4)."
               },
               {
                 "stepNumber": 2,
-                "instruction": "Multiply each digit by its column worth.",
+                "instruction": "Multiply each digit by its place value.",
                 "hint": "The 2 is over the 4, and the 1 is over the 1.",
                 "explanation": "Multiply before adding: **2 × 4 = 8** and **1 × 1 = 1**."
               },
@@ -2198,7 +2198,7 @@
               {
                 "stepNumber": 5,
                 "instruction": "Check to confirm by converting back.",
-                "hint": "The places after the point are worth 1/2, 1/4 and 1/8.",
+                "hint": "The places after the point have value 1/2, 1/4 and 1/8.",
                 "explanation": "**1 × 1/2 + 0 × 1/4 + 1 × 1/8 = 0.5 + 0 + 0.125 = 0.625**, which is where we started."
               }
             ]
@@ -2212,13 +2212,13 @@
             "steps": [
               {
                 "stepNumber": 1,
-                "instruction": "Check the digits, then write the column worths in base four.",
+                "instruction": "Check the digits, then write the place values in base four.",
                 "hint": "Digits stop one short of the base.",
-                "explanation": "Every digit is smaller than 4, so 1, 3 and 2 are allowed, and the columns from the right are worth **1, 4 and 16**."
+                "explanation": "Every digit is smaller than 4, so 1, 3 and 2 are allowed, and the place values from the right are **1, 4 and 16**."
               },
               {
                 "stepNumber": 2,
-                "instruction": "Multiply each digit by its column worth and add.",
+                "instruction": "Multiply each digit by its place value and add.",
                 "hint": "2 × 1 = 2; 3 × 4 = 12; 1 × 16 = 16.",
                 "explanation": "**2 + 12 + 16 = 30**, so 132 in base four is 30 in base ten."
               },
@@ -2248,7 +2248,7 @@
           "content": {
             "question": "Convert 24{{sub:6}} to base four. Show the value in base ten first, then the division.",
             "hints": [
-              "In base six the columns are worth 6 and 1.",
+              "In base six the place values are 6 and 1.",
               "Find the base-ten value first: 2 × 6 + 4 × 1.",
               "Divide that value by 4 and read the remainders from the bottom row upward."
             ]
@@ -2260,11 +2260,11 @@
             "heading": "Go deeper: Why base ten is a habit, not a law",
             "paragraphs": [
               "Base ten is a habit rather than a mathematical law, because humans happen to have ten fingers.",
-              "The quantity never changes when you switch bases; only the column worths change. In base two each column doubles as you move left, while base ten multiplies by ten:",
+              "The quantity never changes when you switch bases; only the place values change. In base two each column doubles as you move left, while base ten multiplies by ten:",
               "10{{sub:2}} = 2, 100{{sub:2}} = 4, 1000{{sub:2}} = 8",
               "So **34{{sub:5}}** is not thirty-four; it is three 5s and four 1s.",
               "(3 × 5) + (4 × 1) = 19",
-              "In the same way, **101{{sub:2}}** is five in base ten rather than one hundred and one, because its columns are worth **4, 2 and 1**. A label reading **200{{sub:5}}** is not two hundred either; it is two 25s.",
+              "In the same way, **101{{sub:2}}** is five in base ten rather than one hundred and one, because its place values are **4, 2 and 1**. A label reading **200{{sub:5}}** is not two hundred either; it is two 25s.",
               "200{{sub:5}} = 2 × 25 = 50",
               "Some bases come from the world rather than the body: base seven matches the days of the week, and base sixty survives in minutes and seconds. A number written without a subscript is assumed to be base ten, and examiners test that gap constantly, so read the base subscript first before interpreting any digits."
             ],
@@ -2284,12 +2284,12 @@
               "The second trap is a base-ten answer dressed up as another base, such as adding **33{{sub:5}} + 24{{sub:5}}**.",
               "33{{sub:5}} + 24{{sub:5}} = 112{{sub:5}}",
               "In base ten, **18 + 14 = 32**, and **112{{sub:5}} = 25 + 5 + 2 = 32**, so both sides match. If you carelessly add the digits in base ten (**3 + 4 = 7** and **3 + 2 = 5**), you get **57**, which is both illegal in base five and wrong in value.",
-              "Another common JAMB question gives an unknown base **x**, such as **23{{sub:x}} = 17{{sub:10}}**. Open the left side out with column worths **x** and **1** to write **2x + 3 = 17**, subtract 3 to get **2x = 14**, and divide by 2 to find **x = 7**. Always check that every digit in 23 is smaller than 7, and the digit test also catches an impossible answer after a long multiplication."
+              "Another common JAMB question gives an unknown base **x**, such as **23{{sub:x}} = 17{{sub:10}}**. Open the left side out with place values **x** and **1** to write **2x + 3 = 17**, subtract 3 to get **2x = 14**, and divide by 2 to find **x = 7**. Always check that every digit in 23 is smaller than 7, and the digit test also catches an impossible answer after a long multiplication."
             ],
             "bullets": [
               "Test the digits first.",
               "Answer in the base the paper asked for.",
-              "For an unknown base, write the column worths as x and 1, then solve."
+              "For an unknown base, write the place values as x and 1, then solve."
             ]
           }
         },
@@ -2299,7 +2299,7 @@
             "heading": "Go deeper: Base two and the computer",
             "paragraphs": [
               "A simple electrical switch has only two states, OFF (**0**) or ON (**1**), which is why computers store every number in **base two** (binary).",
-              "Line up four switches from right to left so each position doubles in worth: **1, 2, 4 and 8**. In binary, **0001** is one, **0010** is two, **0011** is three, **0100** is four and **0101** is five. Counting from one to eight looks like this:",
+              "Line up four switches from right to left so each position doubles in value: **1, 2, 4 and 8**. In binary, **0001** is one, **0010** is two, **0011** is three, **0100** is four and **0101** is five. Counting from one to eight looks like this:",
               "1, 10, 11, 100, 101, 110, 111, 1000",
               "So **1011{{sub:2}}** means 8 ON, 4 OFF, 2 ON and 1 ON.",
               "1011{{sub:2}} = 8 + 0 + 2 + 1 = 11",
@@ -2337,19 +2337,19 @@
           "content": {
             "heading": "Adding and subtracting in another base",
             "paragraphs": [
-              "Addition in another base works column by column like base ten, except a carry happens at the base: in base five, **3 + 4 = 7 = 12{{sub:5}}**, so write **2** and carry **1**.",
-              "Here is **33{{sub:5}} + 24{{sub:5}}**, one column at a time. Ones column:",
+              "Adding works column by column as in base ten, except the carry happens at the base: in base five, **3 + 4 = 7 = 12{{sub:5}}**, so write **2** and carry **1**.",
+              "Here is **33{{sub:5}} + 24{{sub:5}}**, one column at a time. First the ones:",
               "3 + 4 = 7 = 12{{sub:5}}",
-              "Write 2 and carry 1. The column worth five gives:",
+              "Write 2 and carry 1. The next column gives:",
               "3 + 2 + 1 = 6 = 11{{sub:5}}",
               "Write 1 and carry 1. The last carry starts a new column:",
               "33{{sub:5}} + 24{{sub:5}} = 112{{sub:5}}",
-              "To subtract, borrow instead: when a column is too small, take one bundle from the next column, worth the base. In **31{{sub:4}} − 12{{sub:4}}**, the 1 borrows a four and becomes 5, so **5 − 2 = 3** and **2 − 1 = 1**:",
+              "To subtract, borrow instead: when a column is too small, take one bundle from the next column, which is the base. In **31{{sub:4}} − 12{{sub:4}}**, the 1 borrows a four and becomes 5, so **5 − 2 = 3** and **2 − 1 = 1**:",
               "31{{sub:4}} − 12{{sub:4}} = 13{{sub:4}}"
             ],
             "bullets": [
               "Carry when a column reaches the base, not ten.",
-              "A borrow from the next column is worth the base.",
+              "A borrow from the next column brings in the base.",
               "Check by converting both numbers to base ten."
             ],
             "takeaway": "Carry and borrow at the base, not at ten.",
@@ -2362,12 +2362,12 @@
                 "22{{sub:4}}"
               ],
               "answer": 0,
-              "why": "The 1 borrows a four and becomes 5, so 5 − 2 = 3 in the ones column and 2 − 1 = 1 in the column worth four.",
+              "why": "The 1 borrows a four and becomes 5, so 5 − 2 = 3 in the ones column and 2 − 1 = 1 in the next column.",
               "steps": [
                 {
                   "stepNumber": 1,
                   "title": "Borrow a four into the ones",
-                  "explanation": "One place up is worth four in base four, so the 1 becomes 5 and the 3 becomes 2.",
+                  "explanation": "One place to the left is four in base four, so the 1 becomes 5 and the 3 becomes 2.",
                   "workings": [
                     "31{{sub:4}} = 2 fours + 5 ones"
                   ]
@@ -2399,7 +2399,7 @@
                 }
               ],
               "summaryVerdict": "Borrowing a four makes the ones 5 − 2 = 3, and the fours 2 − 1 = 1, so the answer is 13 in base four.",
-              "takeawayRule": "In a borrow, one from the next column is worth the base, not ten."
+              "takeawayRule": "In a borrow, one from the next column brings in the base, not ten."
             }
           }
         },
@@ -2411,7 +2411,7 @@
               "Multiplying in another base is just like base ten, except the carry happens at the base. Multiply each digit, write what fits in the base, and carry the rest.",
               "For **23{{sub:5}} × 4**, the ones column gives:",
               "4 × 3 = 12 = 22{{sub:5}}",
-              "So write 2 and carry 2. The column worth five gives:",
+              "So write 2 and carry 2. The next column to the left gives:",
               "4 × 2 + 2 = 10 = 20{{sub:5}}",
               "So write 0 and carry 2, and the final carry lands in the next column:",
               "23{{sub:5}} × 4 = 202{{sub:5}}",
@@ -2444,7 +2444,7 @@
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Multiply the column worth five",
+                  "title": "Multiply the next column to the left",
                   "explanation": "4 × 2 + 2 = 10 in base ten, which is 20 in base five: write 0 and carry 2.",
                   "workings": [
                     "4 × 2 + 2 = 10 = 20{{sub:5}}"
@@ -2589,7 +2589,7 @@
               {
                 "stepNumber": 2,
                 "instruction": "Multiply by the next digit, 1, shifted one place left.",
-                "hint": "1 × 23₅ = 23₅, and the 1 sits in the column worth five, so the row shifts.",
+                "hint": "1 × 23₅ = 23₅, and the 1 sits one column to the left, so the row shifts.",
                 "explanation": "**23{{sub:5}} × 10{{sub:5}} = 230{{sub:5}}**."
               },
               {
@@ -2681,17 +2681,17 @@
           "content": {
             "heading": "Go deeper: Why the borrow works, and the errors it prevents",
             "paragraphs": [
-              "A borrow is not a loan of one: it is a loan of one full bundle from the next column, which is worth the base.",
+              "A borrow is not a loan of one: it is a loan of one full bundle from the next column, and that bundle is the base.",
               "In base ten, borrowing from the tens turns 1 ten into 10 units. In base four, borrowing from the fours turns 1 four into 4 units, so **31{{sub:4}}** becomes **2 fours and 5 ones**, and **2 × 4 + 5 = 13**.",
               "The same logic explains the carry: when a column reaches the base, it is exactly one bundle for the next column, so you write what is left and add 1 to the left.",
               "Here is **132{{sub:5}} − 44{{sub:5}}**. In the ones column, 2 is smaller than 4, so borrow one five: **7 − 4 = 3**.",
-              "In the column worth five, 2 is now smaller than 4, so borrow one twenty-five: **7 − 4 = 3**. The column worth twenty-five is empty, so the answer is **33{{sub:5}}**, and the base-ten check is **42 − 24 = 18 = 3 × 5 + 3**.",
+              "In the next column, 2 is now smaller than 4, so borrow one twenty-five: **7 − 4 = 3**. The column after that is empty, so the answer is **33{{sub:5}}**, and the base-ten check is **42 − 24 = 18 = 3 × 5 + 3**.",
               "A borrow can ripple left across several columns, and each ripple adds the base to the column that needed it.",
               "Two errors account for most lost marks. The first is carrying at ten out of habit: in base five, **3 + 4 = 7** should become **12{{sub:5}}**, not a single digit 7. The second is mixing bases inside one calculation, such as converting only one number and then adding the rest in base ten.",
               "The cure is a second route in base ten: convert both numbers, do the operation there, and convert the answer back to compare. If the two routes disagree, the mistake is in the base working, not in the check."
             ],
             "bullets": [
-              "A borrow is worth the base, not one.",
+              "A borrow brings in the base, not one.",
               "Carry at the base out of habit, not at ten.",
               "Never mix a base-ten number into a base calculation."
             ]
