@@ -72,18 +72,19 @@ R.3 Follow the Nigerian classroom order. Teach in the order the Nigerian
 books teach:
 - number bases are taught via thousands, hundreds, tens, units FIRST, then
   other bases via the same table, then expansion, then conversion, then operations.
-- "Place value" means the base-ten columns and their worths: thousands
-  (1000), hundreds (100), tens (10), units (1). Other bases are NOT given
-  invented English column names (no "fives column", "nines place", 
-  "hundreds of base five"). Their columns are referred to by their worth
-  (the number itself). Write "the column worth 9", not a nickname.
+- "Place value" is the value of a column, in any base: in base ten,
+  thousands (1000), hundreds (100), tens (10), units (1); in base five,
+  25, 5 and 1. Other bases are NOT given invented English column names
+  (no "fives column", "nines place", "hundreds of base five"). Refer to a
+  column by its place value or its position ("the next column to the
+  left"), never as "column worth".
 - "Power" is the exponent — the number of times a number should be multiplied
   by itself. 3^2 means "three raised to the power 2". It is shown as
   powers-of-the-base notation: 3², 3¹, 3⁰.
 - Never reorder anything because your order "feels better". Your taste is
   not evidence.
 - Structure the lesson so that teaching keeps the textbook order: base-ten
-  table first, then other bases' worths (1, b, b^2, …), then expand and add,
+  table first, then other bases' place values (1, b, b^2, …), then expand and add,
   then convert.
 
 R.4 British spelling, British punctuation. colour, programme, judgement. No
@@ -145,7 +146,7 @@ independent verification of the answer, never the same method twice.
 
 R.10 Working steps carry predictPrompts. Not "Which numbers work with
 each other first?" — plain, answerable questions with concrete answers:
-"How much is each place in base three worth?", "What is 18 plus 3?". If a
+"What is each place value in base three?", "What is 18 plus 3?"
 learner cannot parse the ask in one read, the prompt is broken. Numbers
 first when the answer is numeric.
 - **The reason must not leak the answer.** The reason states the rule or
@@ -156,7 +157,7 @@ first when the answer is numeric.
   and the step must be rewritten.
 
 R.11 **Never skip a step in a calculation.** This includes the "obvious"
-operations: calculating the place worth before multiplying (3² = 3 × 3 = 9),
+operations: calculating the place value before multiplying (3² = 3 × 3 = 9),
 writing each remainder line in a division, multiplying each digit separately
 before adding. A worked example that jumps from a numeral to its expanded sum
 in one line is broken. The test: can a learner follow every operation without
@@ -169,11 +170,11 @@ base ten as decimal. Write "base ten". Zero occurrences in anything you ship.
 R.13 Other base column naming, explicitly banned everywhere:
 - "fives column", "fives place", "threes column", "nines column",
   "twenty-fives place", "eights column", "sixty-fours place", "twos digit",
-  "twos place" — none of these exist. Use position+worth: "the ones column"
-  (worth 1), "the column worth 5", "the column worth eight",
-  "the column worth sixty-four", "the middle column", "the next place to
-  the left". "Units" is acceptable for the worth-1 column of any base.
-
+  "twos place" - none of these exist, and neither does "column worth".
+  Say "place value" (in base five the place values are 25, 5 and 1) or
+  name the position: "the ones column", "the place value 5", "the middle
+  column", "the next column to the left". "Units" is acceptable for the
+  column with place value 1 in any base.
 R.14 bold contract. `**…**` renders as bold inside body and step text.
 Bold the numbers and key words in worked steps and intro paragraphs so the
 eye lands on the working, not the prose. Never bold a full sentence; never
@@ -247,10 +248,9 @@ implementation, not only lessons.
   or "open out"
 - "remainders read upward" register; use "read the remainders back from
   bottom row upward"
-- "units" is accepted only as the name of the worth-1 column
-- "worth of a column" vs "place value": place value = named base-ten
-  columns and their worths (thousands/hundreds/tens/units); other columns
-  get no names
+- "units" is accepted only as the name of the column with place value 1
+- "column worth" / "worth of a column": say "place value", which applies
+  to every base, not only the base-ten columns
 - theatre or performed emphasis: "the weight falls", "the mark vanishes",
   "here is the trap" with no worked instance following it
 - filler sentences: "In this lesson we…", "In the next section we…",

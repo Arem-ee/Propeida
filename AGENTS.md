@@ -32,7 +32,7 @@ otherwise the agent-authoring-spec wins over habit and memory.
   formula, notation or teaching order.
 - **Zero prior knowledge.** Every term, symbol and method is defined in place
   in plain words before use. No "as you already know", no "obvious".
-- **No skipped steps in calculations.** Show the place worth before the
+- **No skipped steps in calculations.** Show the place value before the
   multiplication, every division line, every remainder. A learner must never
   do hidden arithmetic in their head to follow our working.
 - **Worked calculations have hierarchy.** Each step stands on its own line in
@@ -44,11 +44,13 @@ otherwise the agent-authoring-spec wins over habit and memory.
 - **Predict prompts are plain, concrete questions.** The reason states the
   rule, the result carries the numbers, the prompt asks the next computation.
   A prompt answerable from the reason above it is broken.
-- **Terminology, fixed:** "base ten" never "decimal"; place value means the
-  named base-ten columns and their worths, not the exponents; power is the
-  exponent (how many times a number is multiplied by itself); other bases get
-  no invented column names ("nines column" etc. do not exist) — say "the
-  column worth 9".
+- **Terminology, fixed:** "base ten" never "decimal"; place value is the
+  value of a column in any base (in base ten the columns are thousands,
+  hundreds, tens and units; in base five they are 25, 5 and 1), never the
+  exponent; power is the exponent (how many times a number is multiplied by
+  itself); other bases get no invented column names ("fives column", "nines
+  place" etc. do not exist), so say "the place value 5" or name the position
+  ("the next column to the left"). Never write "column worth".
 - **Register:** natural and casual with proper, connected sentences. Do not
   chop ideas into fragments; join related ideas with and/so/then/because. One
   main idea per sentence, simple level-4 English, essential definition words

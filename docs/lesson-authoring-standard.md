@@ -49,21 +49,22 @@ follow.
    those materials teach it, in the terminology they use, and with the
    notation they hand to students.
    - Number bases are taught base-ten first (thousands, hundreds, tens,
-     units with their worths), then other bases via the same table; then
-     expansion; then conversion. Powers of the base are the column worths
-     as they are raised (3² = 9, 3¹ = 3, 3⁰ = 1), shown as notation, not as
-     column names.
-   - **"Place value" means the base-ten columns and their worths:**
-     thousands 1000, hundreds 100, tens 10, units 1. Other bases are not
-     given invented column names (no "fives", "nines place", or "hundreds
-     of base five"). Other places are referred to by their worth, the
-     number itself. The power notation 3² means "three raised to the
-     power 2", and the power is the exponent: the number of times a
-     number should be multiplied by itself. Write it as "the column
-     worth 9", never as a nickname for the column.
+     units with their place values), then other bases via the same table;
+     then expansion; then conversion. Powers of the base are the place
+     values as they are raised (3² = 9, 3¹ = 3, 3⁰ = 1), shown as notation,
+     not as column names.
+   - **"Place value" is the value of a column, in any base:** in base ten
+     the columns are thousands 1000, hundreds 100, tens 10, units 1; in
+     base five they are 25, 5 and 1. Other bases are not given invented
+     column names (no "fives column", "nines place", or "hundreds of base
+     five"); refer to a column by its place value or by its position
+     ("the ones column", "the next column to the left"), never as "column
+     worth". The power notation 3² means "three raised to the power 2",
+     and the power is the exponent: the number of times a number should
+     be multiplied by itself.
    - Order and gap-filling follow the Nigerian sequence: revise base ten
      first (thousands, hundreds, tens, units); then other bases as the same
-     table with their worths (1, b, b², …); then expansion; then
+     table with their place values (1, b, b², …); then expansion; then
      conversion written with the powers of the base in brackets beside the
      digits. Never invent a sequence the Nigerian classroom does not use.
    - If your own ordering feels more elegant, that is a reason to keep it
@@ -123,7 +124,7 @@ can parse on the first read. Do not chop ideas into fragments.
 - **Predict-prompts are real questions, not meta-prompts.** Ask exactly what
   you would ask across the table: direct, plain, specific, answerable at once.
   Numbers first where the answer is numeric ("What is 18 plus 3 plus 0?"),
-  concrete ("What are the three places worth in base three?"), never abstract
+  concrete ("What are the three place values in base three?"), never abstract
   ("How much is the place value worth?"). A prompt the learner cannot parse on
   first read is broken, whatever the answer is.
 
@@ -142,7 +143,7 @@ topic is intuitive and effortless, not that a textbook has been compressed.
   mechanism is genuinely invisible or abstract.
 - **Numbered stages with clear headings.** In cards, use the card heading and
   prose stages; in worked examples, use the numbered `operation` field as the
-  step heading ("Step 1: Write the place worths"). Progress from basic
+  step heading ("Step 1: Write the place values"). Progress from basic
   intuition to core mechanics, then shortcuts, then edge cases.
 - **Explain the why inside every step, in plain English.** Never state a rule
   and leave it bare. Right after the operation, say why it is done, in words
