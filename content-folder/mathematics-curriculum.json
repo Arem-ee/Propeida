@@ -225,16 +225,15 @@
       "slug": "surds",
       "topic": "surds",
       "title": "Surds",
-      "objective": "Simplify surds, perform basic operations on like surds, and rationalise monomial and binomial denominators using conjugates.",
-      "estimatedMinutes": 14,
+      "objective": "Simplify surds, perform basic operations on surds, and rationalise monomial and binomial denominators using conjugates.",
+      "estimatedMinutes": 15,
       "blocks": [
         {
           "type": "text",
           "content": {
             "heading": "Surds",
             "paragraphs": [
-              "A **surd** is an irrational root left in root form, such as **√2**, **√3**, or **√5**, so its exact value is preserved instead of being rounded to a never-ending decimal (**1.4142...**).",
-              "By contrast, **√4 = 2** and **√9 = 3** are **not** surds because their roots simplify cleanly to rational whole numbers."
+              "A surd is a root that cannot be worked out exactly, like √2 or √3, so we keep it in root form. This lesson shows how to simplify surds, combine them, and rationalise a denominator."
             ],
             "bullets": []
           }
@@ -242,164 +241,199 @@
         {
           "type": "text",
           "content": {
-            "heading": "Simplifying and combining surds",
+            "heading": "What a surd is",
             "paragraphs": [
-              "A **rational number** can be written as a fraction **p/q** of two integers, whereas an **irrational number** cannot; a **surd** is an irrational root like **√2** or **√12**.",
-              "To simplify a surd, factor the number inside into its largest **perfect square** (**4, 9, 16, 25, 36...**) times the remaining factor, then take the root of the square part:",
-              "√48 = √(16 × 3) = √16 × √3 = 4√3",
-              "Only **like surds** (having the same number under the root) can be added or subtracted (**3√2 + 5√2 = 8√2**), while multiplication and division combine directly under one root (**√a × √b = √(ab)**)."
+              "A **surd** is a root that cannot be worked out exactly, like **√2** or **√3**, because its value is an **irrational number**: it cannot be written as an exact fraction. **√4 = 2** and **√9 = 3** are not surds: their roots are whole numbers.",
+              "To simplify a surd, split the number inside into the largest **perfect square** factor times what is left, then take the square root of the square part. For 48:",
+              "48 = 16 × 3",
+              "√48 = √16 × √3",
+              "√48 = 4√3",
+              "The largest square matters: **√48 = √4 × √12 = 2√12** is not in **basic form**, because 12 still hides the square 4. Keep going until nothing inside the root has a square factor."
             ],
             "bullets": [
-              "Pull out the largest perfect square factor first.",
-              "Only like surds add or subtract; √25 − √9 = 2, never √16.",
-              "Multiply and divide inside the root: √a × √b = √(ab)."
+              "A root stays a surd when the number inside is not a perfect square.",
+              "Pull out the largest perfect square factor, so 48 gives 16 × 3 and √48 = 4√3.",
+              "Stop only when nothing inside the root has a square factor."
             ],
-            "takeaway": "Factor out the largest perfect square, and add or subtract only like surds.",
+            "takeaway": "A surd is simplified when no perfect square is left inside the root.",
             "check": {
-              "question": "Which expression equals √48 in simplest surd form?",
+              "question": "Which expression is √72 in its simplest surd form?",
               "options": [
-                "4√3",
-                "2√12",
-                "16√3",
-                "3√4"
+                "6√2",
+                "2√18",
+                "3√8",
+                "8√3"
               ],
               "answer": 0,
-              "why": "The largest perfect square factor of 48 is 16, and √16 = 4, so √48 = √(16 × 3) = 4√3.",
+              "why": "72 = 36 × 2, and √36 = 6, so √72 = 6√2.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Find the largest perfect square factor of 48",
-                  "explanation": "Check 4, 9, 16, 25: 16 divides 48 cleanly because 16 × 3 = 48.",
+                  "title": "Find the largest perfect square factor of 72",
+                  "explanation": "Test the squares 4, 9, 16, 25 and 36: 36 × 2 = 72, so 36 is the largest one that divides 72.",
                   "workings": [
-                    "48 = 16 × 3"
+                    "72 = 36 × 2"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Take the square root of 16",
-                  "explanation": "√16 = 4, while 3 remains inside the root.",
+                  "title": "Take the square root of 36",
+                  "explanation": "√36 = 6, and the 2 stays inside the root.",
                   "workings": [
-                    "√48 = √16 × √3 = 4√3"
+                    "√72 = √36 × √2",
+                    "= 6√2"
                   ]
                 }
               ],
-              "summaryVerdict": "48 = 16 × 3, and taking √16 = 4 gives 4√3.",
-              "takeawayRule": "Always pull out the largest perfect square factor, not a smaller one like 4."
+              "summaryVerdict": "72 = 36 × 2, and √36 = 6, so √72 = 6√2.",
+              "takeawayRule": "Choose the largest perfect square factor, not just any square factor."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Rationalising monomial and binomial denominators",
+            "heading": "Adding, subtracting, multiplying and dividing surds",
             "paragraphs": [
-              "**Rationalising the denominator** removes surds from the bottom of a fraction by multiplying both numerator and denominator by an expression equal to **1**.",
-              "For a **monomial** denominator like **2 / √3**, multiply top and bottom by **√3** because **√3 × √3 = 3**.",
-              "For a **binomial** denominator like **a + √b** or **√x − √y**, multiply top and bottom by its **conjugate** (flipping only the middle sign, e.g. **a − √b**), using the **difference of two squares**:",
-              "(a + √b)(a − √b) = a{{sup:2}} − b"
+              "Treat each surd like an algebraic term: **3√2 + 5√2 = 8√2** because 3 lots of √2 plus 5 lots make 8 lots. Surds with the same number under the root are **similar surds**, and only similar surds add or subtract.",
+              "Roots that differ do not merge: **√2 + √3** is not **√5**. Simplify each surd first, because two that look different may become similar:",
+              "√8 + √18 = 2√2 + 3√2",
+              "= 5√2",
+              "Multiplication and division are friendlier: everything goes under one root, so **√a × √b = √(ab)** and **√a ÷ √b = √(a/b)**. For example, **√2 × √8 = √16 = 4**.",
+              "One trap: **√(a + b)** is not **√a + √b**, because **√(4 + 9) = √13**, not **2 + 3 = 5**."
             ],
             "bullets": [
-              "Monomial √b: multiply top and bottom by √b.",
-              "Binomial a + √b: multiply top and bottom by conjugate a − √b."
+              "Add or subtract only similar surds, with the same number under the root.",
+              "Simplify first, then combine: √8 + √18 becomes 5√2.",
+              "Multiply and divide by joining the roots: √a × √b = √(ab)."
             ],
-            "visual": {
-              "kind": "flow",
-              "caption": "Match the multiplier to the shape of the denominator.",
+            "takeaway": "Simplify first, then add only surds with the same root.",
+            "check": {
+              "question": "Simplify √12 + √27.",
+              "options": [
+                "5√3",
+                "√39",
+                "6√3",
+                "3√5"
+              ],
+              "answer": 0,
+              "why": "√12 = 2√3 and √27 = 3√3, so 2√3 + 3√3 = 5√3.",
               "steps": [
                 {
-                  "label": "Spot the surd",
-                  "detail": "in the denominator"
+                  "stepNumber": 1,
+                  "title": "Simplify √12",
+                  "explanation": "12 = 4 × 3, and √4 = 2, so √12 = 2√3.",
+                  "workings": [
+                    "√12 = √4 × √3",
+                    "= 2√3"
+                  ]
                 },
                 {
-                  "label": "Monomial or binomial?"
+                  "stepNumber": 2,
+                  "title": "Simplify √27",
+                  "explanation": "27 = 9 × 3, and √9 = 3, so √27 = 3√3.",
+                  "workings": [
+                    "√27 = √9 × √3",
+                    "= 3√3"
+                  ]
                 },
                 {
-                  "label": "Use √b or conjugate"
+                  "stepNumber": 3,
+                  "title": "Add the similar surds",
+                  "explanation": "Both terms are multiples of √3, so add 2 + 3.",
+                  "workings": [
+                    "2√3 + 3√3 = 5√3"
+                  ]
+                }
+              ],
+              "summaryVerdict": "√12 = 2√3 and √27 = 3√3, so the sum is 5√3.",
+              "takeawayRule": "Never add the numbers inside the roots; simplify first and add the coefficients."
+            }
+          }
+        },
+        {
+          "type": "text",
+          "content": {
+            "heading": "Rationalising the denominator",
+            "paragraphs": [
+              "**Rationalising the denominator** means removing the surd from the bottom of a fraction. Multiply top and bottom by the same surd, which is the same as multiplying by 1, so the value does not change:",
+              "6/√3 = (6 × √3)/(√3 × √3)",
+              "= 6√3/3",
+              "= 2√3",
+              "For a two-term bottom, multiply by the **conjugate**: the same two terms with the sign between them flipped. The product follows the **difference of two squares**, **(a + b)(a − b) = a{{sup:2}} − b{{sup:2}}**, so each root is squared away:",
+              "(3 + √5)(3 − √5) = 9 − 5",
+              "= 4"
+            ],
+            "bullets": [
+              "One surd on the bottom: multiply top and bottom by that surd.",
+              "Two terms on the bottom: multiply by the conjugate, flipping only the middle sign.",
+              "The bottom becomes rational, and the value of the fraction stays the same."
+            ],
+            "takeaway": "Multiply by the surd or its conjugate so the bottom carries no surd.",
+            "check": {
+              "question": "Rationalise 4/(√7 + √3).",
+              "options": [
+                "√7 − √3",
+                "4(√7 − √3)",
+                "(√7 − √3)/4",
+                "√7 + √3"
+              ],
+              "answer": 0,
+              "why": "4(√7 − √3)/(7 − 3) = 4(√7 − √3)/4 = √7 − √3.",
+              "steps": [
+                {
+                  "stepNumber": 1,
+                  "title": "Write the conjugate of the denominator",
+                  "explanation": "The conjugate of √7 + √3 flips the middle sign.",
+                  "workings": [
+                    "Conjugate: √7 − √3"
+                  ]
                 },
                 {
-                  "label": "Expand and simplify"
+                  "stepNumber": 2,
+                  "title": "Multiply top and bottom by the conjugate",
+                  "explanation": "Multiplying by (√7 − √3)/(√7 − √3) is multiplying by 1, so the value does not change.",
+                  "workings": [
+                    "4/(√7 + √3) = 4(√7 − √3)/((√7 + √3)(√7 − √3))"
+                  ]
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Simplify the denominator",
+                  "explanation": "(√7 + √3)(√7 − √3) = 7 − 3 = 4, so the 4 on top cancels the 4 on the bottom.",
+                  "workings": [
+                    "= 4(√7 − √3)/4",
+                    "= √7 − √3"
+                  ]
+                }
+              ],
+              "summaryVerdict": "The conjugate √7 − √3 turns the bottom into 7 − 3 = 4, so the 4s cancel.",
+              "takeawayRule": "Multiply by the conjugate of exactly what is on the bottom, including both terms."
+            },
+            "visual": {
+              "kind": "compare",
+              "caption": "The bottom decides the multiplier: one surd takes itself, two terms take the conjugate.",
+              "columns": [
+                "One surd on the bottom",
+                "Two terms on the bottom"
+              ],
+              "rows": [
+                {
+                  "feature": "Multiplier",
+                  "left": "√b",
+                  "right": "The conjugate a − √b"
+                },
+                {
+                  "feature": "Why it works",
+                  "left": "√b × √b = b",
+                  "right": "(a + √b)(a − √b) = a² − b"
+                },
+                {
+                  "feature": "Bottom becomes",
+                  "left": "b, a whole number",
+                  "right": "a² − b, a whole number"
                 }
               ]
-            },
-            "takeaway": "Multiply top and bottom by √b or the conjugate so the denominator becomes rational.",
-            "check": {
-              "question": "What is the conjugate of 3 − √5?",
-              "options": [
-                "3 + √5",
-                "−3 − √5",
-                "√5 − 3",
-                "3 − 5"
-              ],
-              "answer": 0,
-              "why": "The conjugate keeps both terms identical and flips only the middle sign, turning 3 − √5 into 3 + √5.",
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Keep both terms unchanged",
-                  "explanation": "The first term is 3 and the second term is √5.",
-                  "workings": [
-                    "3 and √5"
-                  ]
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Flip the middle sign",
-                  "explanation": "Changing minus to plus gives (3 − √5)(3 + √5) = 9 − 5 = 4.",
-                  "workings": [
-                    "Conjugate = 3 + √5"
-                  ]
-                }
-              ],
-              "summaryVerdict": "Flipping the middle sign of 3 − √5 gives 3 + √5.",
-              "takeawayRule": "A conjugate flips only the sign between the two terms."
-            }
-          }
-        },
-        {
-          "type": "text",
-          "content": {
-            "heading": "Comparing, ordering and equating surds",
-            "paragraphs": [
-              "To compare sizes like **3√2** and **2√5** without a calculator, push the outside number back under the square root by squaring it:",
-              "3√2 = √(9 × 2) = √18",
-              "2√5 = √(4 × 5) = √20",
-              "Since **20 > 18**, **2√5** is strictly larger than **3√2**; similarly, when JAMB writes **a + b√k = c + d√k** with **a, b, c, d** rational and **√k** a surd, equate the rational parts (**a = c**) and the surd coefficients (**b = d**) separately without mixing them together."
-            ],
-            "bullets": [
-              "Square outside numbers to compare surds under one root.",
-              "Equate rational parts and surd parts separately."
-            ],
-            "takeaway": "Square outside numbers to compare sizes, and match rational and surd parts separately.",
-            "check": {
-              "question": "If p + q√3 = 7 − 2√3, where p and q are rational, what are p and q?",
-              "options": [
-                "p = 7, q = −2",
-                "p = 7, q = 2",
-                "p = −2, q = 7",
-                "p = 5, q = 3"
-              ],
-              "answer": 0,
-              "why": "The rational part p equals 7, and the √3 coefficient q equals −2.",
-              "steps": [
-                {
-                  "stepNumber": 1,
-                  "title": "Equate the rational parts",
-                  "explanation": "Terms without √3 must match on both sides.",
-                  "workings": [
-                    "p = 7"
-                  ]
-                },
-                {
-                  "stepNumber": 2,
-                  "title": "Equate the √3 coefficients",
-                  "explanation": "Keep the minus sign in front of 2√3.",
-                  "workings": [
-                    "q = −2"
-                  ]
-                }
-              ],
-              "summaryVerdict": "Matching rational and √3 parts gives p = 7 and q = −2.",
-              "takeawayRule": "Keep the sign attached when equating surd coefficients."
             }
           }
         },
@@ -408,7 +442,7 @@
           "content": {
             "title": "Exam tip",
             "tone": "tip",
-            "body": "Never add or subtract numbers inside separate square roots. Always simplify each surd to its smallest root first, then combine matching roots."
+            "body": "Never split a root over a sum: √(a + b) is not √a + √b, so simplify each surd separately first. When you square a binomial surd, keep the middle term: (√a + √b){{sup:2}} = a + 2√(ab) + b."
           }
         },
         {
@@ -419,27 +453,99 @@
             "steps": [
               {
                 "stepNumber": 1,
-                "instruction": "Split 50 using its largest perfect square factor.",
-                "hint": "50 = 25 × 2, and 25 is 5².",
-                "explanation": "Taking the square root of 25 pulls 5 outside the root, leaving 2 inside: √50 = √(25 × 2) = 5√2."
+                "instruction": "Find the largest perfect square factor of 50.",
+                "hint": "50 = 25 × 2, and 25 = 5².",
+                "explanation": "√25 = 5, so **√50 = √25 × √2 = 5√2**."
               },
               {
                 "stepNumber": 2,
-                "instruction": "Split 18 using its largest perfect square factor.",
-                "hint": "18 = 9 × 2, and 9 is 3².",
-                "explanation": "Taking the square root of 9 pulls 3 outside the root, leaving 2 inside: √18 = √(9 × 2) = 3√2."
+                "instruction": "Find the largest perfect square factor of 18.",
+                "hint": "18 = 9 × 2, and 9 = 3².",
+                "explanation": "√9 = 3, so **√18 = √9 × √2 = 3√2**."
               },
               {
                 "stepNumber": 3,
-                "instruction": "Subtract the like surds.",
-                "hint": "Both terms now have √2, so subtract 5 − 3.",
-                "explanation": "5√2 − 3√2 = (5 − 3)√2 = 2√2."
+                "instruction": "Subtract the similar surds.",
+                "hint": "Both terms carry √2, so subtract the numbers in front: 5 − 3.",
+                "explanation": "**5√2 − 3√2 = (5 − 3)√2 = 2√2**."
               },
               {
                 "stepNumber": 4,
-                "instruction": "Check to confirm with a quick estimate.",
-                "hint": "√50 is just above 7, √18 is just above 4.2, and 2√2 is about 2.8.",
-                "explanation": "7.07 − 4.24 = 2.83, and 2 × 1.414 = 2.83, so 2√2 is right."
+                "instruction": "Check to confirm by estimating.",
+                "hint": "√50 is about 7.07 and √18 is about 4.24.",
+                "explanation": "**7.07 − 4.24 = 2.83**, and **2√2 ≈ 2 × 1.414 = 2.83**, so both routes agree."
+              }
+            ]
+          }
+        },
+        {
+          "type": "worked_example",
+          "content": {
+            "problem": "Rationalise 12/√6.",
+            "finalAnswer": "2√6",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "instruction": "Multiply top and bottom by √6.",
+                "hint": "√6/√6 equals 1, so the value does not change.",
+                "explanation": "**12/√6 = (12 × √6)/(√6 × √6)**."
+              },
+              {
+                "stepNumber": 2,
+                "instruction": "Simplify the denominator.",
+                "hint": "√6 × √6 = 6.",
+                "explanation": "The bottom is **6**, so the fraction is **12√6/6**."
+              },
+              {
+                "stepNumber": 3,
+                "instruction": "Divide 12 by 6.",
+                "hint": "12 ÷ 6 = 2.",
+                "explanation": "**12√6/6 = 2√6**."
+              },
+              {
+                "stepNumber": 4,
+                "instruction": "Check to confirm by multiplying back.",
+                "hint": "Multiply 2√6 by √6.",
+                "explanation": "**2√6 × √6 = 2 × 6 = 12**, which recovers the original numerator."
+              }
+            ]
+          }
+        },
+        {
+          "type": "worked_example",
+          "content": {
+            "problem": "Rationalise 6/(√5 − √2).",
+            "finalAnswer": "2(√5 + √2)",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "instruction": "Write the conjugate of the denominator.",
+                "hint": "Flip the minus sign in √5 − √2.",
+                "explanation": "The conjugate is **√5 + √2**, because the middle terms cancel when the two are multiplied."
+              },
+              {
+                "stepNumber": 2,
+                "instruction": "Multiply top and bottom by the conjugate.",
+                "hint": "Multiplying by (√5 + √2)/(√5 + √2) is multiplying by 1.",
+                "explanation": "**6/(√5 − √2) = 6(√5 + √2)/((√5 − √2)(√5 + √2))**."
+              },
+              {
+                "stepNumber": 3,
+                "instruction": "Expand the denominator as a difference of two squares.",
+                "hint": "(√5)² = 5 and (√2)² = 2.",
+                "explanation": "**(√5)² − (√2)² = 5 − 2 = 3**, so the fraction is **6(√5 + √2)/3**."
+              },
+              {
+                "stepNumber": 4,
+                "instruction": "Divide 6 by 3.",
+                "hint": "6 ÷ 3 = 2.",
+                "explanation": "**6(√5 + √2)/3 = 2(√5 + √2)**."
+              },
+              {
+                "stepNumber": 5,
+                "instruction": "Check to confirm by multiplying back.",
+                "hint": "Multiply the answer by √5 − √2.",
+                "explanation": "**2(√5 + √2)(√5 − √2) = 2(5 − 2) = 2 × 3 = 6**, which recovers the original numerator."
               }
             ]
           }
@@ -450,120 +556,46 @@
             "question": "Simplify √75 + √27 − √12.",
             "hints": [
               "Find the largest perfect square inside 75, 27 and 12.",
-              "All three should simplify to multiples of √3.",
-              "Add and subtract the numbers in front of √3."
-            ]
-          }
-        },
-        {
-          "type": "worked_example",
-          "content": {
-            "problem": "Rationalise 6 / (√5 − √2).",
-            "finalAnswer": "2(√5 + √2)",
-            "steps": [
-              {
-                "stepNumber": 1,
-                "instruction": "Write the conjugate of the denominator.",
-                "hint": "Flip the minus sign in √5 − √2.",
-                "explanation": "The conjugate of √5 − √2 is √5 + √2, which will cancel the middle surd terms when multiplied."
-              },
-              {
-                "stepNumber": 2,
-                "instruction": "Multiply top and bottom by √5 + √2.",
-                "hint": "Multiplying by (√5 + √2)/(√5 + √2) equals multiplying by 1.",
-                "explanation": "The numerator becomes 6(√5 + √2) and the denominator becomes (√5 − √2)(√5 + √2)."
-              },
-              {
-                "stepNumber": 3,
-                "instruction": "Expand the denominator using (a − b)(a + b) = a² − b².",
-                "hint": "(√5)² = 5 and (√2)² = 2.",
-                "explanation": "(√5)² − (√2)² = 5 − 2 = 3, so the fraction is 6(√5 + √2) / 3."
-              },
-              {
-                "stepNumber": 4,
-                "instruction": "Divide 6 by 3 to simplify.",
-                "hint": "6 ÷ 3 = 2.",
-                "explanation": "Simplifying gives 2(√5 + √2)."
-              },
-              {
-                "stepNumber": 5,
-                "instruction": "Check to confirm by multiplying back.",
-                "hint": "Multiply 2(√5 + √2) by (√5 − √2).",
-                "explanation": "2(√5 + √2)(√5 − √2) = 2(5 − 2) = 2 × 3 = 6, which recovers the original numerator."
-              }
-            ]
-          }
-        },
-        {
-          "type": "worked_example",
-          "content": {
-            "problem": "Find the exact value of 1/(√3 + √2) + 1/(√3 − √2).",
-            "finalAnswer": "2√3",
-            "steps": [
-              {
-                "stepNumber": 1,
-                "instruction": "Rationalise the first fraction using its conjugate √3 − √2.",
-                "hint": "(√3 + √2)(√3 − √2) = 3 − 2 = 1.",
-                "explanation": "Multiplying top and bottom by √3 − √2 gives (√3 − √2) / (3 − 2) = √3 − √2."
-              },
-              {
-                "stepNumber": 2,
-                "instruction": "Rationalise the second fraction using its conjugate √3 + √2.",
-                "hint": "(√3 − √2)(√3 + √2) = 3 − 2 = 1.",
-                "explanation": "Multiplying top and bottom by √3 + √2 gives (√3 + √2) / (3 − 2) = √3 + √2."
-              },
-              {
-                "stepNumber": 3,
-                "instruction": "Add the two simplified expressions.",
-                "hint": "The −√2 and +√2 cancel out.",
-                "explanation": "(√3 − √2) + (√3 + √2) = √3 + √3 = 2√3."
-              },
-              {
-                "stepNumber": 4,
-                "instruction": "Check to confirm using a common denominator directly.",
-                "hint": "Add the two fractions with denominator (√3 + √2)(√3 − √2).",
-                "explanation": "The top is (√3 − √2) + (√3 + √2) = 2√3 and the bottom is 3 − 2 = 1, giving 2√3."
-              }
+              "75 = 25 × 3, 27 = 9 × 3 and 12 = 4 × 3, so every surd becomes a multiple of √3.",
+              "Once all three carry √3, add and subtract the numbers in front of it."
             ]
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: Why conjugates cancel roots and how to avoid expansion traps",
+            "heading": "Go deeper: Why the conjugate cancels every root",
             "paragraphs": [
-              "Many students memorise \"flip the middle sign\" for a conjugate without seeing why that single trick destroys every square root in the denominator.",
-              "Multiply any two-term sum by its difference: **(a + b)(a − b) = a{{sup:2}} − b{{sup:2}}** because the two middle cross-terms (**+ab** and **−ab**) have opposite signs and cancel to zero.",
-              "When **b** is a square root such as **√5**, squaring it gives **(√5){{sup:2}} = 5**, so both the cross-terms and the square root vanish together, leaving a clean whole number.",
-              "Watch the two biggest traps in JAMB surd questions: first, **(√a + √b){{sup:2}}** is **a + 2√(ab) + b**, never **a + b**, because you must keep the middle **2√(ab)** term when expanding brackets.",
-              "Second, when rationalising **4 / (√7 − √3)**, remember to multiply the numerator by **√7 + √3** as well, then simplify the fraction by dividing **4** by **7 − 3 = 4** before expanding unnecessarily.",
-              "Third, if a denominator contains three terms such as **1 + √2 + √3**, group two terms together as **(1 + √2) + √3** and rationalise in two stages rather than guessing a single-step multiplier.",
-              "Fourth, never cancel a single term out of a sum in a fraction: **(4 + 2√3) / 2** simplifies to **2 + √3** only because **2** divides **both** **4** and **2√3**."
+              "A conjugate pair multiplies to a difference of two squares, so every root disappears: **(√7 + √3)(√7 − √3) = 7 − 3 = 4**. That single cancellation is why rationalising works.",
+              "The identity is **(a + b)(a − b) = a{{sup:2}} − b{{sup:2}}**, and it works because the two cross terms, **+ab** and **−ab**, have opposite signs and cancel to zero. When **b** is a root such as **√5**, squaring gives **(√5){{sup:2}} = 5**, so the root vanishes as well. For example, **(3 + √2)(3 − √2) = 9 − 2 = 7**, a whole number made from two surd terms.",
+              "The same expansion warns you about the commonest error: **(√a + √b){{sup:2}} = a + 2√(ab) + b**, never **a + b**, because the middle term **2√(ab)** survives when the signs are the same. Squaring is not the same as taking a conjugate, and **√(4 + 9) = √13**, not **2 + 3 = 5**.",
+              "Two more traps are worth knowing. Never cancel a single term out of a sum: **(4 + 2√3) / 2 = 2 + √3** only because 2 divides both terms on top. When the numerator has a coefficient, multiply it as well: **4/(√7 − √3)** becomes **4(√7 + √3)/4 = √7 + √3**.",
+              "And when the bottom has three terms such as **1 + √2 + √3**, group two of them as **(1 + √2) + √3** and rationalise in two stages, because a three-term conjugate is not a single flip."
             ],
             "bullets": [
-              "Difference of two squares kills the middle root terms every time.",
-              "(√a + √b)² = a + 2√(ab) + b; never forget the 2√(ab) term.",
-              "Always simplify the denominator first so common factors cancel cleanly."
+              "Difference of two squares cancels the middle root terms every time.",
+              "(√a + √b)² keeps the middle 2√(ab); it is not a + b.",
+              "Divide every term on top by the bottom, never just one."
             ]
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Go deeper: Sanity-checking surds and solving JAMB surd equations",
+            "heading": "Go deeper: Comparing surds and equating their parts",
             "paragraphs": [
-              "Even without a calculator, memorising three quick estimates (**√2 ≈ 1.41**, **√3 ≈ 1.73**, **√5 ≈ 2.24**) gives you an instant lie detector in the exam hall.",
-              "Suppose you simplify **√75 − √12** and want to confirm **3√3**: rough estimation checks **√75** (between **8** and **9**, about **8.66**) minus **√12** (about **3.46**) equals **5.20**, and **3 × 1.73 = 5.19**, confirming your algebra in five seconds.",
-              "In surd equations like **(2 + √3)x + y = 7 + 3√3**, expand all brackets first, gather every term without **√3** on one side, and gather every **√3** term on the other side.",
-              "Because **√3** is irrational while **x** and **y** are rational, the rational part can never leak into the **√3** part, so equating coefficients gives two simple linear equations you can solve immediately.",
-              "If a question asks you to order **2√6**, **3√3**, and **5** from smallest to largest, square each one to compare **24**, **27**, and **25** directly without guessing decimals.",
-              "Finally, when a problem asks for the square root of a compound surd like **7 + 4√3**, set **√(7 + 4√3) = a + b√3**, square both sides to get **7 + 4√3 = (a{{sup:2}} + 3b{{sup:2}}) + 2ab√3**, and match **a{{sup:2}} + 3b{{sup:2}} = 7** with **2ab = 4**, giving **a = 2** and **b = 1** (**2 + √3**).",
-              "Checking by squaring **(2 + √3){{sup:2}} = 4 + 4√3 + 3 = 7 + 4√3** confirms the root immediately, and because a principal square root is always non-negative, pick the positive combination (**2 + √3**) whenever a minus sign appears in **√(7 − 4√3) = 2 − √3** since **2** is strictly larger than **√3** in numerical value and keeps the root positive."
+              "To compare surds without a calculator, square the outside number back under the root: **3√2 = √(9 × 2) = √18** and **2√5 = √(4 × 5) = √20**, so **2√5** is larger because **20 > 18**.",
+              "Approximations give a fast second opinion: **√2 ≈ 1.41**, **√3 ≈ 1.73** and **√5 ≈ 2.24**. So **3√2 ≈ 4.24** and **2√5 ≈ 4.47**, which agrees with the squared comparison.",
+              "The same squaring trick orders a mixed list. To order **2√6**, **3√3** and **5**, square each one: **24**, **27** and **25**, so the order is **2√6**, then **5**, then **3√3**. The approximations agree, because those values are about **4.90**, **5.20** and **5.00**.",
+              "Equality of surds uses a different idea: if **a + b√k = c + d√k**, where a, b, c and d are rational and √k is irrational, then **a = c** and **b = d**. The rational part can never leak into the surd part, so the two parts must match separately. For **p + q√3 = 7 − 2√3**, that gives **p = 7** and **q = −2**, with the minus sign kept.",
+              "A harder case: find **√(7 + 4√3)**. Suppose it equals **a + b√3**, square both sides, and match parts: **a{{sup:2}} + 3b{{sup:2}} = 7** and **2ab = 4**.",
+              "Try **a = 2** and **b = 1**: **4 + 3 = 7** and **2 × 2 × 1 = 4**, so **√(7 + 4√3) = 2 + √3**. Squaring confirms it: **(2 + √3){{sup:2}} = 4 + 4√3 + 3 = 7 + 4√3**.",
+              "Take the positive combination, because a square root is never negative, and **2 − √3** is also positive, since 2 > √3, which is why **√(7 − 4√3) = 2 − √3**."
             ],
             "bullets": [
-              "Use √2 ≈ 1.41, √3 ≈ 1.73, and √5 ≈ 2.24 as a quick sanity check.",
-              "To order mixed surds and whole numbers, square every term into a single root.",
-              "In rational-surd equations, separate rational terms from surd terms before equating."
+              "Square the outside number to compare surds under one root.",
+              "Order a mixed list by squaring every term into a single root.",
+              "Equate rational parts and surd coefficients separately, keeping signs."
             ]
           }
         }
@@ -1839,77 +1871,99 @@
       "slug": "number-bases",
       "topic": "number-bases-modular-arithmetic",
       "title": "Number Bases",
-      "objective": "Understand place value in bases other than ten and convert numbers between base ten and other bases, including fractional parts.",
-      "estimatedMinutes": 10,
+      "objective": "Read place value in any base and convert a number between bases, including a part after the point.",
+      "estimatedMinutes": 15,
       "blocks": [
         {
           "type": "text",
           "content": {
-            "heading": "What a base is",
+            "heading": "Number bases",
             "paragraphs": [
-              "You count on ten fingers, so base ten uses ten digits, from 0 to 9.",
-              "Put **12** counters on the table and count them the way you always do, so you get one full group of ten with 2 left over, and you write that as **12**.",
-              "Now group the same **12** counters in fives instead, and you get **2** full groups of five with **2** left over, which mathematicians write as **22{{sub:5}}**.",
-              "The little **5** tells you the group size.",
-              "If you group the same counters in fours, you get **3** full groups of four with none left over, so you write **30{{sub:4}}**.",
-              "The counters never changed, but the group size did, and that group size is called the **base**.",
-              "A **digit** is one written mark, and in base five the digits stop at **4** because 5 is already a full group.",
-              "Counting in base five goes **0, 1, 2, 3, 4, 10, 11, 12, 13, 14, 20**, so after 4 comes 10 and never 5."
+              "You count in groups, and the group size is the base. This lesson shows what a digit means in any base, and how to convert a number between bases, including a part after the point."
             ],
-            "bullets": [],
-            "takeaway": "A base is the size of the group you count in. Digits stop one short of the base.",
+            "bullets": []
+          }
+        },
+        {
+          "type": "text",
+          "content": {
+            "heading": "Place value in any base",
+            "paragraphs": [
+              "In base ten, **3 456** means 3 thousands, 4 hundreds, 5 tens and 6 units, and the columns are worth **1000, 100, 10 and 1**. Each column is ten times the one on its right.",
+              "Other bases work the same way with a different group size. In base five the columns are worth **25, 5 and 1**, which are the powers of five: **5{{sup:0}} = 1**, **5{{sup:1}} = 5** and **5{{sup:2}} = 25**.",
+              "142{{sub:5}} = 1 × 25 + 4 × 5 + 2 × 1",
+              "A digit can never reach the base, because five ones make one full group of five and move to the next column, so base five uses only **0, 1, 2, 3 and 4**."
+            ],
+            "bullets": [
+              "Base ten columns are worth 1000, 100, 10 and 1.",
+              "In base five the columns are worth 25, 5 and 1, the powers of five.",
+              "Digits stop one short of the base."
+            ],
+            "takeaway": "The base fixes the column worths, and every digit is smaller than the base.",
             "check": {
-              "question": "Which of these digits can appear in base five?",
+              "question": "What are the column worths, from the right, in base four?",
               "options": [
-                "4",
-                "5",
-                "6",
-                "9"
+                "1, 4, 16",
+                "1, 4, 8",
+                "4, 4, 4",
+                "1, 10, 100"
               ],
               "answer": 0,
-              "why": "Base five uses 0, 1, 2, 3 and 4. A 5 would already be one full group of five.",
+              "why": "The columns are the powers of four: 4⁰ = 1, 4¹ = 4 and 4² = 16.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "List the digits of base five",
-                  "explanation": "Digits stop one short of the group size.",
+                  "title": "Start at the right",
+                  "explanation": "The first column is always worth 1, because 4⁰ = 1.",
                   "workings": [
-                    "0, 1, 2, 3, 4"
+                    "4^0 = 1"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Test each option",
-                  "explanation": "Only 4 is in that list.",
+                  "title": "Multiply by the base at each step left",
+                  "explanation": "Each column is four times the one on its right.",
                   "workings": [
-                    "4 is allowed; 5, 6 and 9 are not"
+                    "4^1 = 4",
+                    "4^2 = 16"
+                  ]
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Write them in order",
+                  "explanation": "From the right, the worths are 1, 4 and 16.",
+                  "workings": [
+                    "1, 4, 16"
                   ]
                 }
               ],
-              "summaryVerdict": "Base five uses the digits 0, 1, 2, 3 and 4, so 4 is allowed and 5 is already the next full group.",
-              "takeawayRule": "A digit is always smaller than the base."
+              "summaryVerdict": "The column worths in base four are the powers of four: 1, 4 and 16.",
+              "takeawayRule": "Every column is the base times the column on its right."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Reading a number written in another base",
+            "heading": "Converting to base ten",
             "paragraphs": [
-              "Take **43{{sub:5}}**, and find what each column is worth before multiplying.",
-              "Starting from the right, the first column is worth **5{{sup:0}} = 1**, the next column to the left is worth **5{{sup:1}} = 5**, and one more to the left would be worth **5{{sup:2}} = 5 × 5 = 25**.",
-              "Write each digit over its column so **4** sits in the column worth **5** and **3** sits in the column worth **1**.",
-              "Now multiply each digit by its column worth, one at a time.",
+              "To convert a number from any base to base ten, multiply each digit by its column worth and add the results. For **43{{sub:5}}**, the 4 sits in the column worth 5 and the 3 sits in the column worth 1.",
               "4 × 5 = 20",
               "3 × 1 = 3",
-              "Then add the two products together.",
               "20 + 3 = 23",
-              "So **43{{sub:5}}** equals **23** in base ten."
+              "So **43{{sub:5}} = 23** in base ten. The same rule works for a part after the point. In base five, the first place after the point is worth **1/5** and the next is **1/25**, because each step right divides by the base.",
+              "12.4{{sub:5}} = 1 × 5 + 2 × 1 + 4 × 1/5",
+              "= 5 + 2 + 0.8",
+              "= 7.8",
+              "So **12.4{{sub:5}} = 7.8** in base ten."
             ],
-            "bullets": [],
-            "takeaway": "Find each place value, multiply each digit by its worth, then add.",
+            "bullets": [
+              "Multiply each digit by its column worth, then add.",
+              "After the point, the column worths are fractions: 1/5, then 1/25 in base five."
+            ],
+            "takeaway": "Open the number out into column worths, multiply, and add.",
             "check": {
-              "question": "What is **21{{sub:4}}** in base ten?",
+              "question": "What is 21{{sub:4}} in base ten?",
               "options": [
                 "9",
                 "8",
@@ -1917,65 +1971,64 @@
                 "6"
               ],
               "answer": 0,
-              "why": "The place values in base four are 4 and 1. 2 × 4 = 8, 1 × 1 = 1, and 8 + 1 = 9.",
+              "why": "The columns in base four are worth 4 and 1, and 2 × 4 + 1 × 1 = 9.",
               "steps": [
                 {
                   "stepNumber": 1,
-                  "title": "Write the place values",
-                  "explanation": "From the right, the place values are 1 and then 4.",
+                  "title": "Write the column worths",
+                  "explanation": "From the right, the columns are worth 1 and 4.",
                   "workings": [
-                    "worths: 4 and 1"
+                    "4 and 1"
                   ]
                 },
                 {
                   "stepNumber": 2,
-                  "title": "Multiply the left digit",
-                  "explanation": "The 2 sits in the column worth 4.",
+                  "title": "Multiply each digit by its column worth",
+                  "explanation": "The 2 sits over the 4, and the 1 sits over the 1.",
                   "workings": [
-                    "2 × 4 = 8"
-                  ]
-                },
-                {
-                  "stepNumber": 3,
-                  "title": "Multiply the right digit",
-                  "explanation": "The 1 sits in the column worth 1.",
-                  "workings": [
+                    "2 × 4 = 8",
                     "1 × 1 = 1"
                   ]
                 },
                 {
-                  "stepNumber": 4,
-                  "title": "Add the two answers",
+                  "stepNumber": 3,
+                  "title": "Add the answers",
                   "explanation": "Add the column values together.",
                   "workings": [
                     "8 + 1 = 9"
                   ]
                 }
               ],
-              "summaryVerdict": "In base four the places are worth 4 and 1, so 21 in base four is 2 × 4 + 1 × 1 = 9 in base ten.",
-              "takeawayRule": "Expand each digit by its place value, then add."
+              "summaryVerdict": "In base four the columns are worth 4 and 1, so 21 in base four is 2 × 4 + 1 × 1 = 9.",
+              "takeawayRule": "Multiply each digit by its column worth, then add."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Writing a base-ten number in another base",
+            "heading": "Converting from base ten to another base",
             "paragraphs": [
-              "To go the other way, you divide again and again by the new base and write down each remainder.",
-              "Take **23** and write it in base five, so first divide 23 by 5.",
-              "23 ÷ 5 = 4 remainder 3",
-              "Now divide that **4** by 5 and keep its remainder as well.",
-              "4 ÷ 5 = 0 remainder 4",
-              "The answer 0 means the division is finished.",
-              "Read the remainders from the last one back to the first, so you get **4**, then **3**.",
-              "So **23** in base ten is **43{{sub:5}}**.",
-              "You can check this by reading 43{{sub:5}} the way you learned in the last card, because 4 × 5 + 3 × 1 = 23."
+              "To write a base-ten number in another base, divide by the new base repeatedly, keeping each remainder, until the answer is 0. Then read the remainders from the bottom row upward.",
+              "For 25 in base five:",
+              "25 ÷ 5 = 5 remainder 0",
+              "5 ÷ 5 = 1 remainder 0",
+              "1 ÷ 5 = 0 remainder 1",
+              "Read from the bottom row upward: **1, 0, 0**, so **25 = 100{{sub:5}}**. The last remainder is the first digit.",
+              "For a part after the point, multiply by the base instead, keeping only the fractional part:",
+              "0.625 × 2 = 1.25",
+              "0.25 × 2 = 0.5",
+              "0.5 × 2 = 1.0",
+              "The whole parts in order, **1, 0, 1**, give **0.101** in base two."
             ],
-            "bullets": [],
-            "takeaway": "Divide by the new base until the answer is 0. Read the remainders from last to first.",
+            "bullets": [
+              "Whole part: divide by the base and read the remainders from the bottom row upward.",
+              "Fraction part: multiply by the base, then read the whole parts from the top downward.",
+              "Check by converting the answer back."
+            ],
+            "takeaway": "Divide for the whole part, multiply for the fraction, and read in the right order.",
             "check": {
-              "question": "What is **13** in base two?",
+              "question": "What is 13 in base two?",
               "options": [
                 "1101",
                 "1011",
@@ -1983,7 +2036,7 @@
                 "1111"
               ],
               "answer": 0,
-              "why": "13 ÷ 2 = 6 r 1; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. Read up: 1101.",
+              "why": "13 ÷ 2 = 6 r 1; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1. From the bottom row upward: 1101.",
               "steps": [
                 {
                   "stepNumber": 1,
@@ -2019,47 +2072,55 @@
                 },
                 {
                   "stepNumber": 5,
-                  "title": "Read the remainders upward",
+                  "title": "Read from the bottom row upward",
                   "explanation": "The last remainder is the first digit.",
                   "workings": [
                     "1101 in base two"
                   ]
                 }
               ],
-              "summaryVerdict": "Dividing 13 by 2 repeatedly gives remainders 1, 0, 1, 1, which read upward as 1101 in base two.",
-              "takeawayRule": "Divide by the base, keep the remainders, read them from the bottom up."
+              "summaryVerdict": "Dividing 13 by 2 repeatedly gives remainders 1, 0, 1, 1, which from the bottom row upward read 1101 in base two.",
+              "takeawayRule": "Divide by the base, keep the remainders, and read them from the bottom row upward."
             }
+          }
+        },
+        {
+          "type": "callout",
+          "content": {
+            "title": "Exam tip",
+            "tone": "tip",
+            "body": "Digits equal to or bigger than the base cannot appear, so they reject an answer at once. Between two bases that are not base ten, convert to base ten first."
           }
         },
         {
           "type": "worked_example",
           "content": {
-            "problem": "Convert 21 (base 4) to base 10.",
-            "finalAnswer": "21{{sub:4}} = 9{{sub:10}}",
+            "problem": "Convert 21{{sub:4}} to base ten.",
+            "finalAnswer": "21{{sub:4}} = 9",
             "steps": [
               {
                 "stepNumber": 1,
-                "instruction": "Find the worth of each place in base four.",
+                "instruction": "Find the worth of each column.",
                 "hint": "Count places from the right, starting at 0.",
-                "explanation": "The right digit sits in the column worth 1 (4{{sup:0}} = 1), and the next digit sits in the column worth 4 (4{{sup:1}} = 4)."
+                "explanation": "The right digit sits in the column worth **1** (4{{sup:0}} = 1), and the next digit sits in the column worth **4** (4{{sup:1}} = 4)."
               },
               {
                 "stepNumber": 2,
-                "instruction": "Multiply each digit by its place value.",
-                "hint": "The 2 is in the column worth 4, and the 1 is in the column worth 1.",
-                "explanation": "Multiply before adding: 2 × 4 = 8 and 1 × 1 = 1."
+                "instruction": "Multiply each digit by its column worth.",
+                "hint": "The 2 is over the 4, and the 1 is over the 1.",
+                "explanation": "Multiply before adding: **2 × 4 = 8** and **1 × 1 = 1**."
               },
               {
                 "stepNumber": 3,
                 "instruction": "Add the two answers.",
                 "hint": "8 + 1.",
-                "explanation": "Adding the column values gives 8 + 1 = 9."
+                "explanation": "**8 + 1 = 9**, so 21 in base four is 9 in base ten."
               },
               {
                 "stepNumber": 4,
                 "instruction": "Check to confirm by converting back.",
-                "hint": "Divide 9 by 4 and read the remainders upward.",
-                "explanation": "9 ÷ 4 = 2 r 1 and 2 ÷ 4 = 0 r 2, which reads 21 in base four, so the answer is right."
+                "hint": "Divide 9 by 4 and read the remainders from the bottom row upward.",
+                "explanation": "**9 ÷ 4 = 2 remainder 1** and **2 ÷ 4 = 0 remainder 2**, which reads 21 in base four, so the answer is right."
               }
             ]
           }
@@ -2073,32 +2134,32 @@
               {
                 "stepNumber": 1,
                 "instruction": "Divide 25 by the new base, 5.",
-                "hint": "25 ÷ 5.",
-                "explanation": "Each division makes one full group of five, and the leftover is the next digit."
+                "hint": "Each division makes one full group of five.",
+                "explanation": "**25 ÷ 5 = 5 remainder 0**, so the first remainder is 0."
               },
               {
                 "stepNumber": 2,
-                "instruction": "Keep the remainder and divide the answer again.",
-                "hint": "25 ÷ 5 = 5 remainder 0, then 5 ÷ 5.",
-                "explanation": "We divide the answer from the last row until it is too small to make another group of five."
+                "instruction": "Divide the answer 5 by 5.",
+                "hint": "Carry the 5 down.",
+                "explanation": "**5 ÷ 5 = 1 remainder 0**, so the next remainder is 0."
               },
               {
                 "stepNumber": 3,
-                "instruction": "Continue until the answer is 0.",
-                "hint": "5 ÷ 5 = 1 remainder 0, then 1 ÷ 5 = 0 remainder 1.",
-                "explanation": "One counter cannot make a full group of five, so the answer is 0 and the whole 1 is remainder."
+                "instruction": "Divide 1 by 5.",
+                "hint": "1 is too small to make a group of five.",
+                "explanation": "**1 ÷ 5 = 0 remainder 1**, so the answer is 0 and the whole 1 is the last remainder."
               },
               {
                 "stepNumber": 4,
                 "instruction": "Read the remainders from the bottom row upward.",
                 "hint": "The last remainder is the first digit.",
-                "explanation": "Reading upward gives 1, 0, 0, so 25 in base ten is 100 in base five."
+                "explanation": "The remainders from the bottom row upward are **1, 0, 0**, so **25 = 100{{sub:5}}**."
               },
               {
                 "stepNumber": 5,
-                "instruction": "Check to confirm by expanding back.",
+                "instruction": "Check to confirm by converting back.",
                 "hint": "1 × 25 + 0 × 5 + 0 × 1.",
-                "explanation": "The expansion is 25, which is the number we started with."
+                "explanation": "That is **25**, which is the number we started with, so the answer is right."
               }
             ]
           }
@@ -2106,38 +2167,38 @@
         {
           "type": "worked_example",
           "content": {
-            "problem": "Convert 0.625 in base ten into a binary (base-two) fraction.",
+            "problem": "Convert 0.625 in base ten into a base-two fraction.",
             "finalAnswer": "0.625{{sub:10}} = 0.101{{sub:2}}",
             "steps": [
               {
                 "stepNumber": 1,
                 "instruction": "Multiply the fraction by the new base, 2.",
                 "hint": "0.625 × 2.",
-                "explanation": "Each multiplication produces the next digit after the point, so we keep the whole part and carry the rest."
+                "explanation": "**0.625 × 2 = 1.25**. The whole part, 1, is the first digit after the point, and the rest, 0.25, is multiplied again."
               },
               {
                 "stepNumber": 2,
-                "instruction": "Keep the whole part and multiply what is left again.",
-                "hint": "0.625 × 2 = 1.25, keep 1, left 0.25. Then 0.25 × 2.",
-                "explanation": "We only multiply the fractional part each time, because the whole part is already written."
+                "instruction": "Keep the whole part and multiply what is left.",
+                "hint": "0.25 × 2.",
+                "explanation": "**0.25 × 2 = 0.5**, so the next digit is **0**, and 0.5 is left."
               },
               {
                 "stepNumber": 3,
                 "instruction": "Repeat until nothing is left.",
-                "hint": "0.25 × 2 = 0.5 keep 0; 0.5 × 2 = 1.0 keep 1.",
-                "explanation": "Nothing remains after the third multiplication, so the chain ends."
+                "hint": "0.5 × 2 = 1.0.",
+                "explanation": "**0.5 × 2 = 1.0**, so the last digit is **1** and nothing remains."
               },
               {
                 "stepNumber": 4,
                 "instruction": "Read the whole parts in order.",
                 "hint": "The digits are 1, 0, 1.",
-                "explanation": "Writing them in order after the point gives 0.101 in base two."
+                "explanation": "Writing them in order after the point gives **0.101** in base two."
               },
               {
                 "stepNumber": 5,
-                "instruction": "Check to confirm by expanding.",
+                "instruction": "Check to confirm by converting back.",
                 "hint": "The places after the point are worth 1/2, 1/4 and 1/8.",
-                "explanation": "1/2 + 0/4 + 1/8 = 0.5 + 0 + 0.125 = 0.625, which is where we started."
+                "explanation": "**1 × 1/2 + 0 × 1/4 + 1 × 1/8 = 0.5 + 0 + 0.125 = 0.625**, which is where we started."
               }
             ]
           }
@@ -2145,20 +2206,20 @@
         {
           "type": "worked_example",
           "content": {
-            "problem": "Convert 132 in base four to base five.",
+            "problem": "Convert 132{{sub:4}} to base five.",
             "finalAnswer": "132{{sub:4}} = 110{{sub:5}}",
             "steps": [
               {
                 "stepNumber": 1,
-                "instruction": "Test the digits, then write the place values in base four.",
+                "instruction": "Check the digits, then write the column worths in base four.",
                 "hint": "Digits stop one short of the base.",
-                "explanation": "Every digit must be smaller than 4, so 1, 3 and 2 are valid, and the places from the right are worth 1, 4 and 16."
+                "explanation": "Every digit is smaller than 4, so 1, 3 and 2 are allowed, and the columns from the right are worth **1, 4 and 16**."
               },
               {
                 "stepNumber": 2,
-                "instruction": "Multiply each digit by its place value and add.",
+                "instruction": "Multiply each digit by its column worth and add.",
                 "hint": "2 × 1 = 2; 3 × 4 = 12; 1 × 16 = 16.",
-                "explanation": "The total in base ten is 2 + 12 + 16 = 30."
+                "explanation": "**2 + 12 + 16 = 30**, so 132 in base four is 30 in base ten."
               },
               {
                 "stepNumber": 3,
@@ -2170,14 +2231,25 @@
                 "stepNumber": 4,
                 "instruction": "Read the remainders from the bottom row upward.",
                 "hint": "The last remainder is the first digit.",
-                "explanation": "Reading upward gives 1, 1, 0, so 132 in base four is 110 in base five."
+                "explanation": "Reading from the bottom row upward gives **1, 1, 0**, so **132{{sub:4}} = 110{{sub:5}}**."
               },
               {
                 "stepNumber": 5,
                 "instruction": "Check to confirm by converting back.",
-                "hint": "Expand 110 in base five: 1 × 25 + 1 × 5 + 0.",
-                "explanation": "That is 30, and the first route also gave 30, so both routes agree."
+                "hint": "1 × 25 + 1 × 5 + 0 × 1.",
+                "explanation": "That is **30**, and the first route also gave 30, so both routes agree."
               }
+            ]
+          }
+        },
+        {
+          "type": "guided_question",
+          "content": {
+            "question": "Convert 24{{sub:6}} to base four. Show the value in base ten first, then the division.",
+            "hints": [
+              "In base six the columns are worth 6 and 1.",
+              "Find the base-ten value first: 2 × 6 + 4 × 1.",
+              "Divide that value by 4 and read the remainders from the bottom row upward."
             ]
           }
         },
@@ -2187,22 +2259,18 @@
             "heading": "Go deeper: Why base ten is a habit, not a law",
             "paragraphs": [
               "Base ten is a habit rather than a mathematical law, because humans happen to have ten fingers.",
-              "The underlying quantity never changes when you switch bases; only the column worths change.",
-              "In base two, each column doubles as you move left, whereas base ten multiplies by ten:",
-              "10{{sub:2}} = 2,  100{{sub:2}} = 4,  1000{{sub:2}} = 8",
-              "That means **34{{sub:5}}** is not thirty-four; it is three 5s and four 1s.",
+              "The quantity never changes when you switch bases; only the column worths change. In base two each column doubles as you move left, while base ten multiplies by ten:",
+              "10{{sub:2}} = 2, 100{{sub:2}} = 4, 1000{{sub:2}} = 8",
+              "So **34{{sub:5}}** is not thirty-four; it is three 5s and four 1s.",
               "(3 × 5) + (4 × 1) = 19",
-              "In the same way, **101{{sub:2}}** is five in base ten rather than one hundred and one, because its columns are worth **4**, **2**, and **1**.",
-              "101{{sub:2}} = 4 + 0 + 1 = 5",
-              "A label reading **200{{sub:5}}** is not two hundred either; it is two 25s, which equals **50** in base ten.",
+              "In the same way, **101{{sub:2}}** is five in base ten rather than one hundred and one, because its columns are worth **4, 2 and 1**. A label reading **200{{sub:5}}** is not two hundred either; it is two 25s.",
               "200{{sub:5}} = 2 × 25 = 50",
-              "Examiners test that gap constantly, so always read the little base subscript first before interpreting any digits.",
-              "The same column rule works to the right of the point for fractional parts: in base two, the first spot after the point is worth **1/2**, the second is **1/4**, and the third is **1/8**, because each step to the right divides by the base instead of multiplying."
+              "Some bases come from the world rather than the body: base seven matches the days of the week, and base sixty survives in minutes and seconds. A number written without a subscript is assumed to be base ten, and examiners test that gap constantly, so read the base subscript first before interpreting any digits."
             ],
             "bullets": [
-              "Base ten is a habit from ten fingers",
-              "The same digits mean different quantities in different bases",
-              "Read the little base number first"
+              "Base ten is a habit from ten fingers.",
+              "The same digits mean different quantities in different bases.",
+              "Read the base subscript first."
             ]
           }
         },
@@ -2211,18 +2279,16 @@
           "content": {
             "heading": "Go deeper: The trap in a base question",
             "paragraphs": [
-              "The first exam trap is a digit that the base does not allow: base five never uses **5** or higher, so any option containing **5** can be crossed out immediately.",
+              "The first exam trap is a digit the base does not allow: base five never uses **5** or higher, so any option containing 5 can be crossed out at once.",
               "The second trap is a base-ten answer dressed up as another base, such as adding **33{{sub:5}} + 24{{sub:5}}**.",
               "33{{sub:5}} + 24{{sub:5}} = 112{{sub:5}}",
-              "In base ten, **18 + 14 = 32**, and **112{{sub:5}} = 25 + 5 + 2 = 32**, so both sides match.",
-              "If you carelessly add the digits in base ten (**3 + 4 = 7** and **3 + 2 = 5**) you get **57**, which is both illegal in base five and wrong in value.",
-              "Reading the base subscript before touching the digits keeps you out of both traps.",
-              "Another common JAMB question gives an unknown base **x**, such as **23{{sub:x}} = 17{{sub:10}}**: expand the left side using column worths **x** and **1** to write **2x + 3 = 17**, subtract **3** to get **2x = 14**, and divide by **2** to find **x = 7** (always checking that every digit in **23** is smaller than **7**)."
+              "In base ten, **18 + 14 = 32**, and **112{{sub:5}} = 25 + 5 + 2 = 32**, so both sides match. If you carelessly add the digits in base ten (**3 + 4 = 7** and **3 + 2 = 5**), you get **57**, which is both illegal in base five and wrong in value.",
+              "Another common JAMB question gives an unknown base **x**, such as **23{{sub:x}} = 17{{sub:10}}**. Open the left side out with column worths **x** and **1** to write **2x + 3 = 17**, subtract 3 to get **2x = 14**, and divide by 2 to find **x = 7**. Always check that every digit in 23 is smaller than 7, and the digit test also catches an impossible answer after a long multiplication."
             ],
             "bullets": [
-              "Test the digits first",
-              "Answer in the base the paper asked for",
-              "Easy conversions first, then the hard ones"
+              "Test the digits first.",
+              "Answer in the base the paper asked for.",
+              "For an unknown base, write the column worths as x and 1, then solve."
             ]
           }
         },
@@ -2232,74 +2298,62 @@
             "heading": "Go deeper: Base two and the computer",
             "paragraphs": [
               "A simple electrical switch has only two states, OFF (**0**) or ON (**1**), which is why computers store every number in **base two** (binary).",
-              "Line up four switches from right to left so each position doubles in worth: **1, 2, 4, and 8**.",
-              "In binary, **0001** is one, **0010** is two, **0011** is three, **0100** is four, and **0101** is five.",
-              "Counting from one to eight in base two looks like this:",
+              "Line up four switches from right to left so each position doubles in worth: **1, 2, 4 and 8**. In binary, **0001** is one, **0010** is two, **0011** is three, **0100** is four and **0101** is five. Counting from one to eight looks like this:",
               "1, 10, 11, 100, 101, 110, 111, 1000",
-              "So **1011{{sub:2}}** means **8** ON, **4** OFF, **2** ON, and **1** ON.",
+              "So **1011{{sub:2}}** means 8 ON, 4 OFF, 2 ON and 1 ON.",
               "1011{{sub:2}} = 8 + 0 + 2 + 1 = 11",
-              "Eight binary digits (**bits**) form one **byte**, which holds **256** patterns from **0** up to **255**.",
+              "Eight binary digits, called **bits**, form one **byte**, which holds **256** patterns from 0 up to 255.",
               "11111111{{sub:2}} = 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255",
-              "Engineers also group three binary digits at a time into **base eight** (octal) or four at a time into **base sixteen** (hex) so long strings of **0**s and **1**s stay readable."
+              "Engineers also group three binary digits at a time into **base eight** (octal) or four at a time into **base sixteen** (hex), so long strings of 0s and 1s stay readable. A byte can hold one letter of text or one small colour value."
             ],
             "bullets": [
-              "A bit is one switch, off or on",
-              "Eight bits make one byte"
-            ]
-          }
-        },
-        {
-          "type": "callout",
-          "content": {
-            "title": "Exam tip",
-            "tone": "tip",
-            "body": "Digits equal to or bigger than the base cannot appear, so they reject an answer at once. Between two bases that are not base ten, go through base ten."
-          }
-        },
-        {
-          "type": "guided_question",
-          "content": {
-            "question": "Convert 24 in base six to base four. Show the value in base ten first, then the division.",
-            "hints": [
-              "Find the column worths in base six first (1 and 6).",
-              "Multiply each digit by its column worth and add to get base ten, then divide repeatedly by 4.",
-              "Read the remainders from the bottom row upward."
+              "A bit is one switch, off or on.",
+              "Eight bits make one byte."
             ]
           }
         }
-      ],
-      "summary": "You count in groups of ten because you have ten fingers. A base is the size of the group you count in. A digit is one written mark, and base ten uses 0 to 9."
+      ]
     },
     {
       "slug": "number-bases-arithmetic",
       "topic": "number-bases-arithmetic",
       "title": "Operations in Number Bases",
-      "objective": "Add, subtract, multiply and divide numbers written in a different base, and check answers by going through base ten.",
-      "estimatedMinutes": 10,
+      "objective": "Add, subtract, multiply and divide numbers written in a base other than ten, and check answers through base ten.",
+      "estimatedMinutes": 15,
       "blocks": [
+        {
+          "type": "text",
+          "content": {
+            "heading": "Operations in number bases",
+            "paragraphs": [
+              "In any base, you carry or borrow a full group of that base, not ten. This lesson adds, subtracts, multiplies and divides in bases from two to ten, and checks each answer through base ten."
+            ],
+            "bullets": []
+          }
+        },
         {
           "type": "text",
           "content": {
             "heading": "Adding and subtracting in another base",
             "paragraphs": [
-              "Adding in base b runs the same as in base ten, except the carry starts at b. We write **b** for \"any base\". A **digit** is one of the symbols 0, 1, 2 up to the base minus one.",
-              "In base five, 3 + 4 rolls over: write 2, carry 1.",
-              "3 + 4 = 12{{sub:5}}",
-              "A full sum, one column at a time. The ones column first:",
-              "3 + 4 = 12{{sub:5}}",
-              "Write **2**. Carry **1**.",
-              "Column worth five:",
+              "Addition in another base works column by column like base ten, except a carry happens at the base: in base five, **3 + 4 = 7 = 12{{sub:5}}**, so write **2** and carry **1**.",
+              "Here is **33{{sub:5}} + 24{{sub:5}}**, one column at a time. Ones column:",
+              "3 + 4 = 7 = 12{{sub:5}}",
+              "Write 2 and carry 1. The column worth five gives:",
               "3 + 2 + 1 = 6 = 11{{sub:5}}",
-              "Write **1**. Carry **1**.",
+              "Write 1 and carry 1. The last carry starts a new column:",
               "33{{sub:5}} + 24{{sub:5}} = 112{{sub:5}}",
-              "The **carry** is the part you hold over to the next place. To subtract, you **borrow**: when a column does not have enough, you take one bundle from the next place, which is worth the base.",
-              "31{{sub:4}} − 12{{sub:4}}: the 1 borrows a four and becomes 5.",
+              "To subtract, borrow instead: when a column is too small, take one bundle from the next column, worth the base. In **31{{sub:4}} − 12{{sub:4}}**, the 1 borrows a four and becomes 5, so **5 − 2 = 3** and **2 − 1 = 1**:",
               "31{{sub:4}} − 12{{sub:4}} = 13{{sub:4}}"
             ],
-            "bullets": [],
+            "bullets": [
+              "Carry when a column reaches the base, not ten.",
+              "A borrow from the next column is worth the base.",
+              "Check by converting both numbers to base ten."
+            ],
             "takeaway": "Carry and borrow at the base, not at ten.",
             "check": {
-              "question": "31{{sub:4}} − 12{{sub:4}} = ?",
+              "question": "What is 31{{sub:4}} − 12{{sub:4}}?",
               "options": [
                 "13{{sub:4}}",
                 "11{{sub:4}}",
@@ -2307,33 +2361,44 @@
                 "22{{sub:4}}"
               ],
               "answer": 0,
-              "why": "The 1 borrows a four and becomes 5. Ones: 5 − 2 = 3. Fours: 2 − 1 = 1. So 13 in base four.",
+              "why": "The 1 borrows a four and becomes 5, so 5 − 2 = 3 in the ones column and 2 − 1 = 1 in the column worth four.",
               "steps": [
                 {
-                  "operation": "Borrow a four into the ones",
-                  "reason": "One place up is worth four in base four.",
-                  "result": "The 1 becomes 5, the 3 becomes 2",
-                  "predictPrompt": "In base four, what is the next place value?"
+                  "stepNumber": 1,
+                  "title": "Borrow a four into the ones",
+                  "explanation": "One place up is worth four in base four, so the 1 becomes 5 and the 3 becomes 2.",
+                  "workings": [
+                    "31{{sub:4}} = 2 fours + 5 ones"
+                  ]
                 },
                 {
-                  "operation": "Subtract the ones",
-                  "reason": "Now subtract: 5 − 2.",
-                  "result": "5 − 2 = 3",
-                  "predictPrompt": "What is 5 minus 2?"
+                  "stepNumber": 2,
+                  "title": "Subtract the ones",
+                  "explanation": "Now subtract: 5 − 2.",
+                  "workings": [
+                    "5 − 2 = 3"
+                  ]
                 },
                 {
-                  "operation": "Subtract the fours",
-                  "reason": "Two fours left, take away one.",
-                  "result": "2 − 1 = 1",
-                  "predictPrompt": "What is 2 minus 1?"
+                  "stepNumber": 3,
+                  "title": "Subtract the fours",
+                  "explanation": "Two fours are left, and you take away one.",
+                  "workings": [
+                    "2 − 1 = 1"
+                  ]
                 },
                 {
-                  "operation": "Check to confirm in base ten",
-                  "reason": "13 in base four is 1 × 4 + 3 = 7, and 31 in base four is 13; 13 − 6 = 7.",
-                  "result": "13{{sub:4}} both ways",
-                  "predictPrompt": "Does base ten agree?"
+                  "stepNumber": 4,
+                  "title": "Check to confirm in base ten",
+                  "explanation": "31 in base four is 13 and 12 is 6, and 13 − 6 = 7, which is 13 in base four.",
+                  "workings": [
+                    "13 − 6 = 7",
+                    "13{{sub:4}} = 1 × 4 + 3 = 7"
+                  ]
                 }
-              ]
+              ],
+              "summaryVerdict": "Borrowing a four makes the ones 5 − 2 = 3, and the fours 2 − 1 = 1, so the answer is 13 in base four.",
+              "takeawayRule": "In a borrow, one from the next column is worth the base, not ten."
             }
           }
         },
@@ -2342,19 +2407,20 @@
           "content": {
             "heading": "Multiplying in another base",
             "paragraphs": [
-              "Multiplication in another base is base-ten multiplication with a different carry.",
-              "In base five, single-digit multiplication tops out at 4 × 4.",
-              "In base eight the table stops at 7 × 7 = 49, and 49 is 61{{sub:8}}.",
-              "Here is 4 × 4. Sixteen is three 5s and one left over:",
-              "4 × 4 = 16 = 31{{sub:5}}",
-              "Long multiplication is the same as in base ten. Stage one, the ones digit 4:",
-              "4 × 23{{sub:5}} = 202{{sub:5}}",
-              "The **1** shifts one place left:",
-              "23{{sub:5}} × 10{{sub:5}} = 230{{sub:5}}",
-              "Add the two rows in base five:",
-              "202{{sub:5}} + 230{{sub:5}} = 432{{sub:5}}"
+              "Multiplication in another base is base-ten multiplication with a different carry. Multiply each digit, write what fits in the base, and carry the rest.",
+              "For **23{{sub:5}} × 4**, the ones column gives:",
+              "4 × 3 = 12 = 22{{sub:5}}",
+              "So write 2 and carry 2. The column worth five gives:",
+              "4 × 2 + 2 = 10 = 20{{sub:5}}",
+              "So write 0 and carry 2, and the final carry lands in the next column:",
+              "23{{sub:5}} × 4 = 202{{sub:5}}",
+              "For a two-digit multiplier, multiply by the ones digit, then by the next digit shifted one place left, and add the rows in the base."
             ],
-            "bullets": [],
+            "bullets": [
+              "Carry at the base when a product is too big for one digit.",
+              "A multiplier in the next column shifts the row one place left.",
+              "Add the rows in the base, not in base ten."
+            ],
             "takeaway": "Multiply digit by digit, carry at the base, then add the rows.",
             "check": {
               "question": "In base five, 4 × 23{{sub:5}} = ?",
@@ -2365,74 +2431,104 @@
                 "203{{sub:5}}"
               ],
               "answer": 0,
-              "why": "4 × 3 = 12 in base ten: write 2, carry 2. 4 × 2 + 2 = 10 in base ten = 20 in base five. So 202{{sub:5}}.",
+              "why": "4 × 3 = 12 = 22₅, so write 2 and carry 2; 4 × 2 + 2 = 10 = 20₅. So 202₅.",
               "steps": [
                 {
-                  "operation": "Ones column",
-                  "reason": "4 × 3 = 12 in base ten = 22 in base five: write 2, carry 2.",
-                  "result": "Ones digit 2, carry 2",
-                  "predictPrompt": "What is 4 times 3 in base five?"
+                  "stepNumber": 1,
+                  "title": "Multiply the ones digit",
+                  "explanation": "4 × 3 = 12 in base ten, which is 22 in base five: write 2 and carry 2.",
+                  "workings": [
+                    "4 × 3 = 12 = 22{{sub:5}}"
+                  ]
                 },
                 {
-                  "operation": "Column worth five",
-                  "reason": "4 × 2 + 2 = 10 in base ten = 20 in base five.",
-                  "result": "20 in base five, write 0 carry 2",
-                  "predictPrompt": "What is 4 times 2 plus the carry?"
+                  "stepNumber": 2,
+                  "title": "Multiply the column worth five",
+                  "explanation": "4 × 2 + 2 = 10 in base ten, which is 20 in base five: write 0 and carry 2.",
+                  "workings": [
+                    "4 × 2 + 2 = 10 = 20{{sub:5}}"
+                  ]
                 },
                 {
-                  "operation": "Write the final carry",
-                  "reason": "The last carry becomes the next place to the left.",
-                  "result": "202{{sub:5}}",
-                  "predictPrompt": "Where does the final carry land?"
+                  "stepNumber": 3,
+                  "title": "Write the final carry",
+                  "explanation": "The last carry becomes the next place on the left.",
+                  "workings": [
+                    "202{{sub:5}}"
+                  ]
                 }
-              ]
+              ],
+              "summaryVerdict": "The ones give 22 in base five (write 2, carry 2), and the next column gives 20 (write 0, carry 2), so the answer is 202 in base five.",
+              "takeawayRule": "Every carry is a whole group of the base, never a group of ten."
             }
           }
         },
         {
           "type": "text",
           "content": {
-            "heading": "Check by going through base ten",
+            "heading": "Dividing in another base",
             "paragraphs": [
-              "The one check that never fails: convert to base ten and compare.",
-              "Turn our multiplication into base ten first:",
-              "23{{sub:5}} = 13,  14{{sub:5}} = 9",
-              "Two routes to one answer is the whole trick.",
-              "13 × 9 = 117",
-              "Convert the answer back to check:",
-              "117 = (4 × 25) + (3 × 5) + (2 × 1)",
-              "117 = 432{{sub:5}}",
-              "Both routes give the same answer. That is how you recover after a slip.",
-              "Then label the answer in the base the paper asked for.",
-              "**117** is in base ten; **432{{sub:5}}** is in base five. Writing 117{{sub:5}} is a different number.",
-              "That mismatch is the commonest base-arithmetic mistake on the paper."
+              "Division in another base is long division with every subtraction done in that base. Each time you ask how many times the divisor fits, you subtract a multiple written in the base.",
+              "Take **1111{{sub:2}} ÷ 11{{sub:2}}**. The divisor is three in base ten, but you never leave base two:",
+              "11{{sub:2}} into 11{{sub:2}} goes 1 time, remainder 0",
+              "Bring down the next 1: 11{{sub:2}} into 1{{sub:2}} goes 0 times",
+              "Bring down the next 1: 11{{sub:2}} into 11{{sub:2}} goes 1 time, remainder 0",
+              "So **1111{{sub:2}} ÷ 11{{sub:2}} = 101{{sub:2}}**.",
+              "Check by multiplying back: **101{{sub:2}} × 11{{sub:2}} = 1111{{sub:2}}**. A second check is base ten: **15 ÷ 3 = 5**, and **5 = 101{{sub:2}}**."
             ],
-            "bullets": [],
-            "takeaway": "Twice, in two bases. Then answer in the base the paper asked for.",
+            "bullets": [
+              "Do every subtraction in the same base as the division.",
+              "Check by multiplying the quotient by the divisor.",
+              "Or convert to base ten, divide, and convert back."
+            ],
+            "takeaway": "Long division works in any base when every subtraction stays in that base.",
             "check": {
-              "question": "23{{sub:5}} × 14{{sub:5}} in base ten is?",
+              "question": "What is 1111{{sub:2}} ÷ 11{{sub:2}}?",
               "options": [
-                "117",
-                "132",
-                "333",
-                "433"
+                "101{{sub:2}}",
+                "100{{sub:2}}",
+                "111{{sub:2}}",
+                "110{{sub:2}}"
               ],
               "answer": 0,
-              "why": "23 in base five is 13, and 14 in base five is 9. 13 × 9 = 117.",
+              "why": "1111 in base two is 15, 11 is 3, and 15 ÷ 3 = 5, which is 101 in base two.",
               "steps": [
                 {
-                  "operation": "Convert both numbers",
-                  "reason": "23 in base five is 2 × 5 + 3 = 13; 14 in base five is 1 × 5 + 4 = 9.",
-                  "result": "13 and 9",
-                  "predictPrompt": "What are 23 and 14 in base ten?"
+                  "stepNumber": 1,
+                  "title": "Convert both numbers to base ten",
+                  "explanation": "1111₂ = 8 + 4 + 2 + 1 = 15 and 11₂ = 2 + 1 = 3.",
+                  "workings": [
+                    "1111{{sub:2}} = 15",
+                    "11{{sub:2}} = 3"
+                  ]
                 },
                 {
-                  "operation": "Multiply in base ten",
-                  "reason": "A check done in plain base ten is safer than a duplicate in base five.",
-                  "result": "13 × 9 = 117",
-                  "predictPrompt": "What is 13 times 9?"
+                  "stepNumber": 2,
+                  "title": "Divide in base ten",
+                  "explanation": "15 ÷ 3 = 5.",
+                  "workings": [
+                    "15 ÷ 3 = 5"
+                  ]
+                },
+                {
+                  "stepNumber": 3,
+                  "title": "Convert 5 back to base two",
+                  "explanation": "5 = 4 + 1, so the digits are 101.",
+                  "workings": [
+                    "5 = 101{{sub:2}}"
+                  ]
+                },
+                {
+                  "stepNumber": 4,
+                  "title": "Check by multiplying back",
+                  "explanation": "101₂ × 11₂ = 1111₂, so the quotient is right.",
+                  "workings": [
+                    "101{{sub:2}} × 11{{sub:2}} = 1111{{sub:2}}"
+                  ]
                 }
-              ]
+              ],
+              "summaryVerdict": "In base ten the division is 15 ÷ 3 = 5, and 5 is 101 in base two.",
+              "takeawayRule": "Convert to base ten to check, but do the working in the base asked."
             }
           }
         },
@@ -2447,31 +2543,32 @@
         {
           "type": "worked_example",
           "content": {
-            "problem": "Multiply 25 by 4 in base eight.",
+            "problem": "Add 46{{sub:7}} + 25{{sub:7}}.",
+            "finalAnswer": "46{{sub:7}} + 25{{sub:7}} = 104{{sub:7}}",
             "steps": [
               {
-                "operation": "Multiply the ones",
-                "reason": "Multiply the ones digit by 4, then see how many eights fit.",
-                "result": "5 × 4 = 20 = 24{{sub:8}}, so write 4 and carry 2",
-                "predictPrompt": "What is five times four?"
+                "stepNumber": 1,
+                "instruction": "Add the ones column.",
+                "hint": "6 + 5 = 11, and one group of seven fits inside 11.",
+                "explanation": "**6 + 5 = 11 = 14{{sub:7}}**, so write 4 and carry 1."
               },
               {
-                "operation": "Multiply the column worth eight",
-                "reason": "Multiply the eights-column digit by 4 and add the carry.",
-                "result": "2 × 4 + 2 = 10 = 12{{sub:8}}, so write 2 and carry 1",
-                "predictPrompt": "What is 2 × 4 plus the carry?"
+                "stepNumber": 2,
+                "instruction": "Add the sevens column with the carry.",
+                "hint": "4 + 2 + 1.",
+                "explanation": "**4 + 2 + 1 = 7 = 10{{sub:7}}**, so write 0 and carry 1."
               },
               {
-                "operation": "Write the final carry",
-                "reason": "What you carry out of the top becomes the next place.",
-                "result": "The 1 lands in the column worth 64: 124{{sub:8}}",
-                "predictPrompt": "Where does the last carry go?"
+                "stepNumber": 3,
+                "instruction": "Write the last carry.",
+                "hint": "The carry starts a new column.",
+                "explanation": "The last carry is 1, so the answer is **104{{sub:7}}**."
               },
               {
-                "operation": "Check to confirm: count in base ten",
-                "reason": "25 in base eight is 21. And 21 times 4 is 84.",
-                "result": "124{{sub:8}} = 64 + 16 + 4 = 84. It matches.",
-                "predictPrompt": "Does base ten agree with base eight?"
+                "stepNumber": 4,
+                "instruction": "Check to confirm in base ten.",
+                "hint": "46₇ = 4 × 7 + 6 and 25₇ = 2 × 7 + 5.",
+                "explanation": "**34 + 19 = 53**, and **104{{sub:7}} = 49 + 0 + 4 = 53**, so both routes agree."
               }
             ]
           }
@@ -2479,134 +2576,123 @@
         {
           "type": "worked_example",
           "content": {
-            "problem": "University hard tier: find the number r such that the base-r number 122{{sub:r}} + 10{{sub:r}} = 202{{sub:r}}, and convert the sum to base 10.",
+            "problem": "Multiply 23{{sub:5}} × 14{{sub:5}}.",
+            "finalAnswer": "23{{sub:5}} × 14{{sub:5}} = 432{{sub:5}}",
             "steps": [
               {
-                "operation": "Set up the column addition",
-                "reason": "Add column by column: ones first, then the next column, then the next.",
-                "result": "Ones: 2 + 0 = 2, no carry. Tens: 2 + 1 = 3. Hundreds: 1 plus whatever carries in.",
-                "predictPrompt": "What does 2 + 1 give in the next column?"
+                "stepNumber": 1,
+                "instruction": "Multiply by the ones digit, 4.",
+                "hint": "4 × 3 = 12 = 22₅, so write 2 carry 2; then 4 × 2 + 2 = 10 = 20₅.",
+                "explanation": "**4 × 23{{sub:5}} = 202{{sub:5}}**."
               },
               {
-                "operation": "Find the base",
-                "reason": "If 3 writes as 0 with a carry of 1, then 3 is exactly one full bundle of the base.",
-                "result": "r = 3",
-                "predictPrompt": "When exactly is 3 one full bundle of the base?"
+                "stepNumber": 2,
+                "instruction": "Multiply by the next digit, 1, shifted one place left.",
+                "hint": "1 × 23₅ = 23₅, and the 1 sits in the column worth five, so the row shifts.",
+                "explanation": "**23{{sub:5}} × 10{{sub:5}} = 230{{sub:5}}**."
               },
               {
-                "operation": "Check the two numbers in base three",
-                "reason": "Convert each number to base ten and add.",
-                "result": "122{{sub:3}} = 17 and 10{{sub:3}} = 3, so 17 + 3 = 20",
-                "predictPrompt": "What is 122 in base three, in base ten?"
+                "stepNumber": 3,
+                "instruction": "Add the two rows in base five.",
+                "hint": "Add column by column in base five, carrying whenever a column reaches five.",
+                "explanation": "**202{{sub:5}} + 230{{sub:5}} = 432{{sub:5}}**."
               },
               {
-                "operation": "Check the answer the same way",
-                "reason": "Convert 202{{sub:3}} the same way and compare.",
-                "result": "202{{sub:3}} = 2 × 9 + 2 = 20. It matches.",
-                "predictPrompt": "What is 202 in base three, in base ten?"
-              },
-              {
-                "operation": "Check to confirm: base ten agrees",
-                "reason": "Both routes gave 20.",
-                "result": "17 + 3 = 20 = 202{{sub:3}}. Done.",
-                "predictPrompt": "Do the two routes agree?"
+                "stepNumber": 4,
+                "instruction": "Check to confirm in base ten.",
+                "hint": "23₅ = 13 and 14₅ = 9.",
+                "explanation": "**13 × 9 = 117**, and **432{{sub:5}} = 4 × 25 + 3 × 5 + 2 = 117**, so both routes agree."
               }
             ]
           }
         },
         {
-          "type": "text",
+          "type": "worked_example",
           "content": {
-            "heading": "Go deeper: Multiplication and division in base two and beyond",
-            "paragraphs": [
-              "Binary multiplication is easier than base ten. The multiplication table has four facts.",
-              "0 × 0 = 0,  0 × 1 = 0,  1 × 0 = 0,  1 × 1 = 1",
-              "Long multiplication works the same as in base ten.",
-              "Multiplying by **1** copies the number. Multiplying by **10{{sub:2}}** copies it and shifts one place left.",
-              "Take 101{{sub:2}} × 11{{sub:2}}, one row at a time.",
-              "First row, multiply by the ones digit:",
-              "101{{sub:2}} × 1 = 101",
-              "Second row: multiply by the 10{{sub:2}} column, shifted one place left:",
-              "101{{sub:2}} × 10{{sub:2}} = 1010{{sub:2}}",
-              "Add the two rows in binary:",
-              "101 + 1010 = 1111",
-              "101{{sub:2}} × 11{{sub:2}} = 1111{{sub:2}}",
-              "Check in base ten: 5 × 3 = 15, and 1111{{sub:2}} = 8 + 4 + 2 + 1 = 15. They agree.",
-              "Multiplying by 100{{sub:2}} shifts two places left, the same as multiplying by four.",
-              "101{{sub:2}} × 100{{sub:2}} = 10100{{sub:2}} = 20",
-              "And by 1000{{sub:2}}, three places, the same as multiplying by eight:",
-              "101{{sub:2}} × 1000{{sub:2}} = 101000{{sub:2}} = 40",
-              "Binary division works like the divide-and-bring-down method in base ten. You subtract, bring down, and write the remainder. The leftover after every full bundle is taken out is the **remainder**.",
-              "The round trip works in any base. Convert to base ten, divide there, convert the answer back.",
-              "Division by 10{{sub:2}} is a right shift. It halves the number.",
-              "11010{{sub:2}} ÷ 10{{sub:2}} = 1101{{sub:2}} = 13",
-              "The round trip also solves division. Take 23{{sub:5}} ÷ 5.",
-              "23{{sub:5}} = 13",
-              "13 ÷ 5 = 2 remainder 3",
-              "23{{sub:5}} ÷ 5 = 2{{sub:5}} r 3{{sub:5}}",
-              "Try one yourself: 11{{sub:2}} × 11{{sub:2}}.",
-              "11{{sub:2}} × 11{{sub:2}} = 1001{{sub:2}}",
-              "Check that: 3 × 3 = 9, and 9 = 8 + 1 = 1001{{sub:2}}.",
-              "Multiplication in binary finishes fast: only the ones get added in.",
-              "One more:",
-              "101{{sub:2}} × 110{{sub:2}} = 11110{{sub:2}}",
-              "Check: 5 × 6 = 30, and 11110{{sub:2}} = 16 + 8 + 4 + 2 = 30."
-            ],
-            "bullets": [
-              "Multiply digit-wise, carry at b",
-              "Divide by repeated subtraction in the base",
-              "Check by going through base ten"
-            ]
-          }
-        },
-        {
-          "type": "text",
-          "content": {
-            "heading": "Go deeper: Division in another base, two ways",
-            "paragraphs": [
-              "The divide-and-bring-down method works in any base, as long as the subtractions happen in that base too.",
-              "Subtractions inside the working must happen in the same base, or the answer drifts.",
-              "Take 1111{{sub:2}} ÷ 11{{sub:2}}. It is the same divide-and-bring-down working you know.",
-              "11{{sub:2}} goes into 11{{sub:2}} once. Write 1, remainder 0.",
-              "Bring down the 1. 11{{sub:2}} into 1 goes zero times. Write 0.",
-              "Bring down the 1. 11{{sub:2}} goes into 11{{sub:2}} once. Write 1, remainder 0.",
-              "1111{{sub:2}} ÷ 11{{sub:2}} = 101{{sub:2}}",
-              "Check by multiplying back:",
-              "101{{sub:2}} × 11{{sub:2}} = 1111{{sub:2}}",
-              "The back door works too: convert to base ten, divide, convert back.",
-              "1111{{sub:2}} is 15. 15 ÷ 3 = 5. And 5 is 101{{sub:2}}. Same answer.",
-              "1111{{sub:2}} = 15,  101{{sub:2}} = 5",
-              "And when the number you divide by is **10{{sub:2}}**, dividing just means shifting right.",
-              "10110{{sub:2}} ÷ 10{{sub:2}} = 1011{{sub:2}}",
-              "Here is the full working, each stage on its own line.",
-              "11{{sub:2}} into 11{{sub:2}} = 1 time, remainder 0.",
-              "Bring down the 1. 11{{sub:2}} into 1 = 0 times.",
-              "Bring down the 1. 11{{sub:2}} into 11{{sub:2}} = 1 time, remainder 0.",
-              "Quotient: 101{{sub:2}}. Remainder: 0.",
-              "A division with a remainder:",
-              "1110{{sub:2}} ÷ 11{{sub:2}}. 14 ÷ 3 = 4 remainder 2.",
-              "1110{{sub:2}} ÷ 11{{sub:2}} = 100{{sub:2}} r 10{{sub:2}}",
-              "Check: 100{{sub:2}} × 11{{sub:2}} = 1100{{sub:2}}, and 1100{{sub:2}} + 10{{sub:2}} = 1110{{sub:2}}.",
-              "And the same method works in base five:",
-              "10{{sub:5}} into 21{{sub:5}} goes 2 times, remainder 1.",
-              "Bring down the 2. 10{{sub:5}} into 12{{sub:5}} goes 1 time, remainder 2.",
-              "212{{sub:5}} ÷ 10{{sub:5}} = 21{{sub:5}} r 2{{sub:5}}",
-              "A remainder matters just as much as a clean quotient."
-            ],
-            "bullets": [
-              "Work inside the base",
-              "Checking by multiplying back is decisive"
+            "problem": "Divide 1111{{sub:2}} by 11{{sub:2}}.",
+            "finalAnswer": "1111{{sub:2}} ÷ 11{{sub:2}} = 101{{sub:2}}",
+            "steps": [
+              {
+                "stepNumber": 1,
+                "instruction": "Set up the long division in base two.",
+                "hint": "The divisor is 11₂, which is three in base ten.",
+                "explanation": "Every subtraction stays in base two, where **11 − 11 = 0** and **1 − 0 = 1**."
+              },
+              {
+                "stepNumber": 2,
+                "instruction": "Divide into the first two digits.",
+                "hint": "11₂ goes into 11₂ once.",
+                "explanation": "Write **1**, and **11{{sub:2}} − 11{{sub:2}} = 0**."
+              },
+              {
+                "stepNumber": 3,
+                "instruction": "Bring down the next digits and continue.",
+                "hint": "11₂ goes into 1₂ zero times, then into 11₂ once.",
+                "explanation": "The next digits of the quotient are **0** and **1**, so the quotient is **101{{sub:2}}**."
+              },
+              {
+                "stepNumber": 4,
+                "instruction": "Check to confirm by multiplying back.",
+                "hint": "101₂ × 11₂.",
+                "explanation": "**101{{sub:2}} × 11{{sub:2}} = 101{{sub:2}} + 1010{{sub:2}} = 1111{{sub:2}}**, which is the number we started with."
+              }
             ]
           }
         },
         {
           "type": "guided_question",
           "content": {
-            "question": "Divide 10110 in base two by 10 in base two, then check the answer in base ten.",
+            "question": "Divide 10110{{sub:2}} by 10{{sub:2}}, then check the answer in base ten.",
             "hints": [
-              "Shift the bits one place to the right",
-              "That is the same as dividing by two",
-              "Multiply back to confirm"
+              "Shift the bits one place to the right.",
+              "That is the same as dividing by two.",
+              "Multiply back to confirm."
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "content": {
+            "heading": "Go deeper: Multiplication and division shortcuts in base two",
+            "paragraphs": [
+              "Binary multiplication is easier than base ten because the table has only four facts.",
+              "0 × 0 = 0,  0 × 1 = 0,  1 × 0 = 0,  1 × 1 = 1",
+              "That is why a computer's multiplier is mostly a row of shifts and adds: multiplying by 1 copies, and multiplying by 0 skips.",
+              "Long multiplication works as usual. Multiplying by 1 copies the number, and multiplying by **10{{sub:2}}** copies it and shifts it one place left.",
+              "Take **101{{sub:2}} × 11{{sub:2}}**, one row at a time. The first row repeats the number: **101{{sub:2}} × 1 = 101{{sub:2}}**. The second row is shifted: **101{{sub:2}} × 10{{sub:2}} = 1010{{sub:2}}**. Add the rows in base two:",
+              "101 + 1010 = 1111",
+              "So **101{{sub:2}} × 11{{sub:2}} = 1111{{sub:2}}**, and the base-ten check is **5 × 3 = 15 = 8 + 4 + 2 + 1**.",
+              "Multiplying by **100{{sub:2}}** shifts two places, which is the same as multiplying by four, and by **1000{{sub:2}}** shifts three places, the same as multiplying by eight.",
+              "Division reverses the shift. Dividing by **10{{sub:2}}** halves the number: **11010{{sub:2}} ÷ 10{{sub:2}} = 1101{{sub:2}}**, and **26 ÷ 2 = 13**.",
+              "A division with a remainder works the same way. Take **1110{{sub:2}} ÷ 11{{sub:2}}**: in base ten that is **14 ÷ 3 = 4 remainder 2**, and **4 = 100{{sub:2}}** while **2 = 10{{sub:2}}**, so the answer is **100{{sub:2}} remainder 10{{sub:2}}**.",
+              "Check it by multiplying back: **100{{sub:2}} × 11{{sub:2}} = 1100{{sub:2}}**, and **1100{{sub:2}} + 10{{sub:2}} = 1110{{sub:2}}**. A remainder matters just as much as a clean quotient.",
+              "For a division that does not reverse so neatly, use long division in the base or the round trip through base ten, and always multiply back to check."
+            ],
+            "bullets": [
+              "Multiplying by 10 in base two shifts one place left.",
+              "Dividing by 10 in base two shifts one place right.",
+              "The round trip through base ten checks any base working."
+            ]
+          }
+        },
+        {
+          "type": "text",
+          "content": {
+            "heading": "Go deeper: Why the borrow works, and the errors it prevents",
+            "paragraphs": [
+              "A borrow is not a loan of one: it is a loan of one full bundle from the next column, which is worth the base.",
+              "In base ten, borrowing from the tens turns 1 ten into 10 units. In base four, borrowing from the fours turns 1 four into 4 units, so **31{{sub:4}}** becomes **2 fours and 5 ones**, and **2 × 4 + 5 = 13**.",
+              "The same logic explains the carry: when a column reaches the base, it is exactly one bundle for the next column, so you write what is left and add 1 to the left.",
+              "Here is **132{{sub:5}} − 44{{sub:5}}**. In the ones column, 2 is smaller than 4, so borrow one five: **7 − 4 = 3**.",
+              "In the column worth five, 2 is now smaller than 4, so borrow one twenty-five: **7 − 4 = 3**. The column worth twenty-five is empty, so the answer is **33{{sub:5}}**, and the base-ten check is **42 − 24 = 18 = 3 × 5 + 3**.",
+              "A borrow can ripple left across several columns, and each ripple adds the base to the column that needed it.",
+              "Two errors account for most lost marks. The first is carrying at ten out of habit: in base five, **3 + 4 = 7** should become **12{{sub:5}}**, not a single digit 7. The second is mixing bases inside one calculation, such as converting only one number and then adding the rest in base ten.",
+              "The cure is a second route in base ten: convert both numbers, do the operation there, and convert the answer back to compare. If the two routes disagree, the mistake is in the base working, not in the check."
+            ],
+            "bullets": [
+              "A borrow is worth the base, not one.",
+              "Carry at the base out of habit, not at ten.",
+              "Never mix a base-ten number into a base calculation."
             ]
           }
         }
