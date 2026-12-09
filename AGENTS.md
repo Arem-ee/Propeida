@@ -29,7 +29,9 @@ otherwise the agent-authoring-spec wins over habit and memory.
 - **IBASS recommends textbooks; follow them.** Use the Nigerian system for
   Nigeria: words, formulas and notation from Nigerian textbooks. Borrow from
   outside only when it genuinely makes the idea simpler. Never invent a
-  formula, notation or teaching order.
+  formula, notation or teaching order. When an internal rule or habit
+  disagrees with the Nigerian textbook, the textbook wins: follow it and
+  flag the rule for correction.
 - **Zero prior knowledge.** Every term, symbol and method is defined in place
   in plain words before use. No "as you already know", no "obvious".
 - **No skipped steps in calculations.** Show the place value before the

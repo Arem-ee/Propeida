@@ -47,7 +47,10 @@ follow.
    actually uses (Learn Africa, Cambridge Nigerian edition, New
    Concept in Mathematics, New Excellence). Teach the topic in the order
    those materials teach it, in the terminology they use, and with the
-   notation they hand to students.
+   notation they hand to students. The Nigerian textbook is the authority
+   for the formula, the language and the wording: when an internal rule
+   disagrees with it, follow the textbook and flag the rule instead of
+   quietly obeying the rule.
    - Number bases are taught base-ten first (thousands, hundreds, tens,
      units with their place values), then other bases via the same table;
      then expansion; then conversion. Powers of the base are the place
