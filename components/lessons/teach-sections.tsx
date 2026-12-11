@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowRight, Bookmark, CheckCircle2, RotateCcw } from 'lucide-react'
+import { ArrowRight, Bookmark, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import type { NoteSection, SectionCheck } from '@/lib/notes'
 import LessonVisualBlock from './visuals'
 import { GlossText } from './gloss-text'
@@ -27,6 +27,16 @@ import { MathText, isMathOnly } from './math-text'
 export type TeachSectionData = NoteSection
 
 export type { SectionCheck }
+
+/** Reading text sizes, kept as whole class strings so Tailwind emits them.
+ *  Bigger text also gets more line height, per the readability research. */
+const TEXT_SIZES = [
+  { id: 'standard', label: 'Standard', prose: 'text-base', small: 'text-[15px]' },
+  { id: 'large', label: 'Large', prose: 'text-[17px]', small: 'text-[16px]' },
+  { id: 'larger', label: 'Larger', prose: 'text-[18px]', small: 'text-[17px]' },
+] as const
+type TextSize = (typeof TEXT_SIZES)[number]['id']
+const TEXT_SIZE_KEY = 'lesson-text-size'
 
 /** Tappable segments — backward jumps free, forward jumps unlock as the learner advances. */
 function Progress({
@@ -62,7 +72,7 @@ function Progress({
   )
 }
 
-function Takeaways({ section }: { section: TeachSectionData }) {
+function Takeaways({ section, small }: { section: TeachSectionData; small: string }) {
   if (!section.takeaway) return null
   return (
     <div className="mt-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 animate-pop-in">
@@ -71,7 +81,7 @@ function Takeaways({ section }: { section: TeachSectionData }) {
         <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-700">
           The line to keep
         </p>
-        <p className="mt-0.5 text-[14px] font-bold leading-snug text-amber-950">
+        <p className={`mt-0.5 ${small} font-bold leading-snug text-amber-950`}>
           <GlossText text={section.takeaway} />
         </p>
       </div>
@@ -83,10 +93,14 @@ function CheckBlock({
   check,
   chosen,
   onChoose,
+  prose,
+  small,
 }: {
   check: SectionCheck
   chosen: number | undefined
   onChoose: (index: number) => void
+  prose: string
+  small: string
 }) {
   const answered = chosen !== undefined
   const correct = answered && chosen === check.answer
@@ -95,7 +109,7 @@ function CheckBlock({
       <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-blue-700">
         10-second check
       </p>
-      <p className="mt-1.5 text-[15px] font-extrabold leading-snug text-black">
+      <p className={`mt-1.5 ${prose} font-extrabold leading-snug text-black`}>
         <GlossText text={check.question} />
       </p>
       <div className="mt-3 space-y-2">
@@ -116,7 +130,7 @@ function CheckBlock({
               onClick={() => !answered && onChoose(i)}
               disabled={answered}
               aria-pressed={isChosen}
-              className={`flex w-full items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-[13.5px] font-bold leading-snug transition-all pressable ${style} ${
+              className={`flex w-full min-h-[44px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left ${small} font-bold leading-snug transition-all pressable ${style} ${
                 answered ? 'cursor-default' : 'cursor-pointer'
               }`}
             >
@@ -128,6 +142,9 @@ function CheckBlock({
               </span>
               {answered && isAnswer && (
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+              )}
+              {answered && isChosen && !isAnswer && (
+                <XCircle className="h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
               )}
             </button>
           )
@@ -159,14 +176,14 @@ function CheckBlock({
   )
 }
 
-function SectionBody({ section }: { section: TeachSectionData }) {
+function SectionBody({ section, prose, small }: { section: TeachSectionData; prose: string; small: string }) {
   return (
     <>
       {(section.paragraphs ?? []).map((paragraph, i) => (
         isMathOnly(paragraph) ? (
           <MathText key={i} text={paragraph} display />
         ) : (
-          <p key={i} className="mt-3.5 text-[15px] font-semibold leading-relaxed text-ink">
+          <p key={i} className={`mt-6 ${prose} font-semibold leading-relaxed text-ink`}>
             <GlossText text={paragraph} />
           </p>
         )
@@ -178,7 +195,7 @@ function SectionBody({ section }: { section: TeachSectionData }) {
           </p>
           <ul className="mt-2 space-y-2">
             {section.bullets.map((b, i) => (
-              <li key={i} className="flex gap-2.5 text-[14px] font-semibold leading-relaxed text-ink-soft">
+              <li key={i} className={`flex gap-2.5 ${small} font-semibold leading-relaxed text-ink-soft`}>
                 <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" aria-hidden="true" />
                 <GlossText text={b} />
               </li>
@@ -205,10 +222,31 @@ export default function TeachSections({
   const [maxVisited, setMaxVisited] = useState(0)
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [finished, setFinished] = useState(false)
+  const [textSize, setTextSize] = useState<TextSize>('standard')
 
   useEffect(() => {
     setMaxVisited((max) => Math.max(max, index))
   }, [index])
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(TEXT_SIZE_KEY)
+      if (saved === 'large' || saved === 'larger') setTextSize(saved)
+    } catch {
+      // Storage can be blocked; the default size still works.
+    }
+  }, [])
+
+  const scale = TEXT_SIZES.find((size) => size.id === textSize) ?? TEXT_SIZES[0]
+  const cycleTextSize = () => {
+    const next: TextSize = textSize === 'standard' ? 'large' : textSize === 'large' ? 'larger' : 'standard'
+    setTextSize(next)
+    try {
+      window.localStorage.setItem(TEXT_SIZE_KEY, next)
+    } catch {
+      // Ignore a blocked storage write.
+    }
+  }
 
   const section = sections[index]
   const chosen = answers[index]
@@ -270,13 +308,26 @@ export default function TeachSections({
         <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
           {mode === 'all' ? `All ${sections.length} sections` : `Section ${index + 1} of ${sections.length}`}
         </p>
-        <button
-          type="button"
-          onClick={() => setMode((m) => (m === 'cards' ? 'all' : 'cards'))}
-          className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[12px] font-extrabold text-blue-800 transition-colors hover:border-blue-300 hover:bg-blue-50"
-        >
-          {mode === 'cards' ? 'Read everything' : 'Back to sections'}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={cycleTextSize}
+            aria-label={`Text size: ${scale.label}. Tap to change.`}
+            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[12px] font-extrabold text-blue-800 transition-colors hover:border-blue-300 hover:bg-blue-50"
+          >
+            Text size
+            <span aria-hidden="true" className="font-display text-[14px] font-bold">
+              A{textSize === 'standard' ? '' : textSize === 'large' ? '+' : '++'}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode((m) => (m === 'cards' ? 'all' : 'cards'))}
+            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[12px] font-extrabold text-blue-800 transition-colors hover:border-blue-300 hover:bg-blue-50"
+          >
+            {mode === 'cards' ? 'Read everything' : 'Back to sections'}
+          </button>
+        </div>
       </div>
       <div className="mt-3">
         <Progress current={index} total={sections.length} maxVisited={maxVisited} onJump={setIndex} />
@@ -294,9 +345,9 @@ export default function TeachSections({
                   <h3 className="font-display text-lg font-semibold leading-snug text-black">{s.heading}</h3>
                 </div>
               )}
-              <SectionBody section={s} />
+              <SectionBody section={s} prose={scale.prose} small={scale.small} />
               {s.visual && <LessonVisualBlock visual={s.visual} />}
-              <Takeaways section={s} />
+              <Takeaways section={s} small={scale.small} />
             </section>
           ))}
           <button
@@ -320,14 +371,16 @@ export default function TeachSections({
                 </h3>
               </div>
             )}
-            <SectionBody section={section} />
+            <SectionBody section={section} prose={scale.prose} small={scale.small} />
             {section.visual && <LessonVisualBlock visual={section.visual} />}
-            <Takeaways section={section} />
+            <Takeaways section={section} small={scale.small} />
             {section.check && (
               <CheckBlock
                 check={section.check}
                 chosen={chosen}
                 onChoose={(choice) => setAnswers((a) => ({ ...a, [index]: choice }))}
+                prose={scale.prose}
+                small={scale.small}
               />
             )}
           </div>

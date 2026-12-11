@@ -22,6 +22,7 @@ import type { LessonEnhancement, WorkedStep } from '@/lib/lessons'
 import type { LessonEnglish } from '@/lib/actions/lessons'
 import PassageReader, { PairComparator, RebuildCard, ReflectionCard } from './english-blocks'
 import TeachSections from './teach-sections'
+import { WorkedExample } from './worked-example'
 import LessonVisualBlock from './visuals'
 import { GlossText } from './gloss-text'
 
@@ -226,7 +227,7 @@ function BankQuestion({
             value={textInput ?? ''}
             onChange={(e) => setTextInput(e.target.value)}
             placeholder="Type your answer"
-            className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm min-h-[56px] focus:border-blue-600 focus:outline-none"
+            className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm min-h-[56px] focus:border-blue-600"
           />
         )}
       </div>
@@ -444,7 +445,7 @@ export default function LessonPlayer({
   const teachGate = (hasSectionChecks && !sectionsDone) || (Boolean(microCheck) && !microCheckDone)
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-2xl">
       <div className="mb-5 flex items-center justify-between gap-3">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-700">
           {subjectLabel} · {note.topic}
@@ -545,6 +546,9 @@ export default function LessonPlayer({
               <p className="mt-1 text-sm font-semibold leading-relaxed text-amber-900"><GlossText text={note.examTip as string} /></p>
             </div>
           )}
+          {enhancement?.workedExamples?.map((example, i) => (
+            <WorkedExample key={i} example={example} />
+          ))}
           {enhancement?.vocabulary && enhancement.vocabulary.length > 0 && (
             <div className="mt-6">
               <p className="font-display text-lg font-medium text-black">Words to own</p>
@@ -700,7 +704,7 @@ export default function LessonPlayer({
                 value={reflectionText}
                 onChange={(e) => setReflectionText(e.target.value)}
                 placeholder="Write your explanation here"
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm min-h-[56px] focus:border-blue-600 focus:outline-none"
+                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm min-h-[56px] focus:border-blue-600"
                 rows={3}
               />
               {reflectionError && (
