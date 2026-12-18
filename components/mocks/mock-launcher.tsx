@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Timer, FileText, Play, ChevronDown } from 'lucide-react'
+import { Timer, FileText, Play, ChevronDown, Check } from 'lucide-react'
 import { createSession, getFreeMockStatus } from '@/lib/actions/practice'
 import UpgradeCard from '@/components/paywall/upgrade-card'
 
@@ -220,39 +220,49 @@ export default function MockLauncher({
           <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
             Subjects {isJamb ? '(English plus any 3 others)' : '(optional, and all are picked by default)'}
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid gap-0.5 sm:grid-cols-2">
             {pickableSubjects.map((subject) => {
               const active = selectedSubjectIds.includes(subject.id)
               const locked = isJamb && subject.id === englishId
               return (
                 <button
                   key={subject.id}
+                  type="button"
+                  role="checkbox"
+                  aria-checked={active || locked}
                   onClick={() => { if (!locked) toggleSubject(subject.id) }}
-                  aria-pressed={active || locked}
-                  className={`rounded-full px-4 py-2.5 text-left text-sm font-extrabold min-h-[48px] transition-all ${
-                    active || locked
-                      ? 'bg-ink text-lime'
-                      : 'bg-cream text-ink-soft hover:text-ink'
-                  } ${locked ? 'cursor-default' : 'cursor-pointer'}`}
+                  className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors ${
+                    locked ? 'cursor-default bg-cream' : 'cursor-pointer hover:bg-cream'
+                  }`}
                 >
-                  {subject.name}{locked ? ' · always included' : ''}
+                  <span
+                    aria-hidden="true"
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                      active || locked ? 'border-ink bg-ink text-lime' : 'border-ink/25 bg-white'
+                    }`}
+                  >
+                    {(active || locked) && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-extrabold text-ink">{subject.name}</span>
+                  {locked && (
+                    <span className="shrink-0 text-[10px] font-extrabold uppercase tracking-wide text-ink-soft">Always</span>
+                  )}
                 </button>
               )
             })}
           </div>
           {shortSubjects.length > 0 && (
-            <details className="group mt-2">
-              <summary className="inline-flex min-h-[32px] cursor-pointer items-center gap-1 text-xs font-bold text-ink-soft hover:text-ink">
+            <details className="group mt-1">
+              <summary className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 text-xs font-bold text-ink-soft hover:text-ink">
                 {shortSubjects.length} subject{shortSubjects.length === 1 ? '' : 's'} not available yet
                 <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
               </summary>
-              <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-1 grid gap-0.5 sm:grid-cols-2">
                 {shortSubjects.map((subject) => (
-                  <span
-                    key={subject.id}
-                    className="rounded-full bg-cream px-4 py-2.5 text-sm font-extrabold text-ink-soft/60"
-                  >
-                    {subject.name}
+                  <span key={subject.id} className="flex min-h-[40px] items-center gap-3 rounded-xl px-3 py-2 opacity-45">
+                    <span aria-hidden="true" className="h-5 w-5 shrink-0 rounded-md border border-ink/25 bg-white" />
+                    <span className="min-w-0 flex-1 truncate text-sm font-extrabold text-ink">{subject.name}</span>
+                    <span className="shrink-0 text-[10px] font-bold text-ink-soft">Not available yet</span>
                   </span>
                 ))}
               </div>

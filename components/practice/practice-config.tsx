@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Play } from 'lucide-react'
+import { Check, Play } from 'lucide-react'
 import { createSession } from '@/lib/actions/practice'
 
 interface Exam {
@@ -211,21 +211,27 @@ export default function PracticeConfig({
           {examSubjects.length === 0 ? (
             <p className="text-sm font-semibold text-gray-500">No subjects are linked to this exam yet</p>
           ) : (
-            <div className="flex flex-wrap gap-2">
+            <div className="grid gap-0.5 sm:grid-cols-2">
               {examSubjects.map((subject) => {
                 const active = selectedSubjectIds.includes(subject.id)
                 return (
                   <button
                     key={subject.id}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={active}
                     onClick={() => toggleSubject(subject.id)}
-                    aria-pressed={active}
-                    className={`rounded-full px-4 py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all ${
-                      active
-                        ? 'bg-ink text-lime'
-                        : 'bg-cream text-ink-soft hover:text-ink'
-                    }`}
+                    className="flex min-h-[44px] w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-cream"
                   >
-                    {subject.name}
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                        active ? 'border-ink bg-ink text-lime' : 'border-ink/25 bg-white'
+                      }`}
+                    >
+                      {active && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-sm font-extrabold text-ink">{subject.name}</span>
                   </button>
                 )
               })}
@@ -245,21 +251,27 @@ export default function PracticeConfig({
                 .map((subject) => (
                   <div key={subject.id}>
                     <p className="mb-1.5 text-[11px] font-extrabold uppercase tracking-[0.1em] text-ink-soft">{subject.name}</p>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="grid gap-0.5 sm:grid-cols-2">
                       {topicsBySubject[subject.id]!.map((topic) => {
                         const active = selectedTopicIds.includes(topic.id)
                         return (
                           <button
                             key={topic.id}
+                            type="button"
+                            role="checkbox"
+                            aria-checked={active}
                             onClick={() => toggleTopic(topic.id)}
-                            aria-pressed={active}
-                            className={`rounded-full px-3 py-1.5 text-[12px] font-extrabold min-h-[34px] cursor-pointer transition-all ${
-                              active
-                                ? 'bg-ink text-lime'
-                                : 'bg-cream text-ink-soft hover:text-ink'
-                            }`}
+                            className="flex min-h-[40px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-1.5 text-left transition-colors hover:bg-cream"
                           >
-                            {topic.name}
+                            <span
+                              aria-hidden="true"
+                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                                active ? 'border-ink bg-ink text-lime' : 'border-ink/25 bg-white'
+                              }`}
+                            >
+                              {active && <Check className="h-3 w-3" strokeWidth={3} />}
+                            </span>
+                            <span className="min-w-0 flex-1 truncate text-[12px] font-extrabold text-ink-soft">{topic.name}</span>
                           </button>
                         )
                       })}
