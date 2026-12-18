@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { Timer, FileText, Play } from 'lucide-react'
+import { Timer, FileText, Play, ChevronDown } from 'lucide-react'
 import { createSession, getFreeMockStatus } from '@/lib/actions/practice'
 import UpgradeCard from '@/components/paywall/upgrade-card'
 
@@ -172,6 +172,15 @@ export default function MockLauncher({
     return slotRequirements.get(subjectId) ?? null
   }
 
+  // Most subjects cannot fill a JAMB paper yet. Keep the pickable ones in
+  // front and tuck the rest behind one line instead of a wall of grey pills.
+  const isShortSubject = (subject: Subject): boolean => {
+    const requirement = requirementFor(subject.id)
+    return isJamb && subject.id !== englishId && requirement !== null && countFor(subject.id) < requirement
+  }
+  const pickableSubjects = examSubjects.filter((subject) => !isShortSubject(subject))
+  const shortSubjects = examSubjects.filter(isShortSubject)
+
   return (
     <div className="space-y-5">
       <div className="rounded-[28px] bg-white p-5 sm:p-6 shadow-card space-y-5">
@@ -212,34 +221,43 @@ export default function MockLauncher({
             Subjects {isJamb ? '(English plus any 3 others)' : '(optional, and all are picked by default)'}
           </p>
           <div className="flex flex-wrap gap-2">
-            {examSubjects.map((subject) => {
+            {pickableSubjects.map((subject) => {
               const active = selectedSubjectIds.includes(subject.id)
               const locked = isJamb && subject.id === englishId
-              const requirement = requirementFor(subject.id)
-              const count = countFor(subject.id)
-              const short = isJamb && !locked && requirement !== null && count < requirement
               return (
                 <button
                   key={subject.id}
-                  onClick={() => { if (!locked && !short) toggleSubject(subject.id) }}
+                  onClick={() => { if (!locked) toggleSubject(subject.id) }}
                   aria-pressed={active || locked}
-                  disabled={short}
-                  className={`flex flex-col items-start rounded-full px-4 py-2.5 text-left text-sm font-extrabold min-h-[48px] transition-all ${
+                  className={`rounded-full px-4 py-2.5 text-left text-sm font-extrabold min-h-[48px] transition-all ${
                     active || locked
                       ? 'bg-ink text-lime'
-                      : short
-                        ? 'bg-cream text-ink-soft/50'
-                        : 'bg-cream text-ink-soft hover:text-ink'
-                  } ${locked ? 'cursor-default' : short ? 'cursor-not-allowed' : 'cursor-pointer'}`}
+                      : 'bg-cream text-ink-soft hover:text-ink'
+                  } ${locked ? 'cursor-default' : 'cursor-pointer'}`}
                 >
-                  <span>{subject.name}{locked ? ' · always included' : ''}</span>
-                  {short && (
-                    <span className="text-[11px] font-bold opacity-80">Not available yet</span>
-                  )}
+                  {subject.name}{locked ? ' · always included' : ''}
                 </button>
               )
             })}
           </div>
+          {shortSubjects.length > 0 && (
+            <details className="group mt-2">
+              <summary className="inline-flex min-h-[32px] cursor-pointer items-center gap-1 text-xs font-bold text-ink-soft hover:text-ink">
+                {shortSubjects.length} subject{shortSubjects.length === 1 ? '' : 's'} not available yet
+                <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {shortSubjects.map((subject) => (
+                  <span
+                    key={subject.id}
+                    className="rounded-full bg-cream px-4 py-2.5 text-sm font-extrabold text-ink-soft/60"
+                  >
+                    {subject.name}
+                  </span>
+                ))}
+              </div>
+            </details>
+          )}
           {isJamb && (
             <p className="mt-2 text-xs font-bold text-ink-soft">
               {electives.length < 3

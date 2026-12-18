@@ -109,7 +109,7 @@ export default function TopicList({
               </span>
             </div>
 
-            <ul className="mt-2 rounded-3xl bg-white p-1.5 shadow-card">
+            <ul className="mt-2 divide-y divide-ink/5">
               {section.topics.map((topic, i) => {
                 const tone = TONES[i % TONES.length] ?? { bg: 'bg-brand', fg: 'text-white' }
                 const lesson = topic.lesson
@@ -156,14 +156,14 @@ export default function TopicList({
                     {lesson ? (
                       <PendingLink
                         href={`/learn/${subject}/${lesson.slug}`}
-                        className={`flex items-center gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-cream/70 ${
-                          isRecommended ? 'bg-cream/60' : ''
+                        className={`flex items-center gap-3 rounded-2xl px-2 py-3 transition-colors hover:bg-white/70 ${
+                          isRecommended ? 'bg-white/80' : ''
                         }`}
                       >
                         {body}
                       </PendingLink>
                     ) : (
-                      <div className="flex items-center gap-3 rounded-2xl px-3 py-3 opacity-70">{body}</div>
+                      <div className="flex items-center gap-3 rounded-2xl px-2 py-3 opacity-70">{body}</div>
                     )}
                   </li>
                 )

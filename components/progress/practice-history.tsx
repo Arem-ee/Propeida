@@ -67,14 +67,14 @@ export default function PracticeHistory({
         ))}
       </div>
 
-      <div className="space-y-2.5">
+      <div className="divide-y divide-ink/5">
         {visible.map((item) => {
           const accuracy = item.accuracy ?? 0
           return (
             <Link
               key={item.id}
               href={`/results/${item.id}`}
-              className="group flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-card transition-all min-h-[60px] pressable hover:-translate-y-0.5"
+              className="group flex min-h-[60px] items-center gap-3 rounded-2xl px-2 py-3.5 transition-colors hover:bg-white/70 pressable"
             >
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
                 accuracy >= 0.8 ? 'bg-emerald-100 text-emerald-700' : 'bg-cream text-ink'
