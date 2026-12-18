@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ArrowRight, Bookmark, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
+import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import type { NoteSection, SectionCheck } from '@/lib/notes'
 import LessonVisualBlock from './visuals'
 import { GlossText } from './gloss-text'
@@ -12,33 +12,23 @@ import type { WorkedStep } from '@/lib/lessons'
 import { MathText, isMathOnly } from './math-text'
 
 /**
- * The core reading flow: one concept per lesson, split into at most three
- * short section cards. Each card ends with a one-line takeaway and (when the
- * lesson supplies one) a ten-second check. The whole lesson can also be read
- * as continuous text for learners who prefer a full page.
+ * The core reading flow: one concept per lesson, read as a page. Sections
+ * flow continuously by default; a learner who prefers pacing can switch to
+ * section-by-section, where each section ends with its ten-second check.
  *
  * Depth is deliberately absent here: `Go deeper:` sections stay in the
  * player's collapsed disclosure and never enter this flow.
  *
- * Layout hierarchy, deliberately: heading and body copy dominate; the
- * position indicator is one quiet line; the reading-mode toggle is one
- * small visible button, never competing with the primary Next control.
+ * The page owns the reading voice (width, leading, text size via the Aa
+ * panel). This component never wraps teaching text in a card: interactive
+ * checks are the only bounded surfaces, because they are the only thing the
+ * learner acts on.
  */
 export type TeachSectionData = NoteSection
 
 export type { SectionCheck }
 
-/** Reading text sizes, kept as whole class strings so Tailwind emits them.
- *  Bigger text also gets more line height, per the readability research. */
-const TEXT_SIZES = [
-  { id: 'standard', label: 'Standard', prose: 'text-base', small: 'text-[15px]' },
-  { id: 'large', label: 'Large', prose: 'text-[17px]', small: 'text-[16px]' },
-  { id: 'larger', label: 'Larger', prose: 'text-[18px]', small: 'text-[17px]' },
-] as const
-type TextSize = (typeof TEXT_SIZES)[number]['id']
-const TEXT_SIZE_KEY = 'lesson-text-size'
-
-/** Tappable segments — backward jumps free, forward jumps unlock as the learner advances. */
+/** Tappable segments - backward jumps free, forward jumps unlock as the learner advances. */
 function Progress({
   current,
   total,
@@ -63,7 +53,7 @@ function Progress({
             aria-current={i === current ? 'step' : undefined}
             aria-label={`Section ${i + 1}`}
             className={`h-1.5 flex-1 cursor-pointer rounded-full transition-all disabled:cursor-not-allowed ${
-              i <= current ? 'bg-blue-600' : 'bg-blue-100'
+              i <= current ? 'bg-ink' : 'bg-ink/10'
             } ${visited ? '' : 'opacity-60'}`}
           />
         )
@@ -72,20 +62,17 @@ function Progress({
   )
 }
 
-function Takeaways({ section, small }: { section: TeachSectionData; small: string }) {
+function Takeaways({ section }: { section: TeachSectionData }) {
   if (!section.takeaway) return null
   return (
-    <div className="mt-5 flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 animate-pop-in">
-      <Bookmark className="mt-0.5 h-4 w-4 shrink-0 fill-amber-300 text-amber-600" aria-hidden="true" />
-      <div className="min-w-0">
-        <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-700">
-          The line to keep
-        </p>
-        <p className={`mt-0.5 ${small} font-bold leading-snug text-amber-950`}>
-          <GlossText text={section.takeaway} />
-        </p>
-      </div>
-    </div>
+    <blockquote className="mt-6 border-l-4 border-lime pl-4 animate-pop-in">
+      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
+        The line to keep
+      </p>
+      <p className="mt-1 text-[1.05rem] font-bold leading-snug text-ink">
+        <GlossText text={section.takeaway} />
+      </p>
+    </blockquote>
   )
 }
 
@@ -93,23 +80,19 @@ function CheckBlock({
   check,
   chosen,
   onChoose,
-  prose,
-  small,
 }: {
   check: SectionCheck
   chosen: number | undefined
   onChoose: (index: number) => void
-  prose: string
-  small: string
 }) {
   const answered = chosen !== undefined
   const correct = answered && chosen === check.answer
   return (
-    <div className="mt-4 rounded-2xl border border-blue-200 bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
-      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-blue-700">
+    <div className="mt-6 rounded-2xl bg-cream/70 p-4 sm:p-5">
+      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
         10-second check
       </p>
-      <p className={`mt-1.5 ${prose} font-extrabold leading-snug text-black`}>
+      <p className="mt-1.5 text-base font-extrabold leading-snug text-ink">
         <GlossText text={check.question} />
       </p>
       <div className="mt-3 space-y-2">
@@ -117,7 +100,7 @@ function CheckBlock({
           const isChosen = chosen === i
           const isAnswer = check.answer === i
           const style = !answered
-            ? 'border-blue-100 bg-white text-ink hover:border-blue-300'
+            ? 'border-ink/10 bg-white text-ink hover:border-ink/30'
             : isAnswer
               ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
               : isChosen
@@ -130,11 +113,13 @@ function CheckBlock({
               onClick={() => !answered && onChoose(i)}
               disabled={answered}
               aria-pressed={isChosen}
-              className={`flex w-full min-h-[44px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left ${small} font-bold leading-snug transition-all pressable ${style} ${
+              className={`flex w-full min-h-[44px] items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-left text-[0.9375rem] font-bold leading-snug transition-all pressable ${style} ${
                 answered ? 'cursor-default' : 'cursor-pointer'
               }`}
             >
-              <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-extrabold ${answered && isAnswer ? 'bg-emerald-500 text-white' : 'bg-white/80 text-blue-800'}`}>
+              <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-extrabold ${
+                answered && isAnswer ? 'bg-emerald-500 text-white' : 'bg-cream text-ink-soft'
+              }`}>
                 {String.fromCharCode(65 + i)}
               </span>
               <span className="flex-1">
@@ -176,32 +161,27 @@ function CheckBlock({
   )
 }
 
-function SectionBody({ section, prose, small }: { section: TeachSectionData; prose: string; small: string }) {
+function SectionBody({ section }: { section: TeachSectionData }) {
   return (
     <>
       {(section.paragraphs ?? []).map((paragraph, i) => (
         isMathOnly(paragraph) ? (
           <MathText key={i} text={paragraph} display />
         ) : (
-          <p key={i} className={`mt-6 ${prose} font-semibold leading-relaxed text-ink`}>
+          <p key={i} className="mt-5 text-[1.0625rem] font-semibold text-ink">
             <GlossText text={paragraph} />
           </p>
         )
       ))}
       {section.bullets.length > 0 && (
-        <div className="mt-3.5 rounded-2xl border border-blue-100 bg-blue-50/50 p-4 sm:p-5">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-blue-800">
-            Quick reference
-          </p>
-          <ul className="mt-2 space-y-2">
-            {section.bullets.map((b, i) => (
-              <li key={i} className={`flex gap-2.5 ${small} font-semibold leading-relaxed text-ink-soft`}>
-                <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-blue-500" aria-hidden="true" />
-                <GlossText text={b} />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-4 space-y-2">
+          {section.bullets.map((b, i) => (
+            <li key={i} className="flex gap-2.5 text-[0.9375rem] font-semibold text-ink-soft">
+              <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-lime-deep" aria-hidden="true" />
+              <GlossText text={b} />
+            </li>
+          ))}
+        </ul>
       )}
     </>
   )
@@ -211,42 +191,44 @@ export default function TeachSections({
   summary,
   sections,
   onComplete,
+  onIndexChange,
+  onVisitedChange,
+  onModeChange,
 }: {
   summary: string
   sections: TeachSectionData[]
   /** Called once the learner reaches the recap (or finishes read-all mode). */
   onComplete?: () => void
+  /** Lets the lesson rail mirror the current section without owning it. */
+  onIndexChange?: (index: number) => void
+  /** The furthest section reached, for the rail's completion states. */
+  onVisitedChange?: (visited: number) => void
+  onModeChange?: (mode: 'cards' | 'all') => void
 }) {
-  const [mode, setMode] = useState<'cards' | 'all'>('cards')
+  // The page is the default: a lesson is something you read, not something
+  // you click through. Section pacing stays one tap away for learners who
+  // want it.
+  const [mode, setMode] = useState<'cards' | 'all'>('all')
   const [index, setIndex] = useState(0)
   const [maxVisited, setMaxVisited] = useState(0)
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [finished, setFinished] = useState(false)
-  const [textSize, setTextSize] = useState<TextSize>('standard')
 
   useEffect(() => {
     setMaxVisited((max) => Math.max(max, index))
   }, [index])
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(TEXT_SIZE_KEY)
-      if (saved === 'large' || saved === 'larger') setTextSize(saved)
-    } catch {
-      // Storage can be blocked; the default size still works.
-    }
-  }, [])
+    onIndexChange?.(index)
+  }, [index, onIndexChange])
 
-  const scale = TEXT_SIZES.find((size) => size.id === textSize) ?? TEXT_SIZES[0]
-  const cycleTextSize = () => {
-    const next: TextSize = textSize === 'standard' ? 'large' : textSize === 'large' ? 'larger' : 'standard'
-    setTextSize(next)
-    try {
-      window.localStorage.setItem(TEXT_SIZE_KEY, next)
-    } catch {
-      // Ignore a blocked storage write.
-    }
-  }
+  useEffect(() => {
+    onVisitedChange?.(Math.max(maxVisited, index))
+  }, [index, maxVisited, onVisitedChange])
+
+  useEffect(() => {
+    onModeChange?.(mode)
+  }, [mode, onModeChange])
 
   const section = sections[index]
   const chosen = answers[index]
@@ -273,12 +255,12 @@ export default function TeachSections({
       .filter((line): line is string => Boolean(line))
       .slice(0, 3)
     return (
-      <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 sm:p-7">
-        <p className="font-display text-base font-medium text-emerald-950">Quick recap</p>
-        <ul className="mt-3 space-y-2.5">
+      <div className="mt-8 text-center">
+        <p className="font-display text-xl font-medium text-ink">Quick recap</p>
+        <ul className="mx-auto mt-4 max-w-md space-y-2.5 text-left">
           {recap.map((line, i) => (
-            <li key={i} className="flex gap-2.5 text-[13.5px] font-bold leading-relaxed text-emerald-950">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+            <li key={i} className="flex gap-2.5 text-sm font-bold leading-relaxed text-ink">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-lime-deep" aria-hidden="true" />
               {line}
             </li>
           ))}
@@ -291,7 +273,7 @@ export default function TeachSections({
             setMaxVisited(0)
             setAnswers({})
           }}
-          className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-extrabold text-emerald-800 underline underline-offset-2"
+          className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-ink-soft underline underline-offset-2"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           Read the sections again
@@ -301,96 +283,89 @@ export default function TeachSections({
   }
 
   return (
-    <div className="mt-4">
-      {/* One quiet orientation line: where the learner is in the lesson.
-          The mode toggle is a visible control, never a naked text link. */}
+    <div>
+      {/* One quiet orientation line and a pacing choice. */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
-          {mode === 'all' ? `All ${sections.length} sections` : `Section ${index + 1} of ${sections.length}`}
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
+          {mode === 'all'
+            ? `${sections.length} section${sections.length === 1 ? '' : 's'}`
+            : `Section ${index + 1} of ${sections.length}`}
         </p>
-        <div className="flex items-center gap-2">
+        <div className="inline-flex rounded-full bg-cream p-1">
           <button
             type="button"
-            onClick={cycleTextSize}
-            aria-label={`Text size: ${scale.label}. Tap to change.`}
-            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[12px] font-extrabold text-blue-800 transition-colors hover:border-blue-300 hover:bg-blue-50"
+            onClick={() => setMode('all')}
+            aria-pressed={mode === 'all'}
+            className={`rounded-full px-3 py-1.5 text-xs font-extrabold transition-all pressable ${
+              mode === 'all' ? 'bg-white text-ink shadow-card' : 'text-ink-soft hover:text-ink'
+            }`}
           >
-            Text size
-            <span aria-hidden="true" className="font-display text-[14px] font-bold">
-              A{textSize === 'standard' ? '' : textSize === 'large' ? '+' : '++'}
-            </span>
+            Read all
           </button>
           <button
             type="button"
-            onClick={() => setMode((m) => (m === 'cards' ? 'all' : 'cards'))}
-            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[12px] font-extrabold text-blue-800 transition-colors hover:border-blue-300 hover:bg-blue-50"
+            onClick={() => setMode('cards')}
+            aria-pressed={mode === 'cards'}
+            className={`rounded-full px-3 py-1.5 text-xs font-extrabold transition-all pressable ${
+              mode === 'cards' ? 'bg-white text-ink shadow-card' : 'text-ink-soft hover:text-ink'
+            }`}
           >
-            {mode === 'cards' ? 'Read everything' : 'Back to sections'}
+            Section by section
           </button>
         </div>
       </div>
-      <div className="mt-3">
-        <Progress current={index} total={sections.length} maxVisited={maxVisited} onJump={setIndex} />
-      </div>
+      {mode === 'cards' && (
+        <div className="mt-3">
+          <Progress current={index} total={sections.length} maxVisited={maxVisited} onJump={setIndex} />
+        </div>
+      )}
 
       {mode === 'all' ? (
-        <div className="mt-4 space-y-7">
+        <div className="mt-8 space-y-12">
           {sections.map((s, i) => (
             <section key={i}>
               {s.heading && (
-                <div className="flex items-center gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gray-900 font-display text-[11px] font-semibold text-white">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="font-display text-lg font-semibold leading-snug text-black">{s.heading}</h3>
-                </div>
+                <h3 className="font-display text-2xl font-semibold leading-snug text-ink">{s.heading}</h3>
               )}
-              <SectionBody section={s} prose={scale.prose} small={scale.small} />
+              <SectionBody section={s} />
               {s.visual && <LessonVisualBlock visual={s.visual} />}
-              <Takeaways section={s} small={scale.small} />
+              <Takeaways section={s} />
             </section>
           ))}
           <button
             type="button"
             onClick={finish}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-3 text-[14px] font-extrabold text-white min-h-[48px] hover:bg-blue-700"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-extrabold text-lime min-h-[48px] hover:bg-black"
           >
             I&apos;ve read this <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       ) : (
-        <div className="mt-4">
-          <div className="mt-5 animate-fade-up" key={index}>
+        <div className="mt-6">
+          <div className="animate-fade-up" key={index}>
             {section.heading && (
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-900 font-display text-[13px] font-semibold text-white">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="font-display text-[21px] font-semibold leading-snug text-black">
-                  {section.heading}
-                </h3>
-              </div>
+              <h3 className="font-display text-[1.6rem] font-semibold leading-snug text-ink">
+                {section.heading}
+              </h3>
             )}
-            <SectionBody section={section} prose={scale.prose} small={scale.small} />
+            <SectionBody section={section} />
             {section.visual && <LessonVisualBlock visual={section.visual} />}
-            <Takeaways section={section} small={scale.small} />
+            <Takeaways section={section} />
             {section.check && (
               <CheckBlock
                 check={section.check}
                 chosen={chosen}
                 onChoose={(choice) => setAnswers((a) => ({ ...a, [index]: choice }))}
-                prose={scale.prose}
-                small={scale.small}
               />
             )}
           </div>
 
-          <div className="mt-4 flex items-center gap-2">
+          <div className="mt-8 flex items-center gap-2">
             {index > 0 && (
               <button
                 type="button"
                 onClick={() => setIndex((i) => Math.max(0, i - 1))}
-                className="rounded-2xl border border-gray-200 bg-white px-4 py-2.5 text-[13px] font-extrabold text-gray-600 min-h-[44px] hover:bg-gray-50 pressable"
+                className="rounded-full border border-ink/10 bg-white px-5 py-2.5 text-sm font-extrabold text-ink-soft min-h-[48px] hover:bg-cream pressable"
               >
                 Back
               </button>
@@ -402,8 +377,8 @@ export default function TeachSections({
                 else finish()
               }}
               disabled={!canAdvance}
-              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-2xl py-2.5 text-[13px] font-extrabold text-white min-h-[44px] transition-colors pressable ${
-                canAdvance ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-300 cursor-not-allowed'
+              className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-extrabold min-h-[48px] transition-colors pressable ${
+                canAdvance ? 'bg-ink text-lime hover:bg-black' : 'cursor-not-allowed bg-ink/10 text-ink/40'
               }`}
             >
               {index + 1 < sections.length ? 'Next section' : 'Recap'}

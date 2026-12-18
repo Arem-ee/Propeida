@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, CheckCircle, ChevronDown, Lightbulb, Target } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, CheckCircle, ChevronDown, Lightbulb, Target } from 'lucide-react'
 import { celebrate } from '@/lib/celebrate'
 import { MascotExplains, MascotMisconception } from '@/components/celebrations/speech-bubble'
 import { WorkedSteps } from '@/components/celebrations/worked-steps'
@@ -375,6 +375,11 @@ export default function LessonPlayer({
   const [reflectionError, setReflectionError] = useState<string | null>(null)
   // Frozen at first render: "review in N days" must not shift under re-renders.
   const [nowMs] = useState(() => Date.now())
+  // Mirrored from TeachSections so the desktop rail can show where the
+  // learner is without owning the reading state.
+  const [teachIndex, setTeachIndex] = useState(0)
+  const [teachVisited, setTeachVisited] = useState(0)
+  const [teachMode, setTeachMode] = useState<'cards' | 'all'>('all')
 
   const next = () => setPhaseIdx((i) => Math.min(i + 1, phases.length - 1))
 
@@ -459,8 +464,9 @@ export default function LessonPlayer({
   const teachGate = (hasSectionChecks && !sectionsDone) || (Boolean(microCheck) && !microCheckDone)
 
   return (
-    <div className="lesson-reader mx-auto">
-      <header className="sticky top-16 z-30 -mx-4 mb-8 border-b border-ink/5 bg-paper/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-0">
+    <div className="lesson-grid mx-auto max-w-6xl">
+      <div className="lesson-reader mx-auto w-full">
+      <header className="sticky top-16 z-30 mb-8 border-b border-ink/5 bg-paper/85 py-3 backdrop-blur lg:top-0">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <Link
@@ -528,6 +534,9 @@ export default function LessonPlayer({
               summary={note.summary}
               sections={coreSections}
               onComplete={() => setSectionsDone(true)}
+              onIndexChange={setTeachIndex}
+              onVisitedChange={setTeachVisited}
+              onModeChange={setTeachMode}
             />
           </div>
           {/* One shared depth module, after all core sections are read (or
@@ -792,6 +801,92 @@ export default function LessonPlayer({
           </div>
         </section>
       )}
+      </div>
+
+      {/* Desktop rail: composition, not more content. It answers three
+          questions the reading column cannot show at once: where you are,
+          what the lesson covers, and what comes after. */}
+      <aside className="hidden xl:block">
+        <div className="sticky top-6 space-y-4">
+          <div className="rounded-2xl bg-white p-5 shadow-card">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Your place</p>
+            <ol className="mt-3 space-y-2.5">
+              {phases.map((p, i) => {
+                const state = i < phaseIdx ? 'done' : i === phaseIdx ? 'now' : 'next'
+                return (
+                  <li key={p} className="flex items-center gap-2.5">
+                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${
+                      state === 'done'
+                        ? 'bg-ink text-lime'
+                        : state === 'now'
+                          ? 'bg-lime text-ink'
+                          : 'bg-cream text-ink-soft/60'
+                    }`}>
+                      {state === 'done' ? <Check className="h-3 w-3" strokeWidth={3} /> : i + 1}
+                    </span>
+                    <span className={`text-xs font-extrabold ${state === 'now' ? 'text-ink' : 'text-ink-soft/70'}`}>
+                      {PHASE_LABEL[p]}
+                    </span>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+
+          {coreSections.length > 0 && (
+            <div className="rounded-2xl bg-white p-5 shadow-card">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">In this lesson</p>
+              {phase === 'teach' && teachMode === 'cards' && (
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
+                    <span>{Math.min(teachVisited + 1, coreSections.length)} of {coreSections.length}</span>
+                    <span>{Math.round((Math.min(teachVisited + 1, coreSections.length) / coreSections.length) * 100)}%</span>
+                  </div>
+                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cream">
+                    <div
+                      className="h-full rounded-full bg-ink transition-all duration-300"
+                      style={{ width: `${(Math.min(teachVisited + 1, coreSections.length) / coreSections.length) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+              <ol className="mt-3 space-y-2">
+                {coreSections.map((section, i) => {
+                  const trackable = phase === 'teach' && teachMode === 'cards'
+                  const current = trackable && i === teachIndex
+                  const visited = trackable && i <= teachVisited
+                  return (
+                    <li key={i} className="flex gap-2.5 text-xs font-bold">
+                      <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-extrabold ${
+                        current
+                          ? 'bg-lime text-ink'
+                          : visited
+                            ? 'bg-ink text-lime'
+                            : 'bg-cream text-ink-soft/60'
+                      }`}>
+                        {visited && !current ? <Check className="h-2.5 w-2.5" strokeWidth={3} /> : i + 1}
+                      </span>
+                      <span className={`min-w-0 pt-0.5 ${current ? 'text-ink' : visited ? 'text-ink-soft' : 'text-ink-soft/60'}`}>
+                        {section.heading || (i === 0 ? 'Introduction' : `Section ${i + 1}`)}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          )}
+
+          {nextLesson && (
+            <Link href={nextLesson.href} className="group block rounded-2xl bg-ink p-5 text-white shadow-card">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-lime">After this</p>
+              <p className="mt-1 font-display text-base font-medium leading-snug">{nextLesson.topic}</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-extrabold text-white/60 transition-colors group-hover:text-white">
+                Next lesson <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          )}
+        </div>
+      </aside>
     </div>
   )
 }

@@ -132,15 +132,38 @@ body[data-theme='sunlight'] {
    lib/settings.ts, so a preference change restyles the lesson without
    re-rendering it. Width is the reader column; leading is inherited by
    prose only, so snug controls keep their own leading. */
+/* The column is capped only below the rail breakpoint. On wide screens the
+   lesson grid (main column + rail) owns the width instead. */
 .lesson-reader {
-  max-width: 42rem;
   --lesson-leading: 1.85;
 }
-html[data-reading-width='wide'] .lesson-reader {
-  max-width: 56rem;
+@media (max-width: 1279px) {
+  .lesson-reader {
+    max-width: 38rem;
+  }
+  html[data-reading-width='wide'] .lesson-reader {
+    max-width: 46rem;
+  }
 }
 html[data-line-height='snug'] .lesson-reader {
   --lesson-leading: 1.55;
+}
+
+/* Lesson composition: a book-like reading column beside a fixed rail.
+   The measure stays around 65-70 characters; wide swaps the column, never
+   the rail. */
+.lesson-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 1280px) {
+  .lesson-grid {
+    grid-template-columns: minmax(0, 38rem) 17rem;
+    justify-content: center;
+  }
+  html[data-reading-width='wide'] .lesson-grid {
+    grid-template-columns: minmax(0, 46rem) 17rem;
+  }
 }
 .lesson-prose {
   line-height: var(--lesson-leading);
