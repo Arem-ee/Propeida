@@ -114,9 +114,9 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       {/* Close-out: proof first */}
-      <div className="rounded-3xl border-2 border-emerald-200 bg-emerald-50/60 p-5 sm:p-7 text-center animate-pop">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-emerald-700">All done</p>
-        <h1 className="mt-1.5 font-display text-3xl sm:text-4xl font-medium text-black">
+      <div className="rounded-[28px] bg-white p-5 shadow-card sm:p-7 text-center animate-pop">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">All done</p>
+        <h1 className="mt-1.5 font-display text-3xl sm:text-4xl font-semibold text-ink">
           {correctCount}/{totalCount} · {accuracyPct}%
         </h1>
         <p className="mt-1.5 text-sm font-semibold text-ink-soft">Here&apos;s what stuck.</p>
@@ -124,7 +124,7 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
         {isPro && (secured.length > 0 || developing.length > 0) && (
           <ul className="mt-4 space-y-2 text-left">
             {secured.map((sb) => (
-              <li key={sb.subjectId} className="flex items-center gap-2 rounded-2xl bg-white/70 border border-emerald-200 px-4 py-2.5 text-sm font-extrabold text-emerald-800">
+              <li key={sb.subjectId} className="flex items-center gap-2 rounded-2xl bg-emerald-50 px-4 py-2.5 text-sm font-extrabold text-emerald-800">
                 <Check className="h-4 w-4 shrink-0 text-emerald-600" strokeWidth={3} />
                 {sb.name} — secured ({sb.correct}/{sb.total})
               </li>
@@ -132,7 +132,7 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
             {developing.map((sb) => {
               const when = daysUntil(data.nextReview[sb.subjectId])
               return (
-                <li key={sb.subjectId} className="flex items-center gap-2 rounded-2xl bg-white/70 border border-amber-200 px-4 py-2.5 text-sm font-extrabold text-amber-800">
+                <li key={sb.subjectId} className="flex items-center gap-2 rounded-2xl bg-amber-50 px-4 py-2.5 text-sm font-extrabold text-amber-800">
                   <Clock className="h-4 w-4 shrink-0 text-amber-600" />
                   {sb.name} — developing{when ? `, back ${when}` : ''}
                 </li>
@@ -144,7 +144,7 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
         {data.weakestSubject ? (
           <Link
             href="/practice"
-            className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[48px] pressable"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-lime hover:bg-black min-h-[48px] pressable"
           >
             <Target className="h-4 w-4" />
             Work on {data.weakestSubject.name} next
@@ -152,7 +152,7 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
         ) : (
           <Link
             href="/practice"
-            className="mt-5 inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[48px] pressable"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-lime hover:bg-black min-h-[48px] pressable"
           >
             Practise again
             <ArrowRight className="h-4 w-4" />
@@ -168,8 +168,8 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
       )}
 
       {data.session.mode === 'mock' ? (
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
-          <h2 className="font-display text-xl font-medium text-black">What cost you marks today</h2>
+        <div className="rounded-[28px] bg-white p-5 shadow-card sm:p-6">
+          <h2 className="font-display text-xl font-medium text-ink">What cost you marks today</h2>
           <p className="mt-1 text-sm font-semibold leading-relaxed text-ink-soft">
             The papers stay closed for a mock. Here is where to point your practice next.
           </p>
@@ -178,10 +178,10 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
               data.topicBreakdown.map((topic) => (
                 <div
                   key={topic.slug}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-amber-100 bg-amber-50/60 px-4 py-3"
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-amber-50/70 px-4 py-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-extrabold leading-snug text-black">{topic.name}</p>
+                    <p className="text-sm font-extrabold leading-snug text-ink">{topic.name}</p>
                     <p className="text-[10px] font-bold uppercase tracking-wide text-amber-700">
                       {topic.subjectName} · {topic.missCount} of {topic.total} missed
                     </p>
@@ -193,14 +193,14 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
                 </div>
               ))
             ) : (
-              <p className="rounded-2xl border border-blue-100 bg-blue-50/50 px-4 py-3 text-sm font-semibold leading-relaxed text-ink-soft">
+              <p className="rounded-2xl bg-cream px-4 py-3 text-sm font-semibold leading-relaxed text-ink-soft">
                 This paper did not carry topic tags, so the honest signal is your subject split above. Your weakest subject is where the next marks are sitting.
               </p>
             )}
           </div>
           <Link
             href="/learn"
-            className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-2xl border-2 border-blue-600 px-5 py-2 text-sm font-extrabold text-blue-700 hover:border-blue-700 hover:bg-blue-50"
+            className="mt-4 inline-flex min-h-[48px] items-center gap-2 rounded-full bg-ink px-5 py-2 text-sm font-extrabold text-lime hover:bg-black"
           >
             {data.topicBreakdown[0]
               ? `Start with ${data.topicBreakdown[0].name}`
@@ -211,8 +211,8 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
       ) : (
         <>
           {/* Review: wrong first */}
-          <div className="rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
-            <h2 className="font-display text-xl font-medium text-black mb-4">Review</h2>
+          <div className="rounded-[28px] bg-white p-5 shadow-card sm:p-6">
+            <h2 className="font-display text-xl font-medium text-ink mb-4">Review</h2>
             <div className="space-y-3">
               {[...data.questions]
                 .sort((a, b) => Number(a.isCorrect === true) - Number(b.isCorrect === true))
@@ -222,9 +222,7 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
               return (
                 <div
                   key={q.questionId}
-                  className={`rounded-2xl border-2 overflow-hidden transition-all ${
-                    unanswered ? 'border-gray-200' : q.isCorrect ? 'border-emerald-200' : 'border-amber-200'
-                  }`}
+                  className="rounded-2xl bg-cream/50 overflow-hidden transition-all"
                 >
                   <button
                     onClick={() => toggle(q.questionId)}
@@ -259,8 +257,8 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
                           )
                         })}
                       </div>
-                      <div className="rounded-2xl bg-blue-50/50 border border-blue-100 p-3.5">
-                        <p className="flex items-center gap-1.5 font-display text-sm font-medium text-blue-900 mb-1">
+                      <div className="rounded-2xl bg-white p-3.5">
+                        <p className="flex items-center gap-1.5 font-display text-sm font-medium text-ink mb-1">
                           <BookOpen className="h-3.5 w-3.5" />
                           Explanation
                         </p>
@@ -268,7 +266,7 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
                         {q.steps && q.steps.length > 0 && <WorkedSteps steps={q.steps} />}
                       </div>
                       {!q.isCorrect && q.misconception && (
-                        <div className="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3.5">
+                        <div className="rounded-2xl bg-amber-50 p-3.5">
                           <p className="text-[13px] font-extrabold text-amber-800 mb-1">
                             Why this tempts: {q.misconception.name}
                           </p>
@@ -276,7 +274,7 @@ export default function ResultsPage({ params }: { params: Promise<{ sessionId: s
                           {q.misconception.repairHref && (
                             <Link
                               href={q.misconception.repairHref}
-                              className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-extrabold text-blue-700 min-h-[40px]"
+                              className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-extrabold text-ink underline underline-offset-2 min-h-[40px]"
                             >
                               Open the repair lesson
                             </Link>

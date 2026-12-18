@@ -172,7 +172,7 @@ export default function HomeTour({ enabled = true }: { enabled?: boolean }) {
       </button>
       {/* Tooltip */}
       <div
-        className="absolute rounded-2xl border border-blue-100 bg-white p-4 shadow-[0_20px_50px_-20px_rgba(9,14,28,0.6)] animate-pop-in max-w-[320px]"
+        className="absolute rounded-2xl bg-white p-4 shadow-float animate-pop-in max-w-[320px]"
         style={{ top: Math.max(76, bubbleTop), left: bubbleLeft, width: bubbleWidth }}
       >
         <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-blue-700">

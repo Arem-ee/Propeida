@@ -14,11 +14,11 @@ import { fetchCurrentStreak } from '@/lib/streak'
 
 export const metadata = { title: 'Progress' }
 
-const STATUS_CARD: Record<string, { border: string }> = {
-  secured: { border: 'border-emerald-200 bg-emerald-50/50' },
-  developing: { border: 'border-amber-200 bg-amber-50/50' },
-  fragile: { border: 'border-amber-200 bg-amber-50/50' },
-  'not-started': { border: 'border-gray-200 bg-white' },
+const STATUS_DOT: Record<string, string> = {
+  secured: 'bg-emerald-500',
+  developing: 'bg-amber-500',
+  fragile: 'bg-amber-500',
+  'not-started': 'bg-ink/20',
 }
 
 interface ProgressRow extends ProgressSubject {
@@ -151,10 +151,11 @@ export default async function ProgressPage({
 
   const header = (
     <div className="mb-7">
-      <h1 className="font-display text-[32px] font-semibold leading-tight text-black sm:text-4xl">
+      <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">Your evidence</p>
+      <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.05] text-ink sm:text-[2.6rem]">
         Progress
       </h1>
-      <p className="mt-1.5 text-[15px] font-semibold text-ink-soft">
+      <p className="mt-2 text-base font-semibold text-ink-soft">
         {noSubjectsChosen
           ? 'Choose your subjects to see progress for them here'
           : isNew || totalCount === 0
@@ -216,10 +217,10 @@ export default async function ProgressPage({
         panels={{
           overview: (
             <div className="space-y-5">
-              <div className="flex items-center gap-3 rounded-3xl border border-blue-100 bg-white p-4">
-                <Target className="h-5 w-5 shrink-0 text-blue-600" aria-hidden="true" />
+              <div className="flex items-center gap-3 rounded-2xl bg-cream px-4 py-3.5">
+                <Target className="h-5 w-5 shrink-0 text-ink" aria-hidden="true" />
                 <div className="min-w-0">
-                  <p className="text-sm font-extrabold text-black">
+                  <p className="text-sm font-extrabold text-ink">
                     {activity.due > 0
                       ? `${activity.due} review${activity.due === 1 ? '' : 's'} waiting`
                       : 'Nothing due right now'}
@@ -240,22 +241,23 @@ export default async function ProgressPage({
                 <p className="mb-3 text-[11px] font-semibold text-gray-500">
                   The number is how accurate your answers have been so far, not how much of the subject you have covered.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {rows.map((s, idx) => {
-                    const style = STATUS_CARD[s.status] ?? STATUS_CARD['not-started']!
+                    const dot = STATUS_DOT[s.status] ?? STATUS_DOT['not-started']!
                     const reviewAt = nextReviews[s.subjectId] ?? null
                     const shortCopy =
                       s.status === 'not-started'
                         ? s.hasContent ? 'Not started' : 'Coming soon'
                         : dueCopy(reviewAt)
                     return (
-                      <div key={s.subjectId} className={`rounded-3xl border-2 p-5 animate-fade-up ${style.border}`} style={{ animationDelay: `${Math.min(8, idx) * 40}ms` }}>
-                        <div className="flex items-center gap-4">
-                          <MasteryRing score={s.score} />
-                          <div className="min-w-0 flex-1">
-                            <span className="block truncate font-display text-xl font-medium text-black">{s.subjectName}</span>
-                            <p className="mt-1.5 text-xs font-bold text-ink-soft">{shortCopy}</p>
-                          </div>
+                      <div key={s.subjectId} className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-card animate-fade-up" style={{ animationDelay: `${Math.min(8, idx) * 40}ms` }}>
+                        <MasteryRing score={s.score} size={72} />
+                        <div className="min-w-0 flex-1">
+                          <span className="block truncate font-display text-lg font-medium text-ink">{s.subjectName}</span>
+                          <p className="mt-1 flex items-center gap-1.5 text-xs font-bold text-ink-soft">
+                            <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} />
+                            {shortCopy}
+                          </p>
                         </div>
                       </div>
                     )
@@ -266,24 +268,24 @@ export default async function ProgressPage({
           ),
           recall: (
             <div className="space-y-5">
-              <div className="rounded-3xl border border-amber-200 bg-amber-50/60 p-5">
+              <div className="rounded-2xl bg-amber-50/70 p-5">
                 <p className="text-sm font-extrabold text-amber-900">What this tab can and cannot tell you</p>
                 <p className="mt-1.5 text-[13px] font-semibold leading-relaxed text-amber-900">
                   It shows the accuracy recorded in your finished practice and mocks, and how many reviews are waiting. It does not measure true retention, because we do not yet track which answers were scheduled reviews. Treat it as a record of practice, not a grade.
                 </p>
               </div>
   
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-3xl border border-blue-100 bg-white p-5">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Reviews waiting</p>
-                  <p className="mt-1 font-display text-3xl font-semibold text-black">{activity.due}</p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="rounded-2xl bg-white p-5 shadow-card">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Reviews waiting</p>
+                  <p className="mt-1 font-display text-3xl font-semibold text-ink">{activity.due}</p>
                   <p className="mt-1 text-xs font-semibold text-ink-soft">
                     {activity.due > 0 ? 'A short practice brings these back' : 'Your review queue is clear'}
                   </p>
                 </div>
-                <div className="rounded-3xl border border-blue-100 bg-white p-5">
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Recent accuracy</p>
-                  <p className="mt-1 font-display text-3xl font-semibold text-black">
+                <div className="rounded-2xl bg-white p-5 shadow-card">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Recent accuracy</p>
+                  <p className="mt-1 font-display text-3xl font-semibold text-ink">
                     {accuracy.length > 0
                       ? `${Math.round((accuracy.reduce((sum, item) => sum + item.accuracy, 0) / accuracy.length) * 100)}%`
                       : 'No data yet'}
@@ -295,8 +297,8 @@ export default async function ProgressPage({
               </div>
   
               {accuracy.length > 0 && (
-                <div className="rounded-3xl border border-blue-100 bg-white p-5">
-                  <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+                <div className="rounded-2xl bg-white p-5 shadow-card">
+                  <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
                     Accuracy by session
                   </p>
                   <div className="space-y-2.5">
@@ -305,9 +307,9 @@ export default async function ProgressPage({
                         <span className="w-20 shrink-0 truncate text-xs font-bold text-ink-soft">
                           {formatDay(point.completedAt)}
                         </span>
-                        <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-gray-100">
+                        <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-cream">
                           <span
-                            className="block h-full rounded-full bg-blue-500"
+                            className="block h-full rounded-full bg-ink"
                             style={{ width: `${Math.min(100, Math.max(0, point.accuracy * 100))}%` }}
                           />
                         </span>
@@ -323,8 +325,8 @@ export default async function ProgressPage({
           ),
           history: (
             <div className="space-y-5">
-              <div className="rounded-3xl border border-blue-100 bg-white p-5">
-                <p className="mb-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+              <div className="rounded-2xl bg-white p-5 shadow-card">
+                <p className="mb-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
                   Last 30 days
                 </p>
                 <p className="mb-4 text-[13px] font-semibold leading-relaxed text-ink-soft">
@@ -338,12 +340,12 @@ export default async function ProgressPage({
                       title={`${formatDay(day.day)}: ${day.count}`}
                       className={`h-6 w-6 rounded-md ${
                         day.count === 0
-                          ? 'bg-gray-100'
+                          ? 'bg-cream'
                           : day.count < 3
-                            ? 'bg-blue-200'
+                            ? 'bg-ink/15'
                             : day.count < 8
-                              ? 'bg-blue-400'
-                              : 'bg-blue-700'
+                              ? 'bg-ink/40'
+                              : 'bg-ink'
                       }`}
                     />
                   ))}
@@ -358,7 +360,7 @@ export default async function ProgressPage({
                   </p>
                 </div>
                 {history.length === 0 ? (
-                  <p className="rounded-3xl border border-blue-100/70 bg-white px-5 py-4 text-sm font-semibold text-ink-soft">
+                  <p className="rounded-2xl bg-white px-5 py-4 text-sm font-semibold text-ink-soft shadow-card">
                     You have not finished any practice yet, so your history will appear here
                   </p>
                 ) : (
@@ -379,8 +381,8 @@ export default async function ProgressPage({
         }}
       />
 
-      <div className="mt-6 rounded-3xl bg-ink text-white p-5 sm:p-6 flex items-center gap-2 text-xs font-bold text-gray-500">
-        <CircleDashed className="h-4 w-4 shrink-0 text-gray-500" />
+      <div className="mt-6 flex items-center gap-2 rounded-2xl bg-ink p-5 text-xs font-bold text-white/70 sm:p-6">
+        <CircleDashed className="h-4 w-4 shrink-0 text-lime" />
         When you pause, your progress stays saved and you can pick up where you left off
       </div>
     </div>

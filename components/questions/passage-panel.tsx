@@ -12,7 +12,7 @@ export function PassagePanel({ passage }: { passage: { title?: string; text: str
   const paragraphs = passage.text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean)
 
   return (
-    <div className="mb-5 rounded-2xl border border-blue-100/70 bg-blue-50/30 px-5 py-4">
+    <div className="mb-5 rounded-2xl bg-cream px-5 py-4">
       <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-700/75">
         {passage.title?.trim() ? passage.title : 'Passage'}
       </p>

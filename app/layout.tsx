@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#2563eb',
+  themeColor: '#f5f0e6',
 }
 
 /**
@@ -93,7 +93,11 @@ const APPLY_PREFERENCES = `
 (function () {
   try {
     var font = localStorage.getItem('propeida-font');
-    if (font === 'large' || font === 'standard') document.documentElement.dataset.font = font;
+    if (font === 'large' || font === 'xlarge' || font === 'standard') document.documentElement.dataset.font = font;
+    var lineHeight = localStorage.getItem('propeida-line-height');
+    if (lineHeight === 'snug' || lineHeight === 'relaxed') document.documentElement.dataset.lineHeight = lineHeight;
+    var width = localStorage.getItem('propeida-reading-width');
+    if (width === 'narrow' || width === 'wide') document.documentElement.dataset.readingWidth = width;
     var theme = localStorage.getItem('propeida-theme');
     if (theme === 'cream' || theme === 'sunlight' || theme === 'default') document.body.dataset.theme = theme;
   } catch (e) {}

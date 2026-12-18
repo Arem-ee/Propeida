@@ -129,14 +129,14 @@ function PassageReader({
   }
 
   return (
-    <div className="rounded-2xl border-2 border-blue-100 bg-blue-50/40 p-4 sm:p-5">
-      <p className="font-display text-lg font-medium text-black">{passage.title}</p>
-      <p className="mt-1 rounded-xl bg-blue-600/10 border border-blue-200 px-3 py-2 text-[13px] font-bold text-blue-800">
+    <div className="rounded-2xl bg-cream/60 p-4 sm:p-5">
+      <p className="font-display text-xl font-medium text-ink">{passage.title}</p>
+      <p className="mt-2 border-l-4 border-lime pl-3 text-[13px] font-bold text-ink-soft">
         Read to find: {passage.purpose}
       </p>
-      <div className="mt-3 space-y-2.5">
+      <div className="mt-4 space-y-3">
         {passage.paragraphs.map((para, pi) => (
-          <p key={pi} className="text-[15px] font-semibold leading-[1.7] text-ink-soft">
+          <p key={pi} className="text-[1.0625rem] font-semibold leading-[1.8] text-ink">
             {splitSentences(para).map((s) => {
               const key = `${pi}:${s.start}`
               const on = tapped.has(key)
@@ -156,17 +156,17 @@ function PassageReader({
         ))}
       </div>
 
-      <div className="mt-4 rounded-2xl bg-white border border-blue-100 p-4">
-        <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500">
+      <div className="mt-4 rounded-2xl bg-white p-4">
+        <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-soft">
           {q.skill} · Q{qi + 1} of {passage.questions.length}
         </p>
-        <p className="mt-1.5 font-display text-lg font-medium text-black">{q.question}</p>
+        <p className="mt-1.5 font-display text-lg font-medium text-ink">{q.question}</p>
 
         {!done && (
           <button
             onClick={checkEvidence}
             disabled={tapped.size === 0}
-            className="mt-3 w-full rounded-2xl border-2 border-dashed border-blue-300 py-2.5 text-[13px] font-extrabold text-blue-700 min-h-[48px] cursor-pointer disabled:opacity-40"
+            className="mt-3 w-full rounded-full border border-dashed border-ink/25 py-2.5 text-[13px] font-extrabold text-ink min-h-[48px] cursor-pointer disabled:opacity-40 hover:border-ink/50"
           >
             {evidenceChecked === false ? 'That is not quite right, so reread and tap again' : 'Tap the evidence first, then check'}
           </button>
@@ -183,30 +183,30 @@ function PassageReader({
                 key={opt.key}
                 disabled={done}
                 onClick={() => setSelected(opt.key)}
-                className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3 text-left min-h-[52px] transition-all ${
+                className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left min-h-[52px] transition-all ${
                   done
                     ? opt.key === q.answer
-                      ? 'border-emerald-500 bg-emerald-50/60'
+                      ? 'border-emerald-500 bg-emerald-50'
                       : isSel
-                        ? 'border-red-400 bg-red-50/60'
-                        : 'border-gray-200 bg-white opacity-70'
+                        ? 'border-amber-500 bg-amber-50'
+                        : 'border-ink/5 bg-white opacity-60'
                     : isSel
-                      ? 'border-blue-600 bg-blue-50/60'
-                      : 'border-gray-200 bg-white'
+                      ? 'border-ink bg-ink text-white'
+                      : 'border-ink/10 bg-white hover:border-ink/30'
                 }`}
               >
-                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold border-2 ${
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${
                   done && opt.key === q.answer
-                    ? 'bg-emerald-500 border-emerald-500 text-white'
+                    ? 'bg-emerald-500 text-white'
                     : done && isSel
-                      ? 'bg-red-500 border-red-500 text-white'
+                      ? 'bg-amber-500 text-white'
                       : isSel
-                        ? 'bg-blue-600 border-blue-600 text-white'
-                        : 'border-gray-300 text-gray-500 bg-white'
+                        ? 'bg-white text-ink'
+                        : 'bg-cream text-ink-soft'
                 }`}>
                   {opt.key}
                 </span>
-                <span className="text-sm font-bold text-black"><MathText text={opt.text} /></span>
+                <span className={`text-sm font-bold ${isSel && !done ? 'text-white' : 'text-ink'}`}><MathText text={opt.text} /></span>
               </button>
             )
           })}
@@ -216,7 +216,9 @@ function PassageReader({
           <button
             onClick={answer}
             disabled={!selected}
-            className="mt-3 w-full rounded-2xl bg-blue-600 py-3 text-sm font-extrabold text-white min-h-[50px] cursor-pointer disabled:opacity-50 disabled:bg-gray-300"
+            className={`mt-3 w-full rounded-full py-3 text-sm font-extrabold min-h-[50px] ${
+              selected ? 'bg-ink text-lime hover:bg-black cursor-pointer' : 'cursor-not-allowed bg-ink/10 text-ink/40'
+            }`}
           >
             Answer
           </button>
@@ -233,7 +235,7 @@ function PassageReader({
             {qi < passage.questions.length - 1 && (
               <button
                 onClick={next}
-                className="w-full rounded-2xl border-2 border-gray-200 bg-white py-3 text-sm font-extrabold text-ink-soft min-h-[50px] cursor-pointer"
+                className="w-full rounded-full bg-white py-3 text-sm font-extrabold text-ink-soft min-h-[50px] cursor-pointer shadow-card hover:text-ink"
               >
                 Next question
               </button>
@@ -258,8 +260,8 @@ export function PairComparator({ pair, onAnswered }: { pair: MinimalPair; onAnsw
   }
 
   return (
-    <div className="rounded-2xl border-2 border-blue-100 bg-blue-50/40 p-4">
-      <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500">Which sentence is correct?</p>
+    <div className="rounded-2xl bg-cream/60 p-4">
+      <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-soft">Which sentence is correct?</p>
       <div className="mt-2.5 grid gap-2">
         {pair.pair.map((sentence, i) => {
           const right = done && i === pair.correctIndex
@@ -269,12 +271,12 @@ export function PairComparator({ pair, onAnswered }: { pair: MinimalPair; onAnsw
               key={i}
               disabled={done}
               onClick={() => choose(i)}
-              className={`rounded-2xl border-2 p-3.5 text-left text-[15px] font-bold min-h-[56px] transition-all cursor-pointer ${
+              className={`rounded-2xl border p-3.5 text-left text-[15px] font-bold min-h-[56px] transition-all cursor-pointer ${
                 right
-                  ? 'border-emerald-500 bg-emerald-50/60 text-black'
+                  ? 'border-emerald-500 bg-emerald-50 text-ink'
                   : wrongPick
-                    ? 'border-red-400 bg-red-50/60 text-black'
-                    : 'border-gray-200 bg-white text-black hover:border-blue-400'
+                    ? 'border-amber-500 bg-amber-50 text-ink'
+                    : 'border-ink/10 bg-white text-ink hover:border-ink/30'
               }`}
             >
               <MathText text={sentence} />
@@ -297,13 +299,13 @@ export function PairComparator({ pair, onAnswered }: { pair: MinimalPair; onAnsw
 export function RebuildCard({ item }: { item: SentenceRebuild }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className="rounded-2xl border-2 border-blue-100 bg-blue-50/40 p-4">
-      <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500">Rebuild it</p>
-      <p className="mt-1.5 text-[15px] font-bold text-black">{item.prompt}</p>
+    <div className="rounded-2xl bg-cream/60 p-4">
+      <p className="text-[11px] font-extrabold uppercase tracking-wider text-ink-soft">Rebuild it</p>
+      <p className="mt-1.5 text-[15px] font-bold text-ink">{item.prompt}</p>
       {!open ? (
         <button
           onClick={() => setOpen(true)}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border-2 border-blue-600 px-4 py-2 text-[13px] font-extrabold text-blue-700 min-h-[44px] cursor-pointer"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[13px] font-extrabold text-lime min-h-[44px] cursor-pointer"
         >
           <Eye className="h-4 w-4" />
           Commit to an answer, then reveal
@@ -323,13 +325,13 @@ export function RebuildCard({ item }: { item: SentenceRebuild }) {
 export function ReflectionCard({ item }: { item: Reflection }) {
   const [open, setOpen] = useState(false)
   return (
-    <div className="rounded-2xl border-2 border-violet-200 bg-violet-50/50 p-4">
-      <p className="text-[11px] font-extrabold uppercase tracking-wider text-violet-700">Your turn to think</p>
-      <p className="mt-1.5 text-[15px] font-bold text-black">{item.prompt}</p>
+    <div className="rounded-2xl bg-grape/10 p-4">
+      <p className="text-[11px] font-extrabold uppercase tracking-wider text-grape">Your turn to think</p>
+      <p className="mt-1.5 text-[15px] font-bold text-ink">{item.prompt}</p>
       {!open ? (
         <button
           onClick={() => setOpen(true)}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-xl border-2 border-violet-400 px-4 py-2 text-[13px] font-extrabold text-violet-700 min-h-[44px] cursor-pointer"
+          className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-grape/40 px-4 py-2 text-[13px] font-extrabold text-grape min-h-[44px] cursor-pointer"
         >
           <Eye className="h-4 w-4" />
           Decide first, then compare

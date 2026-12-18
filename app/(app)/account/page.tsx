@@ -27,12 +27,13 @@ export default async function AccountPage() {
     <div className="mx-auto max-w-2xl animate-fade-up">
       <Link
         href="/progress"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-ink-soft hover:text-blue-700 min-h-[36px]"
+        className="mb-4 inline-flex min-h-[36px] items-center gap-1 text-sm font-bold text-ink-soft hover:text-ink"
       >
         <ArrowLeft className="h-4 w-4" /> Back
       </Link>
       <div className="mb-6">
-        <h1 className="font-display text-[32px] font-semibold leading-tight text-black">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">Your account</p>
+        <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.05] text-ink">
           Profile
         </h1>
       </div>

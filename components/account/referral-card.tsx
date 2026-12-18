@@ -34,13 +34,13 @@ export default function ReferralCard({
         value={inviteUrl}
         aria-label="Your referral link"
         onFocus={(event) => event.currentTarget.select()}
-        className="w-full rounded-2xl border border-blue-100/70 bg-blue-50/40 px-4 py-3 text-xs font-semibold text-ink-soft outline-none focus:ring-2 focus:ring-blue-500"
+        className="w-full rounded-2xl bg-cream px-4 py-3 text-xs font-semibold text-ink-soft outline-none focus:ring-2 focus:ring-ink/20"
       />
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-2 rounded-2xl border border-blue-100/70 bg-white px-4 py-3 text-xs font-extrabold text-blue-700 hover:bg-blue-50 min-h-[48px] cursor-pointer pressable"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-3 text-xs font-extrabold text-lime hover:bg-black min-h-[48px] cursor-pointer pressable"
         >
           {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {copied ? 'Copied' : 'Copy link'}

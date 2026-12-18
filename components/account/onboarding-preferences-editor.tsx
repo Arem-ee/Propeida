@@ -111,7 +111,7 @@ export default function OnboardingPreferencesEditor({
       )}
 
       <div className="space-y-5">
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="font-display text-lg font-medium text-black mb-1">Preparing for</p>
           <div className="mt-2.5 space-y-2">
             {EXAM_TARGETS.map((t) => (
@@ -132,7 +132,7 @@ export default function OnboardingPreferencesEditor({
           </div>
         </div>
 
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="font-display text-lg font-medium text-black mb-1">Subjects</p>
           <p className="mt-0.5 text-[13px] font-semibold text-ink-soft mb-3.5">
             {subjectsPending && selectedSubjects.length === 0
@@ -188,7 +188,7 @@ export default function OnboardingPreferencesEditor({
           )}
         </div>
 
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="font-display text-lg font-medium text-black mb-1">Intended course</p>
           <input
             value={intendedCourse}
@@ -198,7 +198,7 @@ export default function OnboardingPreferencesEditor({
           />
         </div>
 
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="font-display text-lg font-medium text-black mb-1">How did you hear about us?</p>
           <div className="mt-2.5 flex flex-wrap gap-2">
             {HEARD_ABOUT.map((o) => (
@@ -218,7 +218,7 @@ export default function OnboardingPreferencesEditor({
           </div>
         </div>
 
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="font-display text-lg font-medium text-black mb-1">Preferred study time</p>
           <div className="mt-2.5 flex gap-2">
             {STUDY_TIME.map((t) => (
@@ -238,7 +238,7 @@ export default function OnboardingPreferencesEditor({
           </div>
         </div>
 
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="font-display text-lg font-medium text-black mb-1">Target score</p>
           <input
             type="number"
@@ -250,7 +250,7 @@ export default function OnboardingPreferencesEditor({
           />
         </div>
 
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="font-display text-lg font-medium text-black mb-1">Accessibility needs</p>
           <p className="mt-0.5 text-[13px] font-semibold text-ink-soft">You save these to your profile, and they stay separate from the device display options under Settings</p>
           <div className="mt-2.5 space-y-2">

@@ -12,7 +12,7 @@ export default function ProfileEditor({
 }) {
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+      <div className="rounded-[28px] bg-white p-5 shadow-card sm:p-6">
         <div className="flex items-center gap-4">
           <Avatar username={username} size={56} />
           <div className="min-w-0">
@@ -22,7 +22,7 @@ export default function ProfileEditor({
         </div>
         <Link
           href="/auth/set-username?edit=1&next=/account"
-          className="mt-4 inline-flex items-center justify-center rounded-2xl border-2 border-gray-200 bg-white px-5 py-2.5 text-sm font-extrabold text-ink-soft min-h-[48px]"
+          className="mt-4 inline-flex items-center justify-center rounded-full bg-cream px-5 py-2.5 text-sm font-extrabold text-ink-soft min-h-[48px] hover:text-ink"
         >
           Change username
         </Link>

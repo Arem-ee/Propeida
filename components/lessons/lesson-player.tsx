@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle, ChevronDown, Lightbulb, Target } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle, ChevronDown, Lightbulb, Target } from 'lucide-react'
 import { celebrate } from '@/lib/celebrate'
 import { MascotExplains, MascotMisconception } from '@/components/celebrations/speech-bubble'
 import { WorkedSteps } from '@/components/celebrations/worked-steps'
@@ -25,6 +25,20 @@ import TeachSections from './teach-sections'
 import { WorkedExample } from './worked-example'
 import LessonVisualBlock from './visuals'
 import { GlossText } from './gloss-text'
+import ReaderSettings from './reader-settings'
+
+/** One primary action style across the lesson flow. */
+const PRIMARY = 'inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-extrabold transition-all'
+const PRIMARY_ON = 'bg-ink text-lime hover:bg-black'
+const PRIMARY_OFF = 'cursor-not-allowed bg-ink/10 text-ink/40'
+
+const PHASE_LABEL: Record<Phase, string> = {
+  diagnostic: 'Before we start',
+  teach: 'Learn',
+  supported: 'Guided try',
+  independent: 'On your own',
+  done: 'Finished',
+}
 
 type Phase = 'diagnostic' | 'teach' | 'supported' | 'independent' | 'done'
 type Confidence = 'sure' | 'unsure' | null
@@ -49,22 +63,22 @@ function SectionText({ section }: { section: NoteSection }) {
   return (
     <section>
       {section.heading && (
-        <h3 className="font-display text-base font-medium text-black">{section.heading}</h3>
+        <h3 className="font-display text-xl font-semibold text-ink">{section.heading}</h3>
       )}
       {(section.paragraphs ?? []).map((paragraph, i) => (
         isMathOnly(paragraph) ? (
           <MathText key={i} text={paragraph} display />
         ) : (
-          <p key={i} className="mt-2 text-[15px] font-semibold leading-relaxed text-ink">
+          <p key={i} className="mt-4 text-[1.0625rem] font-semibold leading-[1.8] text-ink">
             <GlossText text={paragraph} />
           </p>
         )
       ))}
       {section.bullets.length > 0 && (
-        <ul className="mt-2 space-y-1.5">
+        <ul className="mt-3 space-y-2">
           {section.bullets.map((b, i) => (
-            <li key={i} className="flex gap-2.5 text-sm font-semibold leading-relaxed text-ink-soft">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+            <li key={i} className="flex gap-2.5 text-base font-semibold leading-relaxed text-ink-soft">
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-lime-deep" />
               <GlossText text={b} />
             </li>
           ))}
@@ -88,11 +102,13 @@ interface AttemptFeedback {
 
 function PhaseDots({ phases, current }: { phases: string[]; current: number }) {
   return (
-    <div className="flex items-center gap-1.5" aria-hidden="true">
+    <div className="flex items-center gap-1" aria-hidden="true">
       {phases.map((_, i) => (
         <span
           key={i}
-          className={`h-2 rounded-full transition-all ${i < current ? 'w-6 bg-emerald-500' : i === current ? 'w-6 bg-blue-600' : 'w-2 bg-gray-200'}`}
+          className={`h-1.5 rounded-full transition-all ${
+            i < current ? 'w-4 bg-ink/50' : i === current ? 'w-6 bg-ink' : 'w-1.5 bg-ink/15'
+          }`}
         />
       ))}
     </div>
@@ -101,18 +117,18 @@ function PhaseDots({ phases, current }: { phases: string[]; current: number }) {
 
 function ConfidencePicker({ value, onChange }: { value: Confidence; onChange: (c: Confidence) => void }) {
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-xs font-bold text-gray-500">How sure are you?</span>
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="text-xs font-bold text-ink-soft">How sure are you?</span>
       <div className="flex gap-1.5">
         {(['sure', 'unsure'] as const).map((c) => (
           <button
             key={c}
             onClick={() => onChange(c)}
             aria-pressed={value === c}
-            className={`rounded-xl px-3.5 py-1.5 text-xs font-extrabold min-h-[36px] cursor-pointer transition-all pressable ${
+            className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold min-h-[36px] cursor-pointer transition-all pressable ${
               value === c
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
+                ? 'bg-ink text-lime'
+                : 'bg-cream text-ink-soft hover:text-ink'
             }`}
           >
             {c === 'sure' ? 'Sure' : 'Unsure'}
@@ -178,9 +194,9 @@ function BankQuestion({
 
   return (
     <div>
-      <p className="font-display text-lg sm:text-xl font-medium leading-snug text-black">{question.questionText}</p>
+      <p className="font-display text-xl sm:text-2xl font-medium leading-snug text-ink">{question.questionText}</p>
       {checkError && (
-        <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">
+        <p role="alert" className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">
           {checkError}
         </p>
       )}
@@ -195,30 +211,32 @@ function BankQuestion({
                 key={opt.key}
                 disabled={revealed}
                 onClick={() => setSelected(opt.key)}
-                className={`flex w-full items-center gap-3 rounded-2xl border-2 p-3.5 text-left min-h-[56px] transition-all pressable ${
+                className={`flex w-full items-center gap-3 rounded-2xl border p-3.5 text-left min-h-[56px] transition-all pressable ${
                   revealed
                     ? isCorrectOpt
-                      ? 'border-emerald-500 bg-emerald-50/60 animate-pop-in'
+                      ? 'border-emerald-500 bg-emerald-50 animate-pop-in'
                       : isSel
-                        ? 'border-amber-500 bg-amber-50/60'
-                        : 'border-gray-200 bg-white opacity-70'
+                        ? 'border-amber-500 bg-amber-50'
+                        : 'border-ink/5 bg-white opacity-60'
                       : isSel
-                        ? 'border-blue-600 bg-blue-50/60 shadow-[0_0_0_3px_rgba(37,99,235,0.12)]'
-                        : 'border-gray-200 bg-white hover:border-blue-300'
+                        ? 'border-ink bg-ink text-white'
+                        : 'border-ink/10 bg-white hover:border-ink/30'
                 }`}
               >
-                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold border-2 transition-all ${
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold transition-all ${
                   revealed && isCorrectOpt
-                    ? 'bg-emerald-500 border-emerald-500 text-white'
+                    ? 'bg-emerald-500 text-white'
                     : revealed && isSel
-                      ? 'bg-amber-500 border-amber-500 text-white'
+                      ? 'bg-amber-500 text-white'
                       : isSel
-                        ? 'bg-blue-600 border-blue-600 text-white'
-                        : 'border-gray-300 text-gray-500 bg-white'
+                        ? 'bg-white text-ink'
+                        : 'bg-cream text-ink-soft'
                 }`}>
                   {opt.key}
                 </span>
-                <span className="text-[15px] font-bold text-black"><MathText text={opt.text} /></span>
+                <span className={`text-[15px] font-bold ${isSel && !revealed ? 'text-white' : 'text-ink'}`}>
+                  <MathText text={opt.text} />
+                </span>
               </button>
             )
           })
@@ -227,7 +245,7 @@ function BankQuestion({
             value={textInput ?? ''}
             onChange={(e) => setTextInput(e.target.value)}
             placeholder="Type your answer"
-            className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm min-h-[56px] focus:border-blue-600"
+            className="w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm min-h-[56px] focus:border-ink focus:outline-none focus:ring-4 focus:ring-ink/5"
           />
         )}
       </div>
@@ -242,11 +260,7 @@ function BankQuestion({
               !confidence ||
               checking
             }
-            className={`w-full rounded-2xl py-3.5 text-[15px] font-extrabold text-white min-h-[52px] transition-all ${
-              hasAnswer && confidence && !checking
-                ? 'bg-blue-600 hover:bg-blue-700 shadow-[0_12px_28px_-12px_rgba(37,99,235,0.7)]'
-                : 'bg-gray-300'
-            }`}
+            className={`${PRIMARY} ${hasAnswer && confidence && !checking ? PRIMARY_ON : PRIMARY_OFF}`}
           >
             {checking ? 'Checking your answer' : ctaLabel}
           </button>
@@ -256,18 +270,18 @@ function BankQuestion({
       {feedback && (
         <div className="mt-4 space-y-3 animate-fade-up">
           {feedback.graded ? (
-            <div className={`rounded-2xl border px-4 py-3.5 font-display text-lg font-medium animate-pop-in ${
-              feedback.isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-800'
+            <div className={`rounded-2xl px-4 py-3.5 font-display text-lg font-medium animate-pop-in ${
+              feedback.isCorrect ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-800'
             }`}>
               {feedback.isCorrect ? 'You got it right' : `Not quite, the answer is ${feedback.correctAnswer}`}
             </div>
           ) : (
             <>
-              <div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3.5 font-display text-lg font-medium text-blue-800">
+              <div className="rounded-2xl bg-blue-50 px-4 py-3.5 font-display text-lg font-medium text-blue-800">
                 You submitted your answer, so here is the model answer
               </div>
               {feedback.correctAnswer && (
-                <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+                <div className="rounded-2xl bg-emerald-50 p-4">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">Model answer</p>
                   <p className="mt-1 text-sm font-semibold leading-relaxed text-ink-soft">{feedback.correctAnswer}</p>
                 </div>
@@ -445,20 +459,37 @@ export default function LessonPlayer({
   const teachGate = (hasSectionChecks && !sectionsDone) || (Boolean(microCheck) && !microCheckDone)
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-700">
-          {subjectLabel} · {note.topic}
-        </p>
-        <PhaseDots phases={phases} current={phaseIdx} />
-      </div>
+    <div className="lesson-reader mx-auto">
+      <header className="sticky top-16 z-30 -mx-4 mb-8 border-b border-ink/5 bg-paper/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-0">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <Link
+              href={`/learn/${note.subject}`}
+              className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-ink"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> {subjectLabel}
+            </Link>
+            <p className="mt-0.5 truncate font-display text-lg font-medium leading-tight text-ink">{note.topic}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
+            <div className="hidden flex-col items-end gap-1 sm:flex">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
+                {PHASE_LABEL[phase]}
+              </span>
+              <PhaseDots phases={phases} current={phaseIdx} />
+            </div>
+            <ReaderSettings />
+          </div>
+        </div>
+      </header>
 
       {/* 1 — Diagnostic: retrieve before teaching */}
       {phase === 'diagnostic' && diagnostic && (
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-6 sm:p-8 shadow-[0_2px_16px_-8px_rgba(16,28,51,0.15)] animate-fade-up" key="diagnostic">
-          <p className="font-display text-[22px] font-medium text-black">Before the lesson, one question</p>
-          <p className="mt-1 text-sm font-semibold text-ink-soft">Answer honestly so your starting point reflects what you know</p>
-          <div className="mt-5">
+        <section className="animate-fade-up" key="diagnostic">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">Before we start</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">One question first</h2>
+          <p className="mt-2 text-base font-semibold text-ink-soft">Answer honestly so your starting point reflects what you know</p>
+          <div className="mt-6">
             <BankQuestion
               question={diagnostic}
               attemptType="diagnostic"
@@ -476,44 +507,45 @@ export default function LessonPlayer({
           <button
             onClick={next}
             disabled={!diagnosticDone}
-            className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[15px] font-extrabold text-white min-h-[52px] transition-all ${
-              diagnosticDone ? 'bg-blue-600 hover:bg-blue-700' : 'bg-gray-300 cursor-not-allowed'
-            }`}
+            className={`${PRIMARY} mt-8 ${diagnosticDone ? PRIMARY_ON : PRIMARY_OFF}`}
           >
             Start learning <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
+        </section>
       )}
 
-      {/* 2 — Teach: one concept per card, checks inline, full text on demand.
-          Doing starts as fast as possible; reading never walls it. */}
+      {/* 2 — Teach: the lesson as a page, with checks inline and full text
+          on demand. Doing starts as fast as possible; reading never walls it. */}
       {phase === 'teach' && (
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-6 sm:p-8 shadow-[0_2px_16px_-8px_rgba(16,28,51,0.15)] animate-fade-up" key="teach">
-          <h1 className="font-display text-2xl font-semibold leading-tight text-black">{note.topic}</h1>
-          <p className="mt-2 text-[15px] font-semibold leading-relaxed text-ink-soft">
+        <section className="animate-fade-up" key="teach">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">Lesson</p>
+          <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.1] text-ink sm:text-[2.6rem]">{note.topic}</h1>
+          <p className="mt-3 text-lg font-semibold leading-relaxed text-ink-soft">
             <GlossText text={note.summary} />
           </p>
-          <TeachSections
-            summary={note.summary}
-            sections={coreSections}
-            onComplete={() => setSectionsDone(true)}
-          />
+          <div className="lesson-prose mt-8">
+            <TeachSections
+              summary={note.summary}
+              sections={coreSections}
+              onComplete={() => setSectionsDone(true)}
+            />
+          </div>
           {/* One shared depth module, after all core sections are read (or
               when a lesson carries no core sections at all). */}
           {depthSections.length > 0 && (sectionsDone || coreSections.length === 0) && (
-            <details className="group mt-5 border-t border-gray-100 pt-4">
-              <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/50 px-4 py-3 transition-colors hover:border-blue-300 hover:bg-blue-50">
-                <span className="inline-flex items-center gap-2 text-[13px] font-extrabold normal-case text-blue-900">
-                  <Lightbulb className="h-4 w-4 shrink-0 text-blue-700" aria-hidden="true" />
+            <details className="group mt-10 border-t border-ink/10 pt-6">
+              <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-2 text-sm font-extrabold text-ink">
+                  <Lightbulb className="h-4 w-4 shrink-0 text-ink-soft" aria-hidden="true" />
                   Go deeper
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-extrabold text-blue-700">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-ink-soft">
                   <span className="group-open:hidden">Show more</span>
                   <span className="hidden group-open:inline">Show less</span>
                   <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
                 </span>
               </summary>
-              <div className="mt-4 space-y-5">
+              <div className="lesson-prose mt-4 space-y-7">
                 {depthSections.map((section, sectionIndex) => (
                   <SectionText
                     key={sectionIndex}
@@ -524,54 +556,56 @@ export default function LessonPlayer({
             </details>
           )}
           {microCheck && !hasSectionChecks && !microCheckDone && (
-            <div className="mt-6">
-              <p className="text-[11px] font-extrabold uppercase tracking-wider text-gray-500">Check your understanding</p>
-              <BankQuestion
-                question={microCheck}
-                attemptType="supported"
-                subjectId={subjectId}
-                lessonId={note.id}
-                ctaLabel="Check"
-                onAnswered={(correct, graded) => {
-                  // A free-response micro-check cannot be gated on
-                  // correctness, so the gate becomes "attempted".
-                  if (graded ? correct : true) setMicroCheckDone(true)
-                }}
-              />
+            <div className="mt-10">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">Check your understanding</p>
+              <div className="mt-4">
+                <BankQuestion
+                  question={microCheck}
+                  attemptType="supported"
+                  subjectId={subjectId}
+                  lessonId={note.id}
+                  ctaLabel="Check"
+                  onAnswered={(correct, graded) => {
+                    // A free-response micro-check cannot be gated on
+                    // correctness, so the gate becomes "attempted".
+                    if (graded ? correct : true) setMicroCheckDone(true)
+                  }}
+                />
+              </div>
             </div>
           )}
           {note.examTip && (
-            <div className="mt-6 rounded-2xl border-2 border-amber-200 bg-amber-50 p-4">
-              <p className="font-display text-base font-medium text-amber-900">Exam tip</p>
-              <p className="mt-1 text-sm font-semibold leading-relaxed text-amber-900"><GlossText text={note.examTip as string} /></p>
-            </div>
+            <aside className="mt-10 border-l-4 border-sun pl-4">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Exam tip</p>
+              <p className="mt-1 text-base font-semibold leading-relaxed text-ink"><GlossText text={note.examTip as string} /></p>
+            </aside>
           )}
           {enhancement?.workedExamples?.map((example, i) => (
             <WorkedExample key={i} example={example} />
           ))}
           {enhancement?.vocabulary && enhancement.vocabulary.length > 0 && (
-            <div className="mt-6">
-              <p className="font-display text-lg font-medium text-black">Words to own</p>
-              <p className="mt-1 text-[13px] font-semibold text-ink-soft">
+            <div className="mt-10">
+              <h3 className="font-display text-xl font-medium text-ink">Words to own</h3>
+              <p className="mt-1 text-sm font-semibold text-ink-soft">
                 You get a plain meaning, a contrast word, and a sentence for each word, so say each sentence aloud once
               </p>
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              <dl className="mt-4 divide-y divide-ink/5">
                 {enhancement.vocabulary.map((w) => (
-                  <div key={w.word} className="rounded-2xl border border-blue-100 bg-blue-50/40 p-3.5">
-                    <p className="font-display text-base font-medium text-black"><GlossText text={w.word as string} /></p>
-                    <p className="mt-0.5 text-[13px] font-semibold text-ink-soft"><GlossText text={w.definition as string} /></p>
-                    <p className="mt-1.5 text-xs font-bold text-gray-500">
-                      It does not mean <GlossText text={w.contrast as string} />
-                    </p>
-                    <p className="mt-1 text-[13px] italic font-semibold text-blue-900">“<GlossText text={w.sentence as string} />”</p>
+                  <div key={w.word} className="py-4">
+                    <dt className="font-display text-base font-medium text-ink"><GlossText text={w.word as string} /></dt>
+                    <dd className="mt-1 text-sm font-semibold text-ink-soft">
+                      <GlossText text={w.definition as string} />
+                      <span className="text-ink-soft/70"> · It does not mean <GlossText text={w.contrast as string} /></span>
+                    </dd>
+                    <dd className="mt-1.5 text-sm italic font-semibold text-ink">“<GlossText text={w.sentence as string} />”</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
             </div>
           )}
           {english && (english.passages.length > 0 || english.pairs.length > 0 || english.rebuilds.length > 0 || english.reflections.length > 0) && (
-            <div className="mt-8 space-y-4">
-              <p className="font-display text-lg font-medium text-black">Now use it</p>
+            <div className="mt-10 space-y-4">
+              <h3 className="font-display text-xl font-medium text-ink">Now use it</h3>
               {english.passages.map((p, i) => (
                 <PassageReader
                   key={i}
@@ -597,59 +631,57 @@ export default function LessonPlayer({
           <button
             onClick={next}
             disabled={teachGate}
-            className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[15px] font-extrabold text-white min-h-[52px] transition-all ${
-              teachGate
-                ? 'bg-gray-300 cursor-not-allowed'
-                : 'bg-blue-600 hover:bg-blue-700'
-            }`}
+            className={`${PRIMARY} mt-10 ${teachGate ? PRIMARY_OFF : PRIMARY_ON}`}
           >
             Try it yourself <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
+        </section>
       )}
 
       {/* 3 — Supported attempt: hints on demand */}
       {phase === 'supported' && enhancement?.supported && (
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-6 sm:p-8 shadow-[0_2px_16px_-8px_rgba(16,28,51,0.15)] animate-fade-up" key="supported">
-          <p className="font-display text-[22px] font-medium text-black">Your turn, and you can use hints</p>
-          <p className="mt-2 text-[15px] font-semibold leading-relaxed text-ink-soft"><MathText text={enhancement.supported.question as string} /></p>
-          <div className="mt-4 space-y-3">
+        <section className="animate-fade-up" key="supported">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">Guided try</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">Your turn, with hints</h2>
+          <p className="mt-3 text-lg font-semibold leading-relaxed text-ink"><MathText text={enhancement.supported.question as string} /></p>
+          <div className="mt-6 space-y-3">
             {revealedHints > 0 && revealedHints <= enhancement.supported.hints.length && (
-              <div className="rounded-2xl bg-blue-50/60 border border-blue-100 p-3.5 animate-pop">
+              <div className="rounded-2xl bg-cream p-4 animate-pop">
                 <div className="flex gap-2.5">
-                  <Lightbulb className="h-4 w-4 shrink-0 text-blue-600 mt-0.5" />
-                  <p className="text-sm font-bold text-blue-900">Hint {revealedHints}: <MathText text={enhancement.supported.hints[revealedHints - 1] as string} /></p>
+                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+                  <p className="text-sm font-bold text-ink">Hint {revealedHints}: <MathText text={enhancement.supported.hints[revealedHints - 1] as string} /></p>
                 </div>
               </div>
             )}
             {revealedHints < enhancement.supported.hints.length ? (
               <button
                 onClick={() => setRevealedHints((n) => n + 1)}
-                className="w-full rounded-2xl border-2 border-dashed border-blue-300 py-3 text-sm font-extrabold text-blue-700 min-h-[52px] cursor-pointer"
+                className="w-full rounded-full border border-dashed border-ink/25 py-3 text-sm font-extrabold text-ink min-h-[52px] cursor-pointer transition-colors hover:border-ink/50 hover:bg-white"
               >
                 {revealedHints === 0 ? 'Do you want a hint?' : 'Show me the next hint →'} ({revealedHints}/{enhancement.supported.hints.length} used)
               </button>
             ) : (
-              <p className="text-xs font-bold text-gray-500">You have used all the hints, so work it through and then move on</p>
+              <p className="text-xs font-bold text-ink-soft">You have used all the hints, so work it through and then move on</p>
             )}
           </div>
           <button
             onClick={() => { void recordSupported(); next() }}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-3.5 text-[15px] font-extrabold text-white hover:bg-blue-700 min-h-[52px]"
+            className={`${PRIMARY} mt-8 ${PRIMARY_ON}`}
           >
             Attempt it alone <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
+        </section>
       )}
 
       {/* 5 — Independent: no support, with calibration. A wrong answer
           earns one checkout twin (same skill, new question). */}
       {phase === 'independent' && (
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-6 sm:p-8 shadow-[0_2px_16px_-8px_rgba(16,28,51,0.15)] animate-fade-up" key="independent">
-          <p className="font-display text-[22px] font-medium text-black">Prove it with no help this time</p>
-          <div className="mt-4 space-y-6">
+        <section className="animate-fade-up" key="independent">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">On your own</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">Prove it with no help this time</h2>
+          <div className="mt-6 space-y-8">
             {[...independent, ...twins].map((q, i) => (
-              <div key={q.id} className={i > 0 ? 'border-t border-gray-100 pt-6' : ''}>
+              <div key={q.id} className={i > 0 ? 'border-t border-ink/10 pt-8' : ''}>
                 <BankQuestion
                   question={q}
                   attemptType="independent"
@@ -670,21 +702,21 @@ export default function LessonPlayer({
           <button
             onClick={finish}
             disabled={finishing || independentDone < independent.length + twins.length}
-            className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-[15px] font-extrabold text-white min-h-[52px] transition-all ${
-              finishing || independentDone < independent.length + twins.length ? 'bg-gray-300 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'
-            }`}
+            className={`${PRIMARY} mt-8 ${finishing || independentDone < independent.length + twins.length ? PRIMARY_OFF : PRIMARY_ON}`}
           >
             {finishing ? 'Wrapping up your lesson' : `Finish lesson${independentDone < independent.length + twins.length ? ` (${independentDone}/${independent.length + twins.length} checked)` : ''}`} <ArrowRight className="h-4 w-4" />
           </button>
-        </div>
+        </section>
       )}
 
       {/* 6 — Close-out */}
       {phase === 'done' && (
-        <div className="rounded-3xl border-2 border-emerald-200 bg-emerald-50/60 p-6 sm:p-8 text-center animate-pop-in">
-          <CheckCircle className="mx-auto h-12 w-12 text-emerald-600" strokeWidth={2.5} />
-          <h2 className="mt-3 font-display text-3xl font-medium text-black">You finished this lesson</h2>
-          <p className="mt-2 text-[15px] font-semibold text-ink-soft">
+        <section className="animate-pop-in text-center">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-lime text-ink">
+            <CheckCircle className="h-8 w-8" strokeWidth={2.5} />
+          </span>
+          <h2 className="mt-5 font-display text-3xl font-semibold text-ink sm:text-4xl">Lesson finished</h2>
+          <p className="mt-2 text-base font-semibold text-ink-soft">
             {results.length > 0
               ? `You got ${results.filter(Boolean).length} of ${results.length} checks right`
               : 'You worked through the whole lesson, from the diagnostic to the practice'}
@@ -695,8 +727,8 @@ export default function LessonPlayer({
             </p>
           )}
           {!reflectionSubmitted && (
-            <div className="mt-6">
-              <p className="font-display text-lg font-medium text-black">Teach it to someone else</p>
+            <div className="mx-auto mt-8 max-w-md text-left">
+              <h3 className="font-display text-xl font-medium text-ink">Teach it to someone else</h3>
               <p className="mt-1 text-sm font-semibold text-ink-soft">
                 Explain this concept in your own words, as if you are teaching a friend who missed class
               </p>
@@ -704,7 +736,7 @@ export default function LessonPlayer({
                 value={reflectionText}
                 onChange={(e) => setReflectionText(e.target.value)}
                 placeholder="Write your explanation here"
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm min-h-[56px] focus:border-blue-600"
+                className="mt-3 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm min-h-[56px] focus:border-ink focus:outline-none focus:ring-4 focus:ring-ink/5"
                 rows={3}
               />
               {reflectionError && (
@@ -723,21 +755,21 @@ export default function LessonPlayer({
                   }
                 }}
                 disabled={!reflectionText.trim()}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-3.5 text-[15px] font-extrabold text-white hover:bg-blue-700 min-h-[52px] disabled:bg-gray-400"
+                className={`${PRIMARY} mt-3 ${reflectionText.trim() ? PRIMARY_ON : PRIMARY_OFF}`}
               >
                 Save explanation
               </button>
             </div>
           )}
           {reflectionSubmitted && (
-            <div className="mt-6 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 p-4">
-              <p className="text-sm font-semibold text-emerald-700">Your answer is saved, and thanks for putting it in your own words</p>
-            </div>
+            <p className="mx-auto mt-8 max-w-md rounded-2xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-700">
+              Your answer is saved, and thanks for putting it in your own words
+            </p>
           )}
-          <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href={`/practice?subject=${encodeURIComponent(note.subject)}`}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[48px]"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-lime hover:bg-black"
             >
               <Target className="h-4 w-4" />
               Practise this topic
@@ -745,20 +777,20 @@ export default function LessonPlayer({
             {nextLesson ? (
               <Link
                 href={nextLesson.href}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-gray-200 bg-white px-6 py-3 text-sm font-extrabold text-ink-soft min-h-[48px]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-ink/10 bg-white px-6 py-3 text-sm font-extrabold text-ink-soft hover:border-ink/30"
               >
                 Next: {nextLesson.topic}
               </Link>
             ) : (
               <Link
                 href={`/learn/${note.subject}`}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-gray-200 bg-white px-6 py-3 text-sm font-extrabold text-ink-soft min-h-[48px]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-ink/10 bg-white px-6 py-3 text-sm font-extrabold text-ink-soft hover:border-ink/30"
               >
                 Back to {getSubjectLabel(note.subject as SubjectSlug)}
               </Link>
             )}
           </div>
-        </div>
+        </section>
       )}
     </div>
   )

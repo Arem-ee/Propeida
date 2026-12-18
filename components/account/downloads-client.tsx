@@ -57,7 +57,7 @@ export default function DownloadsClient() {
       </div>
 
       <div className="space-y-4">
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="flex items-center gap-2 font-display text-lg font-medium text-black">
             <HardDrive className="h-5 w-5 text-blue-600" />
             Storage used
@@ -73,7 +73,7 @@ export default function DownloadsClient() {
           </p>
         </div>
 
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
+        <div className="rounded-[28px] bg-white p-5 shadow-card">
           <p className="flex items-center gap-2 font-display text-lg font-medium text-black">
             <Download className="h-5 w-5 text-blue-600" />
             Install Propeida

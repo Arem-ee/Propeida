@@ -174,18 +174,18 @@ export default function MockLauncher({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)] space-y-5">
+      <div className="rounded-[28px] bg-white p-5 sm:p-6 shadow-card space-y-5">
         <div>
-          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Exam</p>
+          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Exam</p>
           <div className="flex flex-wrap gap-2">
             {exams.map((e) => (
               <button
                 key={e.id}
                 onClick={() => { setSelectedExamId(e.id); setSelectedSubjectIds([]); setMockFree(true) }}
-                className={`rounded-2xl px-4 py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all ${
+                className={`rounded-full px-4 py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all ${
                   selectedExamId === e.id
-                    ? 'bg-blue-600 text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.6)]'
-                    : 'bg-gray-100 text-ink-soft hover:bg-blue-50'
+                    ? 'bg-ink text-lime shadow-card'
+                    : 'bg-cream text-ink-soft hover:text-ink'
                 }`}
               >
                 {e.name}
@@ -195,20 +195,20 @@ export default function MockLauncher({
         </div>
 
         {exam && (
-          <div className="flex flex-wrap gap-2 rounded-2xl bg-cream border border-amber-100 px-4 py-3">
+          <div className="flex flex-wrap gap-3 rounded-2xl bg-cream px-4 py-3">
             <span className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-ink">
-              <FileText className="h-4 w-4 text-blue-600" />
+              <FileText className="h-4 w-4 text-ink-soft" />
               {exam.questionCount} questions
             </span>
             <span className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-ink">
-              <Timer className="h-4 w-4 text-blue-600" />
+              <Timer className="h-4 w-4 text-ink-soft" />
               {formatDuration(exam.timeLimitSeconds)}
             </span>
           </div>
         )}
 
         <div>
-          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
             Subjects {isJamb ? '(English plus any 3 others)' : '(optional, and all are picked by default)'}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -224,12 +224,12 @@ export default function MockLauncher({
                   onClick={() => { if (!locked && !short) toggleSubject(subject.id) }}
                   aria-pressed={active || locked}
                   disabled={short}
-                  className={`flex flex-col items-start rounded-2xl px-4 py-2.5 text-left text-sm font-extrabold min-h-[48px] transition-all border-2 ${
+                  className={`flex flex-col items-start rounded-full px-4 py-2.5 text-left text-sm font-extrabold min-h-[48px] transition-all ${
                     active || locked
-                      ? 'border-blue-600 bg-blue-50 text-blue-700'
+                      ? 'bg-ink text-lime'
                       : short
-                        ? 'border-gray-200 bg-gray-50 text-gray-400'
-                        : 'border-gray-200 bg-white text-ink-soft'
+                        ? 'bg-cream text-ink-soft/50'
+                        : 'bg-cream text-ink-soft hover:text-ink'
                   } ${locked ? 'cursor-default' : short ? 'cursor-not-allowed' : 'cursor-pointer'}`}
                 >
                   <span>{subject.name}{locked ? ' · always included' : ''}</span>
@@ -241,7 +241,7 @@ export default function MockLauncher({
             })}
           </div>
           {isJamb && (
-            <p className="mt-2 text-xs font-bold text-gray-500">
+            <p className="mt-2 text-xs font-bold text-ink-soft">
               {electives.length < 3
                 ? `JAMB needs English plus 3 more subjects, and you have picked ${electives.length} of 3`
                 : 'Your paper has English and 3 electives'}
@@ -255,11 +255,11 @@ export default function MockLauncher({
         </div>
 
         {error && (
-          <p className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-bold text-red-700">{error}</p>
+          <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{error}</p>
         )}
 
         {exam && shortfall > 0 && (
-          <p className="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-sm font-bold text-amber-800">
+          <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">
             This paper needs subjects that are ready, so swap a greyed-out subject for one that is available, or check back soon
           </p>
         )}
@@ -274,13 +274,13 @@ export default function MockLauncher({
         <button
           onClick={start}
           disabled={starting || !exam || !bankReady}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-ink py-4 text-[16px] font-extrabold text-white hover:bg-blue-700 min-h-[56px] cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] cursor-pointer transition-all disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
         >
           <Play className="h-5 w-5" />
           {starting ? 'Setting up your mock' : 'Enter mock exam'}
         </button>
         )}
-        <p className="text-center text-xs font-semibold text-gray-500">
+        <p className="text-center text-xs font-semibold text-ink-soft">
           It is timed with no pauses, and your answers save as you go
         </p>
       </div>

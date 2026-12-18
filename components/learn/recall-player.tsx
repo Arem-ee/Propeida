@@ -40,23 +40,25 @@ export default function RecallPlayer({ cards }: { cards: RecallCard[] }) {
 
   if (done) {
     return (
-      <div className="rounded-3xl border-2 border-emerald-200 bg-emerald-50/60 p-6 sm:p-8 text-center animate-pop-in">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" strokeWidth={2.5} />
-        <h2 className="mt-3 font-display text-3xl font-medium text-black">You finished this round</h2>
-        <p className="mt-2 text-[15px] font-semibold text-ink-soft">
+      <div className="rounded-[28px] bg-white p-6 shadow-card sm:p-8 text-center animate-pop-in">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-lime text-ink">
+          <CheckCircle2 className="h-8 w-8" strokeWidth={2.5} />
+        </span>
+        <h2 className="mt-5 font-display text-3xl font-semibold text-ink">You finished this round</h2>
+        <p className="mt-2 text-base font-semibold text-ink-soft">
           You recalled {marked.gotIt} of {marked.gotIt + marked.learning}, and the rest come
           back soon
         </p>
         <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
           <Link
             href="/practice"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-3.5 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[52px] pressable"
+            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-extrabold text-lime hover:bg-black pressable"
           >
             Practise next <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/home"
-            className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-gray-200 bg-white px-6 py-3.5 text-sm font-extrabold text-ink-soft hover:bg-gray-50 min-h-[52px] pressable"
+            className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-cream px-6 py-3.5 text-sm font-extrabold text-ink-soft hover:text-ink pressable"
           >
             Home
           </Link>
@@ -68,20 +70,20 @@ export default function RecallPlayer({ cards }: { cards: RecallCard[] }) {
   const pct = Math.round((index / cards.length) * 100)
 
   return (
-    <div className="rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_16px_-8px_rgba(16,28,51,0.15)] animate-fade-up">
+    <div className="rounded-[28px] bg-white p-5 shadow-card sm:p-6 animate-fade-up">
       <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-cream"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct}
       >
         <div
-          className="h-full rounded-full bg-blue-600 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="h-full rounded-full bg-ink transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ width: `${pct}%` }}
         />
       </div>
-      <p className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+      <p className="mt-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
         Quick recall · {card.subjectName} · {index + 1} of {cards.length}
       </p>
 
@@ -89,18 +91,18 @@ export default function RecallPlayer({ cards }: { cards: RecallCard[] }) {
         key={card.id}
         type="button"
         onClick={() => setFlipped((f) => !f)}
-        className="mt-4 w-full rounded-3xl border-2 border-gray-100 bg-cream p-6 sm:p-8 text-center min-h-[220px] flex flex-col items-center justify-center cursor-pointer pressable animate-pop-in"
+        className="mt-4 w-full rounded-3xl bg-cream p-6 sm:p-8 text-center min-h-[220px] flex flex-col items-center justify-center cursor-pointer pressable animate-pop-in"
       >
         {!flipped ? (
           <>
-            <p className="font-display text-2xl sm:text-3xl font-medium text-black">{card.front}</p>
-            <p className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-blue-700">
+            <p className="font-display text-2xl sm:text-3xl font-medium text-ink">{card.front}</p>
+            <p className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-extrabold text-ink-soft">
               <RotateCcw className="h-4 w-4" /> Tap to see the answer
             </p>
           </>
         ) : (
           <>
-            <p className="font-display text-2xl sm:text-3xl font-medium text-black">{card.back}</p>
+            <p className="font-display text-2xl sm:text-3xl font-medium text-ink">{card.back}</p>
             {card.hint && (
               <p className="mt-3 max-w-md text-sm font-semibold leading-relaxed text-ink-soft">{card.hint}</p>
             )}
@@ -115,7 +117,7 @@ export default function RecallPlayer({ cards }: { cards: RecallCard[] }) {
           type="button"
           disabled={busy || !flipped}
           onClick={() => void mark(true)}
-          className="rounded-2xl border-2 border-emerald-200 bg-emerald-50 px-4 py-4 text-sm font-extrabold text-emerald-700 min-h-[56px] cursor-pointer disabled:opacity-50 pressable"
+          className="rounded-full bg-emerald-50 px-4 py-4 text-sm font-extrabold text-emerald-700 min-h-[56px] cursor-pointer disabled:opacity-50 pressable"
         >
           Got it
         </button>
@@ -123,13 +125,13 @@ export default function RecallPlayer({ cards }: { cards: RecallCard[] }) {
           type="button"
           disabled={busy || !flipped}
           onClick={() => void mark(false)}
-          className="rounded-2xl border-2 border-amber-200 bg-amber-50 px-4 py-4 text-sm font-extrabold text-amber-700 min-h-[56px] cursor-pointer disabled:opacity-50 pressable"
+          className="rounded-full bg-amber-50 px-4 py-4 text-sm font-extrabold text-amber-700 min-h-[56px] cursor-pointer disabled:opacity-50 pressable"
         >
           Still learning
         </button>
       </div>
       {!flipped && (
-        <p className="mt-2.5 text-center text-[12px] font-semibold text-gray-500">
+        <p className="mt-2.5 text-center text-[12px] font-semibold text-ink-soft">
           Flip the card before you mark it
         </p>
       )}

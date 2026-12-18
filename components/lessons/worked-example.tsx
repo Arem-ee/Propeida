@@ -18,39 +18,39 @@ import type { WorkedExample as WorkedExampleData } from '@/lib/lessons'
 export function WorkedExample({ example }: { example: WorkedExampleData }) {
   if (!example || example.steps.length === 0) return null
   return (
-    <div className="mt-6 rounded-2xl border border-blue-100 bg-white p-4 sm:p-5">
-      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-blue-700">
+    <div className="mt-8">
+      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
         Worked example
       </p>
-      <p className="mt-1.5 text-[15px] font-extrabold leading-snug text-black">
+      <p className="mt-1.5 font-display text-lg font-medium leading-snug text-ink">
         <MathText text={example.problem} />
       </p>
-      <ol className="mt-3 space-y-3">
+      <ol className="mt-4 space-y-4 border-l border-ink/10 pl-5">
         {example.steps.map((step, i) => {
           const operation = step.instruction || step.operation
           const why = step.explanation || step.reason
           const working = step.instruction ? '' : step.result
           return (
-            <li key={i} className="rounded-xl border border-blue-100 bg-blue-50/40 p-3">
-              <p className="font-display text-[13px] font-extrabold leading-snug text-black">
+            <li key={i}>
+              <p className="font-display text-[15px] font-extrabold leading-snug text-ink">
                 {step.stepNumber ?? i + 1}. <MathText text={operation} />
               </p>
               {why && (
-                <p className="mt-1 text-[13px] font-semibold leading-relaxed text-ink-soft">
+                <p className="mt-1 text-sm font-semibold leading-relaxed text-ink-soft">
                   <MathText text={why} />
                 </p>
               )}
               {working && (
-                <p className="mt-1.5 rounded-lg border border-blue-100 bg-white/70 px-2.5 py-1.5 font-mono text-[12px] font-semibold leading-snug text-blue-900">
+                <p className="mt-1.5 rounded-xl bg-cream px-3 py-2 font-mono text-[13px] font-semibold leading-snug text-ink">
                   <MathText text={working} />
                 </p>
               )}
               {step.hint && (
                 <details className="mt-1.5">
-                  <summary className="cursor-pointer text-[12px] font-extrabold text-blue-700">
+                  <summary className="cursor-pointer text-xs font-extrabold text-ink-soft hover:text-ink">
                     Stuck? A nudge
                   </summary>
-                  <p className="mt-1 text-[12px] font-semibold leading-relaxed text-ink-soft">
+                  <p className="mt-1 text-xs font-semibold leading-relaxed text-ink-soft">
                     <MathText text={step.hint} />
                   </p>
                 </details>
@@ -60,7 +60,7 @@ export function WorkedExample({ example }: { example: WorkedExampleData }) {
         })}
       </ol>
       {example.finalAnswer && (
-        <p className="mt-3 rounded-xl border-2 border-emerald-200 bg-emerald-50 px-3 py-2 text-[13px] font-extrabold text-emerald-900">
+        <p className="mt-4 rounded-2xl bg-lime px-4 py-3 text-sm font-extrabold text-ink">
           Final answer: <MathText text={example.finalAnswer} />
         </p>
       )}

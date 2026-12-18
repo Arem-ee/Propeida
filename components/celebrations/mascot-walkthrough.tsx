@@ -26,7 +26,7 @@ export function MascotWalkthrough({
       </p>
       <ol className="space-y-3">
         {walkthrough.steps.map((s) => (
-          <li key={s.stepNumber} className="rounded-2xl border border-blue-100 bg-white/70 p-3">
+          <li key={s.stepNumber} className="rounded-2xl bg-cream/70 p-3">
             <p className="font-display text-[13px] font-extrabold text-black">
               {s.stepNumber}. {s.title}
             </p>
@@ -36,7 +36,7 @@ export function MascotWalkthrough({
               </p>
             )}
             {s.workings.length > 0 && (
-              <div className="mt-2 space-y-1 rounded-xl border border-blue-100 bg-blue-50/50 px-3 py-2">
+              <div className="mt-2 space-y-1 rounded-xl bg-white px-3 py-2">
                 {s.workings.map((line, i) => (
                   <p key={i} className="font-mono text-[12px] font-semibold text-blue-900">
                     <MathText text={line} />
@@ -58,7 +58,7 @@ export function MascotWalkthrough({
         </p>
       )}
       {walkthrough.takeawayRule && (
-        <p className="rounded-xl border-2 border-emerald-200 bg-emerald-50 px-3 py-2 text-[12px] font-extrabold text-emerald-900">
+        <p className="rounded-xl bg-lime px-3 py-2 text-[12px] font-extrabold text-ink">
           Remember: <MathText text={walkthrough.takeawayRule} />
         </p>
       )}

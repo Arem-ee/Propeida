@@ -162,7 +162,7 @@ export default function PracticeConfig({
   return (
     <div className="space-y-5">
       {presetSubjects.length > 0 && (
-        <div className="rounded-2xl bg-blue-50 border border-blue-100 px-4 py-3 text-[13px] font-bold text-blue-700">
+        <div className="rounded-2xl border-l-4 border-lime bg-cream px-4 py-3 text-[13px] font-bold text-ink-soft">
           {presetSubjects.length > 1
             ? `You are reviewing ${presetSubjects.map((s) => s.name).join(', ')} and they are already selected below`
             : `This round comes from your review of ${presetSubjects[0]!.name} and that subject is already selected below`}
@@ -170,7 +170,7 @@ export default function PracticeConfig({
       )}
 
       {subjectsPending && (
-        <div className="rounded-2xl bg-blue-50 border border-blue-100 px-4 py-3 text-[13px] font-bold text-blue-700">
+        <div className="rounded-2xl border-l-4 border-sun bg-cream px-4 py-3 text-[13px] font-bold text-ink-soft">
           English is always included in your free questions, so save your other subjects on your <a href="/account" className="underline">Profile</a> first and your free questions will cover them
         </div>
       )}
@@ -178,15 +178,15 @@ export default function PracticeConfig({
       {activeSession && (
         <button
           onClick={() => router.push(`/practice/session/${activeSession.id}`)}
-          className="w-full rounded-3xl border-2 border-amber-200 bg-amber-50 p-5 text-left cursor-pointer"
+          className="w-full rounded-[28px] bg-coral p-5 text-left text-ink shadow-card cursor-pointer transition-transform hover:-translate-y-0.5"
         >
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-700">Resume</p>
-          <p className="mt-1 font-display text-xl font-medium text-black">{activeSession.examName}</p>
-          <p className="text-sm font-semibold text-ink-soft">You have practice in progress</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/60">Resume</p>
+          <p className="mt-1 font-display text-xl font-medium">{activeSession.examName}</p>
+          <p className="text-sm font-semibold text-ink/70">You have practice in progress</p>
         </button>
       )}
 
-      <div className="rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)] space-y-5">
+      <div className="rounded-[28px] bg-white p-5 sm:p-6 shadow-card space-y-5">
         <div>
           <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Exam</p>
           <div className="flex flex-wrap gap-2">
@@ -194,10 +194,10 @@ export default function PracticeConfig({
               <button
                 key={exam.id}
                 onClick={() => { setSelectedExamId(exam.id); setSelectedSubjectIds([]); setSelectedTopicIds([]) }}
-                className={`rounded-2xl px-4 py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all ${
+                className={`rounded-full px-4 py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all ${
                   selectedExamId === exam.id
-                    ? 'bg-blue-600 text-white shadow-[0_8px_20px_-8px_rgba(37,99,235,0.6)]'
-                    : 'bg-gray-100 text-ink-soft hover:bg-blue-50'
+                    ? 'bg-ink text-lime shadow-card'
+                    : 'bg-cream text-ink-soft hover:text-ink'
                 }`}
               >
                 {exam.name}
@@ -219,10 +219,10 @@ export default function PracticeConfig({
                     key={subject.id}
                     onClick={() => toggleSubject(subject.id)}
                     aria-pressed={active}
-                    className={`rounded-2xl px-4 py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all border-2 ${
+                    className={`rounded-full px-4 py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all ${
                       active
-                        ? 'border-blue-600 bg-blue-50 text-blue-700'
-                        : 'border-gray-200 bg-white text-ink-soft'
+                        ? 'bg-ink text-lime'
+                        : 'bg-cream text-ink-soft hover:text-ink'
                     }`}
                   >
                     {subject.name}
@@ -253,10 +253,10 @@ export default function PracticeConfig({
                             key={topic.id}
                             onClick={() => toggleTopic(topic.id)}
                             aria-pressed={active}
-                            className={`rounded-xl px-3 py-1.5 text-[12px] font-extrabold min-h-[34px] cursor-pointer transition-all border-2 ${
+                            className={`rounded-full px-3 py-1.5 text-[12px] font-extrabold min-h-[34px] cursor-pointer transition-all ${
                               active
-                                ? 'border-blue-600 bg-blue-50 text-blue-700'
-                                : 'border-gray-200 bg-white text-ink-soft hover:border-blue-300'
+                                ? 'bg-ink text-lime'
+                                : 'bg-cream text-ink-soft hover:text-ink'
                             }`}
                           >
                             {topic.name}
@@ -267,7 +267,7 @@ export default function PracticeConfig({
                   </div>
                 ))}
               {selectedTopicNames.length > 0 && (
-                <p className="text-[12px] font-bold text-blue-700">
+                <p className="text-[12px] font-bold text-ink">
                   Routing to {selectedTopicNames.length} topic{selectedTopicNames.length === 1 ? '' : 's'}: {selectedTopicNames.slice(0, 3).join(', ')}{selectedTopicNames.length > 3 ? ` and ${selectedTopicNames.length - 3} more` : ''}
                 </p>
               )}
@@ -283,8 +283,8 @@ export default function PracticeConfig({
                 <button
                   key={n}
                   onClick={() => setQuestionCount(n)}
-                  className={`flex-1 rounded-2xl py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all ${
-                    questionCount === n ? 'bg-ink text-white' : 'bg-gray-100 text-ink-soft'
+                  className={`flex-1 rounded-full py-2.5 text-sm font-extrabold min-h-[48px] cursor-pointer transition-all ${
+                    questionCount === n ? 'bg-ink text-lime' : 'bg-cream text-ink-soft'
                   }`}
                 >
                   {n}
@@ -297,7 +297,7 @@ export default function PracticeConfig({
             <select
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
-              className="w-full rounded-2xl border-2 border-gray-200 bg-white px-3 py-2.5 text-sm font-extrabold text-black min-h-[48px]"
+              className="w-full rounded-full border border-ink/10 bg-cream px-4 py-2.5 text-sm font-extrabold text-ink min-h-[48px] focus:border-ink focus:outline-none"
             >
               {DIFFICULTIES.map((d) => (
                 <option key={d.value} value={d.value}>{d.label}</option>
@@ -307,13 +307,13 @@ export default function PracticeConfig({
         </div>
 
         {error && (
-          <p className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-bold text-red-700">{error}</p>
+          <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{error}</p>
         )}
 
         <button
           onClick={handleStart}
           disabled={loading || !selectedExamId || selectedSubjectIds.length === 0}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 py-4 text-[16px] font-extrabold text-white hover:bg-blue-700 shadow-[0_12px_28px_-12px_rgba(37,99,235,0.7)] min-h-[56px] cursor-pointer transition-all disabled:opacity-50"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] cursor-pointer transition-all disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
         >
           <Play className="h-5 w-5" />
           {loading ? 'Setting up your session' : 'Start practising'}

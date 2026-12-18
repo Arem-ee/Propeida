@@ -310,7 +310,7 @@ export function MathText({ text, display }: { text: string; display?: boolean })
     })
   })
   if (displayMode && out.length > 0) {
-    return <div className="my-3 overflow-x-auto rounded-xl border border-blue-100 bg-blue-50/40 px-5 py-4 text-center text-[21px] font-medium text-blue-900">{out}</div>
+    return <div className="my-3 overflow-x-auto rounded-xl bg-cream px-5 py-4 text-center text-[21px] font-medium text-ink">{out}</div>
   }
   return <>{out}</>
 }

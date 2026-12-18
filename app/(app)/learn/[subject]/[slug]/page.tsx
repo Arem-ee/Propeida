@@ -57,14 +57,7 @@ export default async function LessonPage({
   const independent = set ? set.independent.slice(1) : []
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <Link
-        href={`/learn/${note.subject}`}
-        className="mb-4 inline-flex items-center gap-1 text-sm font-bold text-ink-soft hover:text-blue-700 min-h-[36px]"
-      >
-        <ArrowLeft className="h-4 w-4" /> {subjectLabel} lessons
-      </Link>
-
+    <div className="mx-auto max-w-5xl">
       {subjectId ? (
         <LessonPlayer
           note={note}

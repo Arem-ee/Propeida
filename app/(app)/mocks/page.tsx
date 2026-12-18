@@ -103,10 +103,11 @@ export default async function MocksPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-7">
-        <h1 className="font-display text-[32px] font-semibold leading-tight text-black sm:text-4xl">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">Timed practice</p>
+        <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.05] text-ink sm:text-[2.6rem]">
           Mocks
         </h1>
-        <p className="mt-1.5 text-[15px] font-semibold text-ink-soft">
+        <p className="mt-2 text-base font-semibold text-ink-soft">
           {pathLabel ? `${pathLabel} · ` : ''}You sit the real hall under a countdown, with no pauses, and your answers save themselves
         </p>
       </div>
@@ -114,19 +115,19 @@ export default async function MocksPage() {
       {liveOrUpcoming.length > 0 && (
         <Link
           href={`/mocks/event/${liveOrUpcoming[0]!.slug}`}
-          className="mb-5 block overflow-hidden rounded-3xl border border-blue-100/80 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-900 p-5 text-white shadow-[0_24px_48px_-24px_rgba(37,99,235,0.55)] transition-transform hover:-translate-y-0.5"
+          className="mb-5 block overflow-hidden rounded-[28px] bg-ink p-5 text-white shadow-hero transition-transform hover:-translate-y-0.5"
         >
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-200">Mock event · Pro</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-lime">Mock event · Pro</p>
           <h2 className="mt-1 font-display text-2xl font-semibold leading-[1.12] text-white">{liveOrUpcoming[0]!.name}</h2>
-          <p className="mt-1 text-sm font-semibold text-blue-100/90">
+          <p className="mt-1 text-sm font-semibold text-white/60">
             {new Date(liveOrUpcoming[0]!.starts_at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })} to {new Date(liveOrUpcoming[0]!.ends_at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}
           </p>
         </Link>
       )}
 
       {exams.length === 0 ? (
-        <div className="rounded-3xl border-2 border-dashed border-blue-200 bg-white/70 p-8 text-center">
-          <h2 className="font-display text-2xl font-medium text-black">No mocks ready yet</h2>
+        <div className="rounded-[28px] bg-white p-8 text-center shadow-card">
+          <h2 className="font-display text-2xl font-medium text-ink">No mocks ready yet</h2>
           <p className="mx-auto mt-2 max-w-sm text-sm font-semibold text-ink-soft">
             {pathLabel
               ? `We open timed mocks for ${pathLabel} as soon as we finish checking a full exam bank, and lessons and practice are ready now`

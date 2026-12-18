@@ -11,6 +11,59 @@ const PRESENCE_MIN_WEEKLY_ACTIVE = 10
 
 export const metadata = { title: 'Home' }
 
+/**
+ * The hero is always the same dark statement surface: one strong card,
+ * one clear next action. The label chip carries the type, so five very
+ * different situations still read as one voice.
+ */
+function HeroCard({
+  href,
+  tour,
+  label,
+  tone,
+  children,
+}: {
+  href?: string
+  tour?: boolean
+  label: string
+  tone: string
+  children: React.ReactNode
+}) {
+  const className =
+    `group relative overflow-hidden rounded-[32px] bg-ink p-6 text-white shadow-hero sm:col-span-2 sm:p-8 animate-fade-up ${href ? 'card-lift' : ''}`
+  const inner = (
+    <>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-16 h-52 w-52 rounded-full bg-white/5"
+      />
+      <span className={`inline-flex rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] ${tone}`}>
+        {label}
+      </span>
+      {children}
+    </>
+  )
+  const tourAttr = tour ?? Boolean(href)
+  return href ? (
+    <Link href={href} data-tour={tourAttr ? 'hero' : undefined} className={className}>
+      {inner}
+    </Link>
+  ) : (
+    <div data-tour={tourAttr ? 'hero' : undefined} className={className}>
+      {inner}
+    </div>
+  )
+}
+
+function HeroCta({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="mt-5 inline-flex min-h-[52px] items-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-extrabold text-ink">
+      {children}
+      <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+    </span>
+  )
+}
+
 export default async function HomePage() {
   const supabase = await createClient()
   const user = await getCurrentUser()
@@ -53,63 +106,72 @@ export default async function HomePage() {
             : 'start'
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <div className="mb-7">
-        <div className="flex items-center gap-3">
-          <Mascot expression="welcome" size="md" className="shrink-0" priority />
-          <h1 className="font-display text-[32px] font-semibold leading-tight text-black sm:text-4xl">
+    <div className="mx-auto max-w-5xl">
+      <header className="mb-8 flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">
+            Your study desk
+          </p>
+          <h1 className="mt-1.5 font-display text-[34px] font-semibold leading-[1.05] text-ink sm:text-[44px]">
             {username ? `Welcome back, ${username}` : 'Welcome back'}
           </h1>
-        </div>
-        {presence && presence.weeklyActiveStudents >= PRESENCE_MIN_WEEKLY_ACTIVE && (
-          <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-white border border-blue-100 px-3 py-1.5 text-xs font-bold text-ink-soft shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            {presence.weeklyActiveStudents.toLocaleString()} people studied this week
-            {cohort?.verified && cohort.daysLeft !== null && (
-              <span className="text-blue-700">
-                · {cohort.daysLeft} day{cohort.daysLeft === 1 ? '' : 's'} to {cohort.examName}
-              </span>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            {presence && presence.weeklyActiveStudents >= PRESENCE_MIN_WEEKLY_ACTIVE && (
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-bold text-ink-soft shadow-card">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
+                {presence.weeklyActiveStudents.toLocaleString()} people studied this week
+                {cohort?.verified && cohort.daysLeft !== null && (
+                  <span className="text-ink">
+                    · {cohort.daysLeft} day{cohort.daysLeft === 1 ? '' : 's'} to {cohort.examName}
+                  </span>
+                )}
+              </p>
             )}
-          </p>
-        )}
-        {learningDays > 0 && (
-          <p className="chip-glow mt-2.5 ml-2 inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-50 py-1 pl-1 pr-3 text-xs font-extrabold text-amber-800">
-            <Mascot expression="streak" size="xs" motion="flicker" className="shrink-0" />
-            {learningDays} learning {learningDays === 1 ? 'day' : 'days'} so far
-          </p>
-        )}
-
-        {subjectsPending && (
-          <div className="mt-2.5 inline-flex items-center gap-2 rounded-2xl border-2 border-amber-200 bg-amber-50 px-4 py-3">
-            <svg className="h-5 w-5 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M20.386 14.586a5 5 0 10-7.072-7.072 7 7 0 117.072 7.072z" />
-            </svg>
-            <p className="text-xs font-bold text-amber-800">
-              Pick your subjects so your questions and lessons match what you study
-              <Link href="/onboarding" className="underline underline-offset-2 font-extrabold text-amber-900 ml-1">Edit here</Link>
-            </p>
+            {learningDays > 0 && (
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-sun/40 py-1 pl-1 pr-3 text-xs font-extrabold text-ink">
+                <Mascot expression="streak" size="xs" motion="flicker" className="shrink-0" />
+                {learningDays} learning {learningDays === 1 ? 'day' : 'days'} so far
+              </p>
+            )}
           </div>
-        )}
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 auto-rows-min">
+          {subjectsPending && (
+            <div className="mt-3 flex items-start gap-2.5 rounded-2xl bg-sun/30 px-4 py-3">
+              <svg className="mt-0.5 h-5 w-5 shrink-0 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v4m0 4h.01M20.386 14.586a5 5 0 10-7.072-7.072 7 7 0 117.072 7.072z" />
+              </svg>
+              <p className="text-xs font-bold text-ink">
+                Pick your subjects so your questions and lessons match what you study
+                <Link href="/onboarding" className="ml-1 font-extrabold underline underline-offset-2">
+                  Edit here
+                </Link>
+              </p>
+            </div>
+          )}
+        </div>
+        <Mascot expression="welcome" size="md" className="hidden shrink-0 sm:block" priority />
+      </header>
+
+      <div className="grid grid-cols-1 gap-4 auto-rows-min sm:grid-cols-2 lg:gap-5">
         {/* Optional: first-time placement check */}
         {!data.profile?.onboarding_completed && (
           <Link
             href="/diagnostic"
-            className="group sm:col-span-2 rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)] hover:border-blue-300 transition-all card-lift animate-fade-up"
+            className="group relative overflow-hidden rounded-[28px] bg-lime p-6 text-ink shadow-card transition-all card-lift sm:col-span-2 animate-fade-up"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-700">Placement check</p>
-                <h2 className="mt-1 font-display text-[22px] font-medium text-black">Where should you start?</h2>
-                <p className="text-sm font-semibold text-ink-soft mt-0.5">Five quick questions in English and Maths, and your answers show where you should start</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/60">Placement check</p>
+                <h2 className="mt-1.5 font-display text-2xl font-medium">Where should you start?</h2>
+                <p className="mt-1 text-sm font-semibold text-ink/70">
+                  Five quick questions in English and Maths, and your answers show where you should start
+                </p>
               </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
-                <ArrowRight className="h-6 w-6" />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-lime transition-transform group-hover:translate-x-1">
+                <ArrowRight className="h-5 w-5" />
               </span>
             </div>
           </Link>
@@ -117,122 +179,139 @@ export default async function HomePage() {
 
         {/* Hero: the single next action. Secondary modules follow. */}
         {hero === 'mock' && continueSession && (
-          <Link
-            data-tour="hero"
+          <HeroCard
             href={`/mocks/session/${continueSession.id}`}
-            className="group sm:col-span-2 rounded-3xl bg-red-500 p-6 sm:p-8 text-white shadow-[0_20px_44px_-20px_rgba(239,68,68,0.65)] transition-all card-lift animate-fade-up"
+            label="Mock in progress"
+            tone="bg-coral text-ink"
           >
-            <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight">{continueSession.examName}</h2>
-            <p className="mt-1.5 text-[15px] font-semibold text-red-100">Your timed exam is still running and the clock has not stopped</p>
-            <span className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-extrabold text-red-600 min-h-[52px]">
-              Resume mock <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
+            <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl">
+              {continueSession.examName}
+            </h2>
+            <p className="mt-1.5 max-w-xl text-[15px] font-semibold text-white/70">
+              Your timed exam is still running and the clock has not stopped
+            </p>
+            <HeroCta>Resume mock</HeroCta>
+          </HeroCard>
         )}
+
         {hero === 'review' && review.due[0] && (
           !isPro ? (
             <div className="sm:col-span-2">
-            <UpgradeCard
-              title={`You have ${review.due.length} ${review.due.length === 1 ? 'thing' : 'things'} waiting for review`}
-              body="Pro brings each topic back at the moment you are about to forget it"
-              bullets={['You get a review whenever a topic is due', 'Topics you find hard come back sooner']}
-            />
+              <UpgradeCard
+                title={`You have ${review.due.length} ${review.due.length === 1 ? 'thing' : 'things'} waiting for review`}
+                body="Pro brings each topic back at the moment you are about to forget it"
+                bullets={['You get a review whenever a topic is due', 'Topics you find hard come back sooner']}
+              />
             </div>
           ) : (
-          <div data-tour="hero" className="sm:col-span-2 rounded-3xl bg-violet-600 p-6 sm:p-8 text-white shadow-[0_20px_44px_-20px_rgba(139,92,246,0.65)] animate-fade-up">
-            <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight">Today&apos;s review</h2>
-            <Link
-              href="/recall"
-              className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-white/10 border border-white/20 px-4 py-3.5 hover:bg-white/20 transition-all min-h-[52px]"
-            >
-              <span className="text-[15px] font-extrabold text-white">Quick recall</span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-violet-700 shrink-0">
-                Start
-                <ChevronRight className="h-3.5 w-3.5" />
-              </span>
-            </Link>
-            {review.due.length > 1 && (
+            <HeroCard label="Due today" tone="bg-grape text-white" tour>
+              <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl">
+                Today&apos;s review
+              </h2>
               <Link
-                href={`/practice?subjects=${review.due.map((d) => encodeURIComponent(d.subjectSlug)).join(',')}`}
-                className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 transition-all min-h-[52px] hover:shadow-lg"
+                href="/recall"
+                className="mt-4 flex min-h-[52px] items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5 transition-colors hover:bg-white/20"
               >
-                <span className="text-[15px] font-extrabold text-violet-700">Mixed review · {review.due.length} subjects</span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-violet-600 px-3 py-1.5 text-xs font-extrabold text-white shrink-0">
+                <span className="text-[15px] font-extrabold text-white">Quick recall</span>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-lime px-3 py-1.5 text-xs font-extrabold text-ink">
                   Start
                   <ChevronRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
-            )}
-            <div className="mt-4 space-y-2">
-              {review.due.map((item) => (
+              {review.due.length > 1 && (
                 <Link
-                  key={item.subjectId}
-                  href={`/practice?subject=${encodeURIComponent(item.subjectSlug)}`}
-                  className="group flex items-center justify-between gap-3 rounded-2xl bg-white/10 border border-white/20 px-4 py-3.5 hover:bg-white/20 transition-all min-h-[52px]"
+                  href={`/practice?subjects=${review.due.map((d) => encodeURIComponent(d.subjectSlug)).join(',')}`}
+                  className="mt-2 flex min-h-[52px] items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 transition-all hover:shadow-lg"
                 >
-                  <span className="text-[15px] font-extrabold text-white">{item.subjectName}</span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-violet-700 shrink-0">
-                    Review now
-                    <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  <span className="text-[15px] font-extrabold text-grape">
+                    Mixed review · {review.due.length} subjects
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-grape px-3 py-1.5 text-xs font-extrabold text-white">
+                    Start
+                    <ChevronRight className="h-3.5 w-3.5" />
                   </span>
                 </Link>
-              ))}
-            </div>
-          </div>
+              )}
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                {review.due.map((item) => (
+                  <Link
+                    key={item.subjectId}
+                    href={`/practice?subject=${encodeURIComponent(item.subjectSlug)}`}
+                    className="group flex min-h-[52px] items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3.5 transition-all hover:bg-white/15"
+                  >
+                    <span className="text-[15px] font-extrabold text-white">{item.subjectName}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-lime px-3 py-1.5 text-xs font-extrabold text-ink">
+                      Review
+                      <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </HeroCard>
           )
         )}
+
         {hero === 'lesson' && continueLesson && (
-          <Link
-            data-tour="hero"
+          <HeroCard
             href={`/learn/${continueLesson.subject}/${continueLesson.slug}`}
-            className="group sm:col-span-2 rounded-3xl bg-emerald-500 p-6 sm:p-8 text-white shadow-[0_20px_44px_-20px_rgba(16,185,129,0.65)] transition-all card-lift animate-fade-up"
+            label="Next lesson"
+            tone="bg-mint text-ink"
           >
-            <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight">{continueLesson.topic}</h2>
-            <p className="mt-1.5 text-[15px] font-semibold text-emerald-100">You get a quick check, a worked example, and then practice</p>
-            <span className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-extrabold text-emerald-700 min-h-[52px]">
-              Continue <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
+            <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl">
+              {continueLesson.topic}
+            </h2>
+            <p className="mt-1.5 max-w-xl text-[15px] font-semibold text-white/70">
+              You get a quick check, a worked example, and then practice
+            </p>
+            <HeroCta>Continue</HeroCta>
+          </HeroCard>
         )}
+
         {hero === 'practice' && (continueSession || weakest) && (
-          <Link
-            data-tour="hero"
+          <HeroCard
             href={continueSession && continueSession.mode !== 'mock' ? `/practice/session/${continueSession.id}` : practiseHref}
-            className="group sm:col-span-2 rounded-3xl bg-blue-600 p-6 sm:p-8 text-white shadow-[0_20px_44px_-20px_rgba(37,99,235,0.65)] hover:bg-blue-700 transition-all card-lift animate-fade-up"
+            label="Practice"
+            tone="bg-brand text-white"
           >
-            <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight">
+            <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl">
               {continueSession && continueSession.mode !== 'mock' ? continueSession.examName : (weakest?.subjectName ?? 'Practice')}
             </h2>
-            <span className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-extrabold text-blue-700 min-h-[52px]">
-              Start <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
+            <HeroCta>Start</HeroCta>
+          </HeroCard>
         )}
+
         {hero === 'start' && (
-          <Link
-            data-tour="hero"
-            href="/learn"
-            className="group sm:col-span-2 rounded-3xl bg-blue-600 p-6 sm:p-8 text-white shadow-[0_20px_44px_-20px_rgba(37,99,235,0.65)] hover:bg-blue-700 transition-all card-lift animate-fade-up"
-          >
-            <h2 className="font-display text-3xl sm:text-4xl font-medium leading-tight">Start your first lesson</h2>
-            <span className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-white px-6 py-3 text-sm font-extrabold text-blue-700 min-h-[52px]">
-              Begin <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </span>
-          </Link>
+          <HeroCard href="/learn" label="Start here" tone="bg-lime text-ink">
+            <h2 className="mt-4 font-display text-3xl font-medium leading-tight sm:text-4xl">
+              Start your first lesson
+            </h2>
+            <HeroCta>Begin</HeroCta>
+          </HeroCard>
         )}
 
         {cohort && (
-          <div className="sm:col-span-2 overflow-hidden rounded-3xl bg-black text-white p-5 sm:p-6 shadow-[0_16px_40px_-20px_rgba(0,0,0,0.5)] animate-fade-up" style={{ animationDelay: '80ms' }}>
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-200">
+          <div className="relative overflow-hidden rounded-[28px] bg-ink p-5 text-white shadow-card sm:p-6">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-10 -right-8 h-32 w-32 rounded-full bg-lime/10"
+            />
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-lime">
               Class of {cohort.examName} {cohort.year}
             </p>
-            <p className="mt-1.5 font-display text-xl font-medium leading-snug">
-              {cohort.daysLeft !== null
-                ? `${cohort.daysLeft} day${cohort.daysLeft === 1 ? '' : 's'} to go`
-                : 'There is no official date yet, so keep studying and we will count down when it is announced'}
-            </p>
+            {cohort.daysLeft !== null ? (
+              <>
+                <p className="mt-2 font-display text-5xl font-semibold leading-none">{cohort.daysLeft}</p>
+                <p className="mt-1.5 text-sm font-bold text-white/60">
+                  day{cohort.daysLeft === 1 ? '' : 's'} to go
+                </p>
+              </>
+            ) : (
+              <p className="mt-2 font-display text-xl font-medium leading-snug">
+                There is no official date yet, so keep studying and we will count down when it is announced
+              </p>
+            )}
             {cohort.weeklyActive >= PRESENCE_MIN_WEEKLY_ACTIVE && (
-              <p className="mt-1 text-[13px] font-semibold text-blue-100/80">
+              <p className="mt-3 text-[13px] font-semibold text-white/60">
                 {cohort.weeklyActive.toLocaleString()} people are studying with you this week
               </p>
             )}
@@ -243,14 +322,17 @@ export default async function HomePage() {
         {hero !== 'mock' && continueSession && continueSession.mode === 'mock' ? (
           <Link
             href={`/mocks/session/${continueSession.id}`}
-            className="group sm:col-span-2 rounded-3xl border-2 border-red-200 bg-red-50/60 p-5 sm:p-6 hover:border-red-300 transition-all"
+            className="group rounded-[28px] bg-coral p-5 text-ink shadow-card transition-all card-lift sm:col-span-2 sm:p-6"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="mt-1 font-display text-[22px] font-medium text-black">{continueSession.examName} mock</h2>
-                <p className="text-sm font-semibold text-ink-soft mt-0.5">Your timed exam is still running, so pick up where you left off</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/60">Mock in progress</p>
+                <h2 className="mt-1.5 font-display text-2xl font-medium leading-tight">{continueSession.examName}</h2>
+                <p className="mt-1 text-sm font-semibold text-ink/70">
+                  Your timed exam is still running, so pick up where you left off
+                </p>
               </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-500 text-white transition-transform group-hover:translate-x-1">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-lime transition-transform group-hover:translate-x-1">
                 <ChevronRight className="h-6 w-6" />
               </span>
             </div>
@@ -258,14 +340,17 @@ export default async function HomePage() {
         ) : hero !== 'lesson' && continueLesson ? (
           <Link
             href={`/learn/${continueLesson.subject}/${continueLesson.slug}`}
-            className="group sm:col-span-2 rounded-3xl border-2 border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 hover:border-emerald-300 hover:shadow-[0_16px_40px_-24px_rgba(16,185,129,0.5)] transition-all"
+            className="group rounded-[28px] bg-mint p-5 text-ink shadow-card transition-all card-lift sm:col-span-2 sm:p-6"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="mt-1 font-display text-[22px] font-medium text-black">{continueLesson.topic}</h2>
-                <p className="text-sm font-semibold text-ink-soft mt-0.5">You get a quick check, a worked example, and then practice</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/60">Continue</p>
+                <h2 className="mt-1.5 font-display text-2xl font-medium leading-tight">{continueLesson.topic}</h2>
+                <p className="mt-1 text-sm font-semibold text-ink/70">
+                  You get a quick check, a worked example, and then practice
+                </p>
               </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500 text-white transition-transform group-hover:translate-x-1">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-lime transition-transform group-hover:translate-x-1">
                 <ChevronRight className="h-6 w-6" />
               </span>
             </div>
@@ -273,14 +358,17 @@ export default async function HomePage() {
         ) : hero !== 'practice' && continueSession ? (
           <Link
             href={`/practice/session/${continueSession.id}`}
-            className="group sm:col-span-2 rounded-3xl border-2 border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 hover:border-emerald-300 transition-all"
+            className="group rounded-[28px] bg-white p-5 shadow-card transition-all card-lift sm:col-span-2 sm:p-6"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="mt-1 font-display text-[22px] font-medium text-black">{continueSession.examName}</h2>
-                <p className="text-sm font-semibold text-ink-soft mt-0.5">{continueSession.mode === 'mock' ? 'Your mock exam' : 'Your practice'} is in progress</p>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">In progress</p>
+                <h2 className="mt-1.5 font-display text-2xl font-medium leading-tight text-ink">{continueSession.examName}</h2>
+                <p className="mt-1 text-sm font-semibold text-ink-soft">
+                  {continueSession.mode === 'mock' ? 'Your mock exam' : 'Your practice'} is in progress
+                </p>
               </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500 text-white transition-transform group-hover:translate-x-1">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-transform group-hover:translate-x-1">
                 <ChevronRight className="h-6 w-6" />
               </span>
             </div>
@@ -288,13 +376,11 @@ export default async function HomePage() {
         ) : hero !== 'start' ? (
           <Link
             href="/learn"
-            className="group sm:col-span-2 rounded-3xl bg-blue-600 p-5 sm:p-6 text-white shadow-[0_20px_44px_-20px_rgba(37,99,235,0.65)] hover:bg-blue-700 transition-all"
+            className="group rounded-[28px] bg-brand p-5 text-white shadow-card transition-all card-lift sm:col-span-2 sm:p-6"
           >
             <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="mt-1 font-display text-[22px] font-medium">Start your first lesson</h2>
-              </div>
-              <ChevronRight className="h-7 w-7 text-blue-200 transition-transform group-hover:translate-x-1" />
+              <h2 className="font-display text-2xl font-medium">Start your first lesson</h2>
+              <ChevronRight className="h-7 w-7 text-white/60 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>
         ) : null}
@@ -303,35 +389,35 @@ export default async function HomePage() {
         {hero !== 'review' && review.due.length > 0 && (
           !isPro ? (
             <div className="sm:col-span-2">
-            <UpgradeCard
-              title={`${review.due.length} ${review.due.length === 1 ? 'review waiting' : 'reviews waiting'}`}
-              body="Pro brings each topic back at the moment you are about to forget it"
-            />
+              <UpgradeCard
+                title={`${review.due.length} ${review.due.length === 1 ? 'review waiting' : 'reviews waiting'}`}
+                body="Pro brings each topic back at the moment you are about to forget it"
+              />
             </div>
           ) : (
-          <div className="sm:col-span-2 rounded-3xl border-2 border-violet-200 bg-violet-50/60 p-5 sm:p-6">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-500 text-white shadow-[0_8px_20px_-8px_rgba(139,92,246,0.7)]">
-                <CalendarCheck className="h-5 w-5" />
-              </span>
-              <h2 className="font-display text-xl font-medium text-black">Today&apos;s review</h2>
+            <div className="rounded-[28px] bg-white p-5 shadow-card sm:col-span-2 sm:p-6">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-grape text-white">
+                  <CalendarCheck className="h-5 w-5" />
+                </span>
+                <h2 className="font-display text-xl font-medium text-ink">Today&apos;s review</h2>
+              </div>
+              <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                {review.due.map((item) => (
+                  <Link
+                    key={item.subjectId}
+                    href={`/practice?subject=${encodeURIComponent(item.subjectSlug)}`}
+                    className="flex min-h-[52px] items-center justify-between gap-3 rounded-2xl bg-cream px-4 py-3.5 transition-colors hover:bg-grape/10"
+                  >
+                    <span className="text-[15px] font-extrabold text-ink">{item.subjectName}</span>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-grape px-3 py-1.5 text-xs font-extrabold text-white">
+                      Review now
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
-            <div className="mt-3.5 space-y-2">
-              {review.due.map((item) => (
-                <Link
-                  key={item.subjectId}
-                  href={`/practice?subject=${encodeURIComponent(item.subjectSlug)}`}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-violet-100 bg-white px-4 py-3.5 hover:border-violet-400 hover:shadow-sm transition-all min-h-[52px]"
-                >
-                  <span className="text-[15px] font-extrabold text-black">{item.subjectName}</span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-violet-600 px-3 py-1.5 text-xs font-extrabold text-white shrink-0">
-                    Review now
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
           )
         )}
 
@@ -340,13 +426,14 @@ export default async function HomePage() {
         {(hero !== 'practice' || continueSession) && weakest ? (
           <Link
             href={practiseHref}
-            className="group sm:col-span-2 rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)] hover:border-blue-300 transition-all card-lift animate-fade-up"
+            className="group rounded-[28px] bg-brand p-5 text-white shadow-card transition-all card-lift sm:p-6"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="mt-1 font-display text-[22px] font-medium text-black">{weakest.subjectName}</h2>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-white/60">Practise</p>
+                <h2 className="mt-1.5 font-display text-2xl font-medium leading-tight">{weakest.subjectName}</h2>
               </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-brand transition-transform group-hover:translate-x-1">
                 <Target className="h-6 w-6" />
               </span>
             </div>
@@ -354,13 +441,16 @@ export default async function HomePage() {
         ) : hero !== 'start' ? (
           <Link
             href="/learn"
-            className="group sm:col-span-2 rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)] hover:border-blue-300 transition-all card-lift animate-fade-up"
+            className="group rounded-[28px] bg-white p-5 shadow-card transition-all card-lift sm:p-6"
           >
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-4">
               <div>
-                <h2 className="mt-1 font-display text-[22px] font-medium text-black">Finish a lesson before you practise</h2>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Practise</p>
+                <h2 className="mt-1.5 font-display text-2xl font-medium leading-tight text-ink">
+                  Finish a lesson before you practise
+                </h2>
               </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cream text-ink transition-colors group-hover:bg-brand group-hover:text-white">
                 <Target className="h-6 w-6" />
               </span>
             </div>

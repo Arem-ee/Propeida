@@ -105,12 +105,12 @@ export function ProgressTabs({
         ref={stripRef}
         role="tablist"
         aria-label="Progress views"
-        className="relative flex flex-wrap gap-2 border-b border-gray-200 pb-3"
+        className="relative flex flex-wrap gap-2 border-b border-ink/10 pb-3"
       >
         {pill && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 z-0 rounded-xl bg-blue-600 transition-[transform,width,height] duration-300 ease-[var(--ease-settle)]"
+            className="pointer-events-none absolute left-0 top-0 z-0 rounded-full bg-ink transition-[transform,width,height] duration-300 ease-[var(--ease-settle)]"
             style={{
               width: pill.width,
               height: pill.height,
@@ -132,10 +132,10 @@ export function ProgressTabs({
               tabIndex={selected ? 0 : -1}
               onClick={(event) => activate(tab.id, event)}
               onKeyDown={(event) => onKeyDown(event, index)}
-              className={`relative z-10 flex min-h-[44px] items-center rounded-xl border px-4 py-2.5 text-sm font-bold transition-colors duration-200 ${
+              className={`relative z-10 flex min-h-[44px] items-center rounded-full px-4 py-2.5 text-sm font-bold transition-colors duration-200 ${
                 selected
-                  ? 'border-transparent text-white'
-                  : 'border-gray-200 bg-white/60 text-ink-soft hover:border-blue-300 hover:text-blue-700'
+                  ? 'text-lime'
+                  : 'bg-cream text-ink-soft hover:text-ink'
               }`}
             >
               {tab.label}

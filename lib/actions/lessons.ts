@@ -951,6 +951,10 @@ export interface CurriculumLesson {
   title: string
   objective: string
   estimatedMinutes: number | null
+  /** Accuracy across recorded attempts, 0-100; null before any attempt. */
+  progressPct?: number | null
+  /** The learner has a completion record for this lesson. */
+  completed?: boolean
 }
 
 export interface CurriculumTopicNode {
@@ -1061,21 +1065,47 @@ export async function getSubjectCurriculum(subjectSlug: string): Promise<{
 
   // The recommended lesson is the first one in curriculum order that the
   // learner has not yet answered correctly on the independent attempt.
+  // The same attempts also feed the progress ring on each topic row.
   let recommendedLessonId: string | null = null
   try {
     const user = await getAuthUser(supabase)
     if (user) {
-      const { data: attempts } = await supabase
-        .from('learning_attempts')
-        .select('lesson_id, is_correct, attempt_type')
-        .eq('user_id', user.id)
-        .eq('subject_id', subject.id)
-        .not('lesson_id', 'is', null)
+      const [{ data: attempts }, { data: completions }] = await Promise.all([
+        supabase
+          .from('learning_attempts')
+          .select('lesson_id, is_correct, attempt_type')
+          .eq('user_id', user.id)
+          .eq('subject_id', subject.id)
+          .not('lesson_id', 'is', null),
+        supabase
+          .from('lesson_completions')
+          .select('lesson_id')
+          .eq('user_id', user.id),
+      ])
       const done = new Set(
         (attempts ?? [])
           .filter((a) => a.is_correct === true && a.attempt_type === 'independent')
           .map((a) => a.lesson_id),
       )
+      // Accuracy per lesson for the list rings; a completion is a finished
+      // lesson even when the attempt history was trimmed.
+      const completedIds = new Set((completions ?? []).map((c) => c.lesson_id))
+      const tally = new Map<string, { total: number; correct: number }>()
+      for (const a of attempts ?? []) {
+        if (!a.lesson_id) continue
+        const row = tally.get(a.lesson_id) ?? { total: 0, correct: 0 }
+        row.total += 1
+        if (a.is_correct === true) row.correct += 1
+        tally.set(a.lesson_id, row)
+      }
+      for (const section of bySection.values()) {
+        for (const topic of section.topics) {
+          if (!topic.lesson) continue
+          const row = tally.get(topic.lesson.id)
+          topic.lesson.progressPct = row && row.total > 0 ? Math.round((row.correct / row.total) * 100) : null
+          topic.lesson.completed = completedIds.has(topic.lesson.id)
+        }
+      }
       const ordered = (lessons ?? [])
         .filter((l) => l.topic_id)
         .sort((a, b) => {

@@ -37,10 +37,11 @@ export default async function LearnPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <div className="mb-7">
-        <h1 className="font-display text-[32px] font-semibold leading-tight text-black sm:text-4xl">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">Your subjects</p>
+        <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.05] text-ink sm:text-[2.6rem]">
           Learn
         </h1>
-        <p className="mt-1.5 text-[15px] font-semibold text-ink-soft">
+        <p className="mt-2 text-base font-semibold text-ink-soft">
           You learn one idea at a time, so pick a subject
         </p>
       </div>
@@ -50,33 +51,34 @@ export default async function LearnPage() {
           No subjects are live yet. They appear here as each one is published.
         </p>
       ) : (
-        <div className="space-y-3.5">
+        <ul className="rounded-[28px] bg-white p-2 shadow-card">
           {subjects.map((subject) => {
             const meta = SUBJECT_META[subject.slug] ?? FALLBACK_META
             const Icon = meta.icon
             return (
-              <PendingLink
-                key={subject.slug}
-                href={`/learn/${subject.slug}`}
-                idleMark={<ChevronRight className="h-6 w-6 shrink-0 text-gray-300 transition-transform group-hover:translate-x-1 group-hover:text-blue-600" />}
-                className="group flex items-center gap-4 rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)] hover:border-blue-300 hover:shadow-[0_12px_32px_-16px_rgba(37,99,235,0.4)] transition-all min-h-[76px]"
-              >
-                <span className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl ${meta.tile} text-white shadow-[0_8px_20px_-8px_rgba(16,28,51,0.4)]`}>
-                  <Icon className="h-6 w-6" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-xl font-medium text-black">{subject.label}</span>
-                  <span className="mt-0.5 block truncate text-[13px] font-semibold text-ink-soft">
-                    {meta.description}
+              <li key={subject.slug}>
+                <PendingLink
+                  href={`/learn/${subject.slug}`}
+                  idleMark={<ChevronRight className="h-5 w-5 shrink-0 text-ink-soft/50 transition-transform group-hover:translate-x-1 group-hover:text-ink" />}
+                  className="group flex items-center gap-4 rounded-2xl px-3 py-3.5 transition-colors hover:bg-cream/70 min-h-[76px]"
+                >
+                  <span className={`flex h-13 w-13 shrink-0 items-center justify-center rounded-full ${meta.tile} text-white shadow-[0_8px_20px_-10px_rgba(16,28,51,0.5)]`}>
+                    <Icon className="h-6 w-6" />
                   </span>
-                  <span className="mt-1 block text-xs font-extrabold text-gray-500">
-                    {subject.lessonCount} lesson{subject.lessonCount === 1 ? '' : 's'}
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-xl font-medium text-ink">{subject.label}</span>
+                    <span className="mt-0.5 block truncate text-[13px] font-semibold text-ink-soft">
+                      {meta.description}
+                    </span>
+                    <span className="mt-1 block text-xs font-extrabold text-ink-soft/70">
+                      {subject.lessonCount} lesson{subject.lessonCount === 1 ? '' : 's'}
+                    </span>
                   </span>
-                </span>
-              </PendingLink>
+                </PendingLink>
+              </li>
             )
           })}
-        </div>
+        </ul>
       )}
     </div>
   )

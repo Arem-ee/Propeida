@@ -17,13 +17,13 @@ export default function UpgradeCard({
   bullets?: string[]
 }) {
   return (
-    <div className="rounded-3xl border-2 border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_16px_-8px_rgba(16,28,51,0.15)] animate-fade-up">
+    <div className="rounded-[28px] bg-white p-5 shadow-card sm:p-6 animate-fade-up">
       <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-ink text-lime">
           <Lock className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h2 className="font-display text-xl font-medium text-black">{title}</h2>
+          <h2 className="font-display text-xl font-medium text-ink">{title}</h2>
           <p className="mt-1 text-sm font-semibold leading-relaxed text-ink-soft">{body}</p>
         </div>
       </div>
@@ -31,7 +31,7 @@ export default function UpgradeCard({
         <ul className="mt-4 space-y-1.5 text-sm font-semibold text-ink-soft">
           {bullets.map((b) => (
             <li key={b} className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" />
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
               {b}
             </li>
           ))}
@@ -40,13 +40,13 @@ export default function UpgradeCard({
       <div className="mt-5 flex flex-col gap-2 sm:flex-row">
         <Link
           href="/account/upgrade"
-          className="inline-flex flex-1 items-center justify-center rounded-2xl bg-blue-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[48px] pressable"
+          className="inline-flex flex-1 items-center justify-center rounded-full bg-lime px-5 py-3 text-sm font-extrabold text-ink hover:bg-lime-deep min-h-[48px] pressable"
         >
           See Pro
         </Link>
         <Link
           href="/home"
-          className="inline-flex flex-1 items-center justify-center rounded-2xl border-2 border-gray-200 bg-white px-5 py-3 text-sm font-extrabold text-ink-soft hover:bg-gray-50 min-h-[48px] pressable"
+          className="inline-flex flex-1 items-center justify-center rounded-full bg-cream px-5 py-3 text-sm font-extrabold text-ink-soft hover:bg-paper min-h-[48px] pressable"
         >
           Not now
         </Link>

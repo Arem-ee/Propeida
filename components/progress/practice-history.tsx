@@ -58,8 +58,8 @@ export default function PracticeHistory({
             aria-pressed={sort === option.key}
             className={`rounded-full px-3 py-2 text-[11px] font-extrabold min-h-[40px] transition-all ${
               sort === option.key
-                ? 'bg-blue-600 text-white'
-                : 'bg-white text-ink-soft border border-blue-100/70 hover:border-blue-300'
+                ? 'bg-ink text-lime'
+                : 'bg-cream text-ink-soft hover:text-ink'
             }`}
           >
             {option.label}
@@ -74,22 +74,22 @@ export default function PracticeHistory({
             <Link
               key={item.id}
               href={`/results/${item.id}`}
-              className="group flex items-center gap-3 rounded-2xl border border-blue-100/70 bg-white px-4 py-3.5 hover:border-blue-300 transition-all min-h-[60px] pressable"
+              className="group flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-card transition-all min-h-[60px] pressable hover:-translate-y-0.5"
             >
-              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl ${
-                accuracy >= 0.8 ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-50 text-blue-600'
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                accuracy >= 0.8 ? 'bg-emerald-100 text-emerald-700' : 'bg-cream text-ink'
               }`}>
                 {accuracy >= 0.8
                   ? <Check className="h-5 w-5" strokeWidth={3} />
                   : <Clock className="h-5 w-5" />}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[15px] font-extrabold text-black">{item.examName}</span>
-                <span className="block text-xs font-bold text-gray-500 capitalize">
+                <span className="block truncate text-[15px] font-extrabold text-ink">{item.examName}</span>
+                <span className="block text-xs font-bold text-ink-soft capitalize">
                   {item.mode} · {new Date(item.completedAt).toLocaleDateString('en-NG', { day: 'numeric', month: 'short' })}
                 </span>
               </span>
-              <span className="font-display text-lg font-medium text-black shrink-0">
+              <span className="font-display text-lg font-medium text-ink shrink-0">
                 {Math.round(accuracy * 100)}%
               </span>
               <ChevronRight className="h-5 w-5 shrink-0 text-gray-300 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-600" />

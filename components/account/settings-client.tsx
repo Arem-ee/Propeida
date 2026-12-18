@@ -10,7 +10,7 @@ import { setCohortUpdatesEnabled } from '@/lib/actions/notifications'
 
 function Row({ label, hint, children }: { label: string; hint: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-3xl border border-blue-100/70 bg-white p-5 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)] animate-fade-up">
+    <div className="rounded-[28px] bg-white p-5 shadow-card animate-fade-up">
       <p className="font-display text-lg font-medium text-black">{label}</p>
       <p className="mt-0.5 text-[13px] font-semibold text-ink-soft">{hint}</p>
       <div className="mt-3.5">{children}</div>
@@ -38,10 +38,10 @@ function Choice<T extends string>({
           disabled={disabled}
           onClick={() => onPick(o.value)}
           aria-pressed={value === o.value}
-          className={`flex-1 rounded-2xl border-2 px-4 py-3 text-sm font-extrabold min-h-[52px] cursor-pointer transition-all pressable disabled:cursor-not-allowed disabled:opacity-60 ${
+          className={`flex-1 rounded-full px-4 py-3 text-sm font-extrabold min-h-[52px] cursor-pointer transition-all pressable disabled:cursor-not-allowed disabled:opacity-60 ${
             value === o.value
-              ? 'border-blue-600 bg-blue-50 text-blue-700'
-              : 'border-gray-200 bg-white text-ink-soft'
+              ? 'bg-ink text-lime'
+              : 'bg-cream text-ink-soft hover:text-ink'
           }`}
         >
           {o.label}
@@ -117,7 +117,7 @@ export default function SettingsClient({
           <p className="font-display text-xl font-medium text-black">{planLabel || 'Pro'}</p>
           <Link
             href="/account/upgrade"
-            className="mt-3 inline-flex items-center justify-center rounded-2xl bg-blue-600 px-5 py-3 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[48px] pressable"
+            className="mt-3 inline-flex min-h-[48px] items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-extrabold text-lime hover:bg-black pressable"
           >
             {planCtaLabel}
           </Link>
@@ -139,6 +139,7 @@ export default function SettingsClient({
             options={[
               { value: 'standard', label: 'Standard' },
               { value: 'large', label: 'Large' },
+              { value: 'xlarge', label: 'Extra large' },
             ]}
           />
         </Row>
@@ -207,7 +208,7 @@ export default function SettingsClient({
           {notificationsError && <p role="alert" className="mt-2 text-xs font-bold text-red-700">{notificationsError}</p>}
         </Row>
 
-        <div className="rounded-3xl border-2 border-red-200 bg-red-50/50 p-5">
+        <div className="rounded-[28px] bg-red-50/60 p-5">
           <p className="font-display text-lg font-medium text-black">Delete account</p>
           <p className="mt-0.5 text-[13px] font-semibold text-ink-soft">
             This removes your profile, history, results, and learning records, and you cannot undo it
@@ -215,7 +216,7 @@ export default function SettingsClient({
           {!confirmDelete ? (
             <button
               onClick={() => setConfirmDelete(true)}
-              className="mt-3.5 rounded-2xl border-2 border-red-300 bg-white px-5 py-2.5 text-sm font-extrabold text-red-700 min-h-[48px] cursor-pointer pressable"
+              className="mt-3.5 rounded-full bg-white px-5 py-2.5 text-sm font-extrabold text-red-700 shadow-card min-h-[48px] cursor-pointer pressable"
             >
               Delete your account
             </button>
@@ -238,7 +239,7 @@ export default function SettingsClient({
                 <button
                   onClick={() => setConfirmDelete(false)}
                   disabled={deleting}
-                  className="flex-1 rounded-2xl border-2 border-gray-200 bg-white py-3 text-sm font-extrabold text-ink-soft min-h-[48px] cursor-pointer"
+                  className="flex-1 rounded-full bg-cream py-3 text-sm font-extrabold text-ink-soft min-h-[48px] cursor-pointer"
                 >
                   Keep my account
                 </button>

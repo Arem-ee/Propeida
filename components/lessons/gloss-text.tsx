@@ -83,7 +83,7 @@ function GlossTerm({ term }: { term: string }) {
                 aria-modal="false"
                 aria-label={`Definition of ${term}`}
                 style={{ top: position.top, left: position.left }}
-                className="fixed z-[70] w-64 flex-col items-start rounded-2xl border border-blue-100 bg-white p-3 text-left shadow-[0_18px_44px_-16px_rgba(16,28,51,0.45)] animate-pop-in flex"
+                className="fixed z-[70] w-64 flex-col items-start rounded-2xl bg-white p-3 text-left shadow-float6,28,51,0.45)] animate-pop-in flex"
               >
                 <span className="flex w-full items-center justify-between gap-3">
                   <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-500">
@@ -101,7 +101,7 @@ function GlossTerm({ term }: { term: string }) {
                 <span className="mt-0.5 block font-display text-lg leading-snug text-black">
                   {term.toLowerCase()}
                 </span>
-                <span className="mt-1.5 block w-full border-t border-blue-100/70 pt-1.5 text-[12px] font-semibold leading-snug text-ink-soft">
+                <span className="mt-1.5 block w-full border-t border-ink/10 pt-1.5 text-[12px] font-semibold leading-snug text-ink-soft">
                   {definition}
                 </span>
               </span>

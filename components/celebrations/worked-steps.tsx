@@ -27,7 +27,7 @@ export function WorkedSteps({ steps }: { steps: WorkedStep[] }) {
         <li key={i} className="flex gap-3">
           <span
             aria-hidden="true"
-            className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-blue-200 bg-white font-display text-[11px] font-bold text-blue-700"
+            className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink font-display text-[11px] font-bold text-lime"
           >
             {i + 1}
           </span>
@@ -38,7 +38,7 @@ export function WorkedSteps({ steps }: { steps: WorkedStep[] }) {
             <span className="mt-0.5 block text-[12px] leading-snug font-semibold text-ink-soft">
               <MathText text={step.reason} />
             </span>
-            <code className="mt-1.5 block rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-1.5 font-mono text-[13px] leading-snug text-blue-900">
+            <code className="mt-1.5 block rounded-xl bg-cream px-3 py-1.5 font-mono text-[13px] leading-snug text-ink">
               <MathText text={step.result} />
             </code>
             {step.visual && <StepVisual visual={step.visual} />}

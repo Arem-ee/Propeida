@@ -73,20 +73,20 @@ export default function TargetClient({ initial }: { initial: TargetState }) {
   }
 
   const inputClass =
-    'w-full rounded-2xl border-2 border-gray-200 bg-white px-4 py-3 text-[15px] font-extrabold text-black min-h-[52px] tabular-nums'
+    'w-full rounded-full border border-ink/10 bg-cream px-4 py-3 text-[15px] font-extrabold text-ink min-h-[52px] tabular-nums focus:border-ink focus:outline-none'
 
   return (
     <div className="space-y-4">
-      <div className="rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
-        <p className="flex items-center gap-2 font-display text-xl font-medium text-black">
-          <Crosshair className="h-5 w-5 text-blue-600" />
+      <div className="rounded-[28px] bg-white p-5 shadow-card sm:p-6">
+        <p className="flex items-center gap-2 font-display text-xl font-medium text-ink">
+          <Crosshair className="h-5 w-5 text-ink" />
           My target school
         </p>
         <div className="mt-3.5 flex flex-col sm:flex-row gap-2.5">
           <select
             value={schoolId}
             onChange={(e) => { setSchoolId(e.target.value); setSaved(false) }}
-            className="flex-1 rounded-2xl border-2 border-gray-200 bg-white px-4 py-3 text-[15px] font-extrabold text-black min-h-[52px] cursor-pointer"
+            className="flex-1 rounded-full border border-ink/10 bg-cream px-4 py-3 text-[15px] font-extrabold text-ink min-h-[52px] cursor-pointer focus:border-ink focus:outline-none"
           >
             <option value="">No target yet</option>
             {initial.schools.map((s) => (
@@ -96,7 +96,7 @@ export default function TargetClient({ initial }: { initial: TargetState }) {
           <button
             onClick={() => void save()}
             disabled={saving}
-            className="rounded-2xl bg-blue-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[52px] cursor-pointer disabled:opacity-50"
+            className="rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-lime hover:bg-black min-h-[52px] cursor-pointer disabled:opacity-50"
           >
             {saving ? 'Saving your goal' : 'Save'}
           </button>
@@ -106,11 +106,11 @@ export default function TargetClient({ initial }: { initial: TargetState }) {
       </div>
 
       {screeningFacts ? (
-        <div className="rounded-3xl border-2 border-blue-100 bg-blue-50/50 p-5 sm:p-6">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-700">
+        <div className="rounded-[28px] bg-cream p-5 sm:p-6">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
             {screeningFacts.year} screening
           </p>
-          <h2 className="mt-1 font-display text-2xl font-medium text-black">
+          <h2 className="mt-1 font-display text-2xl font-medium text-ink">
             {screeningModeLabel(screeningFacts.mode)}
           </h2>
           <div className="mt-3 grid grid-cols-3 gap-2">
@@ -119,9 +119,9 @@ export default function TargetClient({ initial }: { initial: TargetState }) {
               ['Screening', screeningFacts.screeningWeight],
               ['O-level', screeningFacts.olevelWeight],
             ].map(([label, w]) => (
-              <div key={label as string} className="rounded-2xl bg-white border border-blue-100 px-3 py-2.5 text-center">
-                <p className="font-display text-xl font-semibold text-black">{w === null ? 'Not set' : `${w}%`}</p>
-                <p className="text-[11px] font-extrabold text-gray-500">{label}</p>
+              <div key={label as string} className="rounded-2xl bg-white px-3 py-2.5 text-center">
+                <p className="font-display text-xl font-semibold text-ink">{w === null ? 'Not set' : `${w}%`}</p>
+                <p className="text-[11px] font-extrabold text-ink-soft">{label}</p>
               </div>
             ))}
           </div>
@@ -135,7 +135,7 @@ export default function TargetClient({ initial }: { initial: TargetState }) {
         </div>
       ) : (
         schoolId !== '' && (
-          <div className="rounded-3xl border-2 border-dashed border-blue-200 bg-white/70 p-5 text-center">
+          <div className="rounded-[28px] bg-white p-5 text-center shadow-card">
             <p className="text-sm font-semibold text-ink-soft">
               No screening facts are on file for this school yet, and they appear here once someone verifies them
             </p>
@@ -144,29 +144,29 @@ export default function TargetClient({ initial }: { initial: TargetState }) {
       )}
 
       {weights && (
-        <div className="rounded-3xl border border-blue-100/70 bg-white p-5 sm:p-6 shadow-[0_2px_12px_-6px_rgba(16,28,51,0.12)]">
-          <p className="font-display text-xl font-medium text-black">Aggregate estimator</p>
+        <div className="rounded-[28px] bg-white p-5 shadow-card sm:p-6">
+          <p className="font-display text-xl font-medium text-ink">Aggregate estimator</p>
           <p className="mt-0.5 text-[13px] font-semibold text-ink-soft">
             O-level: sum your 5 best grades (A1 = 4 each, max 20)
           </p>
           <div className="mt-3.5 grid grid-cols-3 gap-2.5">
             <div>
-              <label className="block text-[11px] font-extrabold text-gray-500 mb-1.5">JAMB /400</label>
+              <label className="block text-[11px] font-extrabold text-ink-soft mb-1.5">JAMB /400</label>
               <input value={jamb} onChange={(e) => setJamb(e.target.value)} inputMode="decimal" placeholder="240" className={inputClass} />
             </div>
             <div>
-              <label className="block text-[11px] font-extrabold text-gray-500 mb-1.5">Screening %</label>
+              <label className="block text-[11px] font-extrabold text-ink-soft mb-1.5">Screening %</label>
               <input value={screening} onChange={(e) => setScreening(e.target.value)} inputMode="decimal" placeholder="70" className={inputClass} />
             </div>
             <div>
-              <label className="block text-[11px] font-extrabold text-gray-500 mb-1.5">O-level /20</label>
+              <label className="block text-[11px] font-extrabold text-ink-soft mb-1.5">O-level /20</label>
               <input value={olevel} onChange={(e) => setOlevel(e.target.value)} inputMode="decimal" placeholder="16" className={inputClass} />
             </div>
           </div>
           <div className={`mt-4 rounded-2xl px-4 py-3.5 text-center ${
             aggregate === null
-              ? 'bg-gray-50 text-gray-500'
-              : 'bg-blue-50 text-blue-800'
+              ? 'bg-cream text-ink-soft'
+              : 'bg-ink text-lime'
           }`}>
             {aggregate === null ? (
               <p className="text-sm font-bold">Fill all three to get your estimate</p>

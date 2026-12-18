@@ -11,11 +11,11 @@ export function LoadingCards({ count = 2 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="rounded-3xl border border-blue-100/60 bg-white p-5 sm:p-6 animate-pulse"
+          className="rounded-[28px] bg-white p-5 shadow-card sm:p-6 animate-pulse"
         >
-          <div className="h-3 w-24 rounded-full bg-blue-100" />
-          <div className="mt-3 h-6 w-3/4 rounded-lg bg-gray-100" />
-          <div className="mt-2 h-4 w-1/2 rounded-lg bg-gray-100" />
+          <div className="h-3 w-24 rounded-full bg-cream" />
+          <div className="mt-3 h-6 w-3/4 rounded-lg bg-ink/10" />
+          <div className="mt-2 h-4 w-1/2 rounded-lg bg-ink/5" />
         </div>
       ))}
     </div>
@@ -42,19 +42,19 @@ export function EmptyState({
   secondaryHref?: string
 }) {
   return (
-    <div className="rounded-3xl border-2 border-dashed border-blue-200 bg-white/70 p-8 text-center">
+    <div className="rounded-[28px] bg-white p-8 text-center shadow-card">
       <Mascot expression="rest" size="md" className="mx-auto mb-4" />
-      <h2 className="font-display text-2xl font-medium text-black">{title}</h2>
+      <h2 className="font-display text-2xl font-medium text-ink">{title}</h2>
       <p className="mx-auto mt-2 max-w-sm text-sm font-semibold leading-relaxed text-ink-soft">{body}</p>
       <Link
         href={actionHref}
-        className="mt-6 inline-flex items-center justify-center rounded-2xl bg-blue-600 px-7 py-3.5 text-[15px] font-extrabold text-white hover:bg-blue-700 shadow-[0_12px_28px_-12px_rgba(37,99,235,0.7)] min-h-[52px] transition-all"
+        className="mt-6 inline-flex min-h-[52px] items-center justify-center rounded-full bg-ink px-7 py-3.5 text-[15px] font-extrabold text-lime transition-all hover:bg-black"
       >
         {actionLabel}
       </Link>
       {secondaryLabel && secondaryHref && (
         <div className="mt-3">
-          <Link href={secondaryHref} className="text-xs font-bold text-gray-500 hover:text-gray-600 min-h-[40px] inline-flex items-center">
+          <Link href={secondaryHref} className="inline-flex min-h-[40px] items-center text-xs font-bold text-ink-soft hover:text-ink">
             {secondaryLabel}
           </Link>
         </div>
@@ -68,7 +68,7 @@ export function OfflineBar({ queuedCount = 0 }: { queuedCount?: number }) {
   return (
     <div
       role="status"
-      className="mb-4 flex items-center gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3"
+      className="mb-4 flex items-center gap-2.5 rounded-2xl bg-amber-50 px-4 py-3"
     >
       <WifiOff className="h-4 w-4 shrink-0 text-amber-600" />
       <p className="text-xs font-bold text-amber-800">
@@ -92,14 +92,14 @@ export function ErrorState({
   backLabel?: string
 }) {
   return (
-    <div className="rounded-3xl border border-red-200 bg-red-50/60 p-8 text-center">
+    <div className="rounded-[28px] bg-white p-8 text-center shadow-card">
       <Mascot expression="worried" size="md" className="mx-auto mb-4" />
       <p className="text-[15px] font-bold text-red-700">{message}</p>
       <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
         {onRetry && (
           <button
             onClick={onRetry}
-            className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-6 py-3 text-sm font-extrabold text-white hover:bg-blue-700 min-h-[48px] cursor-pointer"
+            className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-lime hover:bg-black"
           >
             <RotateCcw className="h-4 w-4" />
             Try again
@@ -107,7 +107,7 @@ export function ErrorState({
         )}
         <Link
           href={backHref}
-          className="inline-flex items-center justify-center rounded-2xl border-2 border-gray-200 bg-white px-6 py-3 text-sm font-extrabold text-ink-soft min-h-[48px]"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-cream px-6 py-3 text-sm font-extrabold text-ink-soft hover:text-ink"
         >
           {backLabel}
         </Link>
