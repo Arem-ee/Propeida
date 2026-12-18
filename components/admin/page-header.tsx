@@ -20,15 +20,15 @@ export default function PageHeader({
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-2xl">
         {eyebrow && (
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-blue-700">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">
             {eyebrow}
           </p>
         )}
-        <h1 className="mt-1 font-display text-[28px] font-medium leading-tight tracking-tight text-black">
+        <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.05] tracking-tight text-ink sm:text-[2.6rem]">
           {title}
         </h1>
         {description && (
-          <p className="mt-1.5 text-sm font-semibold leading-relaxed text-ink-soft">
+          <p className="mt-2 text-base font-semibold leading-relaxed text-ink-soft">
             {description}
           </p>
         )}

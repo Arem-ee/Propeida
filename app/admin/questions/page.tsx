@@ -308,7 +308,7 @@ export default function AdminQuestionsPage() {
             </Link>
             <Link
               href="/admin/questions/new"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-bold text-lime hover:bg-black"
             >
               <Plus className="h-4 w-4" aria-hidden />
               New Question

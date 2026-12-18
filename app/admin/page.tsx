@@ -121,7 +121,7 @@ export default async function AdminDashboardPage() {
         actions={
           <Link
             href="/admin/questions/review"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-lime hover:bg-black"
           >
             Open review queue
             <ArrowRight className="h-4 w-4" aria-hidden />
@@ -130,13 +130,13 @@ export default async function AdminDashboardPage() {
       />
 
       {allClear && (
-        <div role="status" className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-bold text-emerald-800">
+        <div role="status" className="mb-6 rounded-2xl bg-emerald-50 px-5 py-4 text-sm font-bold text-emerald-800">
           Review queue is clear. Nothing is waiting on you right now
         </div>
       )}
 
       {/* Order of operation */}
-      <section aria-labelledby="pipeline-heading" className="rounded-2xl border border-blue-100/70 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)] sm:p-6">
+      <section aria-labelledby="pipeline-heading" className="rounded-[28px] bg-white p-5 shadow-card sm:p-6">
         <h2 id="pipeline-heading" className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft/80">
           Order of operation
         </h2>
@@ -147,10 +147,10 @@ export default async function AdminDashboardPage() {
               <li key={s.step} className="relative">
                 <Link
                   href={s.href}
-                  className="group flex h-full flex-col rounded-2xl border border-gray-100 bg-gray-50/50 p-4 transition-colors hover:border-blue-200 hover:bg-blue-50/60"
+                  className="group flex h-full flex-col rounded-2xl bg-cream p-4 transition-colors hover:bg-lime/20"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600/10 text-blue-700">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-lime">
                       <Icon className="h-5 w-5" aria-hidden />
                     </span>
                     <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-soft/60">
@@ -162,7 +162,7 @@ export default async function AdminDashboardPage() {
                       </span>
                     )}
                   </div>
-                  <p className="mt-3 text-sm font-extrabold text-black">{s.title}</p>
+                  <p className="mt-3 text-sm font-extrabold text-ink">{s.title}</p>
                   <p className="mt-1 text-[11px] font-semibold leading-relaxed text-ink-soft">
                     {s.body}
                   </p>
@@ -170,7 +170,7 @@ export default async function AdminDashboardPage() {
                 {i < pipeline.length - 1 && (
                   <ArrowRight
                     aria-hidden
-                    className="absolute -right-[19px] top-1/2 hidden h-4 w-4 -translate-y-1/2 text-blue-200 xl:block"
+                    className="absolute -right-[19px] top-1/2 hidden h-4 w-4 -translate-y-1/2 text-ink/15 xl:block"
                   />
                 )}
               </li>
@@ -192,12 +192,12 @@ export default async function AdminDashboardPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-5">
         {/* Recent verification trail */}
-        <section aria-labelledby="recent-heading" className="rounded-2xl border border-blue-100/70 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)] lg:col-span-3">
+        <section aria-labelledby="recent-heading" className="rounded-[28px] bg-white p-5 shadow-card lg:col-span-3">
           <div className="flex items-center justify-between gap-3">
             <h2 id="recent-heading" className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft/80">
               Recent verification trail
             </h2>
-            <Link href="/admin/questions/review" className="inline-flex min-h-[36px] items-center text-xs font-extrabold text-blue-700 hover:underline">
+            <Link href="/admin/questions/review" className="inline-flex min-h-[36px] items-center text-xs font-extrabold text-ink underline-offset-2 hover:underline">
               Review queue
             </Link>
           </div>
@@ -207,7 +207,7 @@ export default async function AdminDashboardPage() {
                 <li key={`${review.question_id}-${i}`} className="flex items-start gap-3 py-3">
                   <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${review.verified_state === 'human_verified' ? 'bg-emerald-500' : review.verified_state === 'source_cited' ? 'bg-amber-500' : 'bg-gray-300'}`} aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[13px] font-bold text-black">
+                    <span className="block truncate text-[13px] font-bold text-ink">
                       {questionText.get(review.question_id) ?? 'Question'}
                     </span>
                     <span className="mt-0.5 block text-[11px] font-semibold text-ink-soft">
@@ -219,14 +219,14 @@ export default async function AdminDashboardPage() {
               ))}
             </ol>
           ) : (
-            <p className="mt-4 rounded-xl border border-dashed border-gray-200 bg-gray-50/60 px-4 py-8 text-center text-sm font-semibold text-ink-soft">
+            <p className="mt-4 rounded-xl bg-cream px-4 py-8 text-center text-sm font-semibold text-ink-soft">
               No verification activity yet — it will appear here as you work the queue
             </p>
           )}
         </section>
 
         {/* Setup shortcuts */}
-        <section aria-labelledby="setup-heading" className="rounded-2xl border border-blue-100/70 bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.05)] lg:col-span-2">
+        <section aria-labelledby="setup-heading" className="rounded-[28px] bg-white p-5 shadow-card lg:col-span-2">
           <h2 id="setup-heading" className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft/80">
             Setup
           </h2>
@@ -240,11 +240,11 @@ export default async function AdminDashboardPage() {
               const Icon = item.icon
               return (
                 <li key={item.href}>
-                  <Link href={item.href} className="flex min-h-[48px] items-center gap-3 py-2.5 transition-colors hover:text-blue-800">
+                  <Link href={item.href} className="flex min-h-[48px] items-center gap-3 py-2.5 transition-colors hover:text-ink">
                     <Icon className="h-4 w-4 text-ink-soft/60" aria-hidden />
-                    <span className="flex-1 text-[13px] font-extrabold text-black">{item.label}</span>
+                    <span className="flex-1 text-[13px] font-extrabold text-ink">{item.label}</span>
                     <span className="text-[11px] font-bold tabular-nums text-ink-soft">{item.detail}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-blue-300" aria-hidden />
+                    <ArrowRight className="h-3.5 w-3.5 text-ink-soft/40" aria-hidden />
                   </Link>
                 </li>
               )

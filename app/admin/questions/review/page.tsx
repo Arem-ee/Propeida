@@ -197,7 +197,7 @@ export default function QuestionReviewPage() {
           <button
             onClick={() => void bulkPublish()}
             disabled={selected.size === 0 || publishing}
-            className="ml-auto cursor-pointer rounded-xl bg-blue-600 px-5 py-2.5 text-xs font-extrabold text-white hover:bg-blue-700 min-h-[44px] disabled:opacity-50"
+            className="ml-auto cursor-pointer rounded-full bg-ink px-5 py-2.5 text-xs font-extrabold text-lime hover:bg-black min-h-[44px] disabled:opacity-50"
           >
             {publishing ? 'Publishing…' : `Publish selected (${selected.size})`}
           </button>
@@ -385,7 +385,7 @@ export default function QuestionReviewPage() {
                   <button
                     disabled={busy}
                     onClick={() => void transition(item, { status: 'published' })}
-                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-blue-700 disabled:opacity-50"
+                    className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-extrabold text-lime hover:bg-black disabled:opacity-50"
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden />
                     {busy ? 'Working…' : 'Publish'}

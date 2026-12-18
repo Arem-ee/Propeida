@@ -6,14 +6,14 @@ import type { ReactNode, ThHTMLAttributes, TdHTMLAttributes } from 'react'
  */
 export function AdminTable({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-blue-100/70 bg-white shadow-[0_1px_2px_rgba(16,24,40,0.05)]">
-      <table className="min-w-full divide-y divide-gray-100">{children}</table>
+    <div className="overflow-x-auto rounded-2xl bg-white shadow-card">
+      <table className="min-w-full divide-y divide-ink/5">{children}</table>
     </div>
   )
 }
 
 export function THead({ children }: { children: ReactNode }) {
-  return <thead className="bg-gray-50/80">{children}</thead>
+  return <thead className="bg-cream">{children}</thead>
 }
 
 export function Th({ className = '', children, ...rest }: ThHTMLAttributes<HTMLTableCellElement>) {
@@ -28,7 +28,7 @@ export function Th({ className = '', children, ...rest }: ThHTMLAttributes<HTMLT
 }
 
 export function TBody({ children }: { children: ReactNode }) {
-  return <tbody className="divide-y divide-gray-100">{children}</tbody>
+  return <tbody className="divide-y divide-ink/5">{children}</tbody>
 }
 
 export function Td({ className = '', children, ...rest }: TdHTMLAttributes<HTMLTableCellElement>) {

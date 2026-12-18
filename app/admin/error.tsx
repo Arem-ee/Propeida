@@ -15,7 +15,7 @@ export default function AdminError({ reset }: { error: Error & { digest?: string
         <button
           type="button"
           onClick={reset}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 min-h-[44px]"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-lime hover:bg-black min-h-[44px]"
         >
           <RotateCcw className="h-4 w-4" aria-hidden />
           Try again

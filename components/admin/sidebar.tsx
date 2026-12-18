@@ -54,18 +54,18 @@ function NavContents({
                       href={item.href}
                       onClick={onNavigate}
                       aria-current={active ? 'page' : undefined}
-                      className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-[13px] font-extrabold transition-colors ${
+                      className={`group flex min-h-[44px] items-center gap-3 rounded-full px-3 text-[13px] font-extrabold transition-colors ${
                         active
-                          ? 'bg-blue-600 text-white shadow-[0_6px_16px_-8px_rgba(37,99,235,0.7)]'
-                          : 'text-ink-soft hover:bg-blue-50 hover:text-black'
+                          ? 'bg-ink text-lime shadow-[0_14px_30px_-14px_rgba(11,15,26,0.65)]'
+                          : 'text-ink-soft hover:bg-white hover:text-ink'
                       }`}
                     >
-                      <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-white' : 'text-ink-soft/70 group-hover:text-blue-700'}`} aria-hidden />
+                      <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-lime' : 'text-ink-soft/70 group-hover:text-ink'}`} aria-hidden />
                       <span className="flex-1">{item.label}</span>
                       {badge > 0 && (
                         <span
                           className={`inline-flex min-w-[26px] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums ${
-                            active ? 'bg-white/20 text-white' : 'bg-amber-100 text-amber-800'
+                            active ? 'bg-white/10 text-lime' : 'bg-amber-100 text-amber-800'
                           }`}
                         >
                           {badge > 99 ? '99+' : badge}
@@ -80,7 +80,7 @@ function NavContents({
         ))}
       </nav>
 
-      <div className="border-t border-blue-100/70 px-4 py-4">
+      <div className="border-t border-ink/5 px-4 py-4">
         {email && (
           <p className="mb-2 truncate px-3 text-[11px] font-semibold text-ink-soft/80" title={email}>
             {email}
@@ -88,14 +88,14 @@ function NavContents({
         )}
         <Link
           href="/periodic-table"
-          className="mb-1 flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-[13px] font-extrabold text-blue-700 hover:bg-blue-50"
+          className="mb-1 flex min-h-[44px] items-center gap-2 rounded-full px-3 text-[13px] font-extrabold text-ink-soft hover:bg-white hover:text-ink"
         >
           <Atom className="h-4 w-4" aria-hidden />
           Periodic Table
         </Link>
         <Link
           href="/home"
-          className="flex min-h-[44px] items-center gap-2 rounded-xl px-3 text-[13px] font-extrabold text-blue-700 hover:bg-blue-50"
+          className="flex min-h-[44px] items-center gap-2 rounded-full px-3 text-[13px] font-extrabold text-ink-soft hover:bg-white hover:text-ink"
         >
           <ArrowLeftToLine className="h-4 w-4" aria-hidden />
           Back to the app
@@ -128,11 +128,11 @@ export default function AdminSidebar({ reviewCount, contactCount, email }: Admin
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] border-r border-blue-100/70 bg-white lg:block">
-        <div className="flex h-16 items-center gap-2.5 border-b border-blue-100/70 px-5">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[272px] bg-cream/85 backdrop-blur lg:block">
+        <div className="flex h-16 items-center gap-2.5 border-b border-ink/5 px-5">
           <Link href="/admin" aria-label="Admin dashboard" className="flex items-center gap-2.5">
             <Logo />
-            <span className="mt-0.5 rounded-md bg-gray-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white">
+            <span className="mt-0.5 rounded-full bg-ink px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-lime">
               Admin
             </span>
           </Link>
@@ -143,10 +143,10 @@ export default function AdminSidebar({ reviewCount, contactCount, email }: Admin
       </aside>
 
       {/* Mobile top bar */}
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-blue-100/70 bg-white/90 px-4 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-ink/5 bg-paper/90 px-4 backdrop-blur lg:hidden">
         <Link href="/admin" aria-label="Admin dashboard" className="flex items-center gap-2">
           <Logo />
-          <span className="mt-0.5 rounded-md bg-gray-900 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-white">
+          <span className="mt-0.5 rounded-full bg-ink px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-lime">
             Admin
           </span>
         </Link>
@@ -155,7 +155,7 @@ export default function AdminSidebar({ reviewCount, contactCount, email }: Admin
           onClick={() => setDrawerOpen(true)}
           aria-label="Open admin menu"
           aria-expanded={drawerOpen}
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-gray-200 text-ink-soft"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-white text-ink-soft shadow-card"
         >
           <Menu className="h-5 w-5" aria-hidden />
         </button>
@@ -174,9 +174,9 @@ export default function AdminSidebar({ reviewCount, contactCount, email }: Admin
             role="dialog"
             aria-modal="true"
             aria-label="Admin navigation"
-            className="absolute inset-y-0 left-0 flex w-[300px] max-w-[85vw] flex-col bg-white shadow-2xl"
+            className="absolute inset-y-0 left-0 flex w-[300px] max-w-[85vw] flex-col bg-paper shadow-2xl"
           >
-            <div className="flex h-16 items-center justify-between border-b border-blue-100/70 px-5">
+            <div className="flex h-16 items-center justify-between border-b border-ink/5 px-5">
               <Logo />
               <button
                 type="button"

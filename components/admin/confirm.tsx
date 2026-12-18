@@ -65,14 +65,14 @@ export function useConfirm() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative w-full max-w-md rounded-2xl border border-blue-100/60 bg-white p-6 shadow-2xl"
+        className="relative w-full max-w-md rounded-[28px] bg-white p-6 shadow-float"
       >
         <div className="flex items-start gap-3">
-          <div className={`rounded-xl p-2.5 ${pending.tone === 'danger' ? 'bg-red-50 text-red-600' : 'bg-blue-50 text-blue-700'}`}>
+          <div className={`rounded-full p-2.5 ${pending.tone === 'danger' ? 'bg-red-50 text-red-600' : 'bg-cream text-ink'}`}>
             <AlertTriangle className="h-5 w-5" aria-hidden />
           </div>
           <div className="min-w-0">
-            <h2 id={titleId} className="font-display text-lg font-medium leading-snug text-black">
+            <h2 id={titleId} className="font-display text-lg font-medium leading-snug text-ink">
               {pending.title}
             </h2>
             {pending.body && (
@@ -84,7 +84,7 @@ export function useConfirm() {
           <button
             type="button"
             onClick={() => settle(false)}
-            className="cursor-pointer rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-bold text-ink-soft hover:bg-gray-50 min-h-[44px]"
+            className="cursor-pointer rounded-full bg-cream px-4 py-2.5 text-sm font-bold text-ink-soft hover:text-ink min-h-[44px]"
           >
             Cancel
           </button>
@@ -92,8 +92,8 @@ export function useConfirm() {
             type="button"
             autoFocus
             onClick={() => settle(true)}
-            className={`cursor-pointer rounded-xl px-4 py-2.5 text-sm font-bold text-white min-h-[44px] ${
-              pending.tone === 'danger' ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700'
+            className={`cursor-pointer rounded-full px-4 py-2.5 text-sm font-bold min-h-[44px] ${
+              pending.tone === 'danger' ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-ink text-lime hover:bg-black'
             }`}
           >
             {pending.confirmLabel ?? 'Confirm'}

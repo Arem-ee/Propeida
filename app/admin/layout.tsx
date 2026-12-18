@@ -7,7 +7,7 @@ import AdminSidebar from '@/components/admin/sidebar'
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#2563eb',
+  themeColor: '#f5f0e6',
 }
 
 export const metadata: Metadata = {
@@ -39,7 +39,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   ])
 
   return (
-    <div className="min-h-screen bg-[#f4f4f0]">
+    <div className="min-h-screen bg-paper">
       <AdminSidebar
         reviewCount={reviewCount ?? 0}
         contactCount={contactCount ?? 0}
