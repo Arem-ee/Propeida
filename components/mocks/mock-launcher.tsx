@@ -181,8 +181,25 @@ export default function MockLauncher({
   const pickableSubjects = examSubjects.filter((subject) => !isShortSubject(subject))
   const shortSubjects = examSubjects.filter(isShortSubject)
 
+  const startArea = !mockFree ? (
+    <UpgradeCard
+      title="Your free mock is used"
+      body="Pro opens unlimited mocks under the same time and conditions"
+      bullets={['You can take as many timed mocks as you want', 'You get every subject every time']}
+    />
+  ) : (
+    <button
+      onClick={start}
+      disabled={starting || !exam || !bankReady}
+      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] cursor-pointer transition-all disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
+    >
+      <Play className="h-5 w-5" />
+      {starting ? 'Setting up your mock' : 'Enter mock exam'}
+    </button>
+  )
+
   return (
-    <div className="space-y-5">
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="rounded-[28px] bg-white p-5 sm:p-6 shadow-card space-y-5">
         <div>
           <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Exam</p>
@@ -292,26 +309,44 @@ export default function MockLauncher({
           </p>
         )}
 
-        {!mockFree ? (
-          <UpgradeCard
-            title="Your free mock is used"
-            body="Pro opens unlimited mocks under the same time and conditions"
-            bullets={['You can take as many timed mocks as you want', 'You get every subject every time']}
-          />
-        ) : (
-        <button
-          onClick={start}
-          disabled={starting || !exam || !bankReady}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] cursor-pointer transition-all disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
-        >
-          <Play className="h-5 w-5" />
-          {starting ? 'Setting up your mock' : 'Enter mock exam'}
-        </button>
-        )}
+        <div className="xl:hidden">{startArea}</div>
         <p className="text-center text-xs font-semibold text-ink-soft">
           It is timed with no pauses, and your answers save as you go
         </p>
       </div>
+
+      {/* The rail composes the wide screen: what this paper is, then the
+          one action, instead of a lone card in a field of paper. */}
+      <aside className="hidden xl:block">
+        <div className="sticky top-24 rounded-2xl bg-white p-5 shadow-card">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">This paper</p>
+          <dl className="mt-3 space-y-2.5 text-sm">
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="font-semibold text-ink-soft">Exam</dt>
+              <dd className="text-right font-extrabold text-ink">{exam?.name ?? 'Pick one'}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="font-semibold text-ink-soft">Questions</dt>
+              <dd className="font-extrabold text-ink">{exam?.questionCount ?? 'None'}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="font-semibold text-ink-soft">Time</dt>
+              <dd className="font-extrabold text-ink">{exam ? formatDuration(exam.timeLimitSeconds) : 'None'}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="font-semibold text-ink-soft">Subjects</dt>
+              {/* JAMB is English plus electives, never the whole catalogue. */}
+              <dd className="font-extrabold text-ink">{isJamb ? 1 + electives.length : selectedForMock.length}</dd>
+            </div>
+          </dl>
+          <p className={`mt-3 text-[11px] font-bold ${bankReady ? 'text-emerald-700' : 'text-ink-soft'}`}>
+            {bankReady
+              ? 'This paper is ready to start'
+              : 'Pick subjects that are ready to fill the paper'}
+          </p>
+          <div className="mt-4">{startArea}</div>
+        </div>
+      </aside>
     </div>
   )
 }

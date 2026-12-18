@@ -466,7 +466,7 @@ export default function LessonPlayer({
   return (
     <div className="lesson-grid mx-auto max-w-6xl">
       <div className="lesson-reader mx-auto w-full">
-      <header className="sticky top-16 z-30 mb-8 border-b border-ink/5 bg-paper/85 py-3 backdrop-blur lg:top-0">
+      <header className="sticky top-16 z-30 mb-8 border-b border-ink/5 bg-paper/85 py-3 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <Link
@@ -807,7 +807,7 @@ export default function LessonPlayer({
           questions the reading column cannot show at once: where you are,
           what the lesson covers, and what comes after. */}
       <aside className="hidden xl:block">
-        <div className="sticky top-6 space-y-4">
+        <div className="sticky top-24 space-y-4">
           <div className="rounded-2xl bg-white p-5 shadow-card">
             <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Your place</p>
             <ol className="mt-3 space-y-2.5">

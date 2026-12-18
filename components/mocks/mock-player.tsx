@@ -414,7 +414,7 @@ export default function MockPlayer({
   return (
     <div className="mx-auto max-w-3xl pb-40 lg:pb-28">
       {/* Hall bar: subjects + timer */}
-      <div className="sticky top-16 lg:top-0 z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 bg-paper/95 backdrop-blur py-3 border-b border-ink/5">
+      <div className="sticky top-16 z-30 -mx-4 px-4 sm:-mx-6 sm:px-6 bg-paper/95 backdrop-blur py-3 border-b border-ink/5">
         <div className="flex items-center gap-2 overflow-x-auto">
           <button
             onClick={() => { void flush(); setSubjectFilter(null) }}

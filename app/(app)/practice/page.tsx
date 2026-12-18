@@ -103,19 +103,20 @@ export default async function PracticePage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-5xl">
       <div className="mb-7">
-        <h1 className="font-display text-[32px] font-semibold leading-tight text-black sm:text-4xl">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">Targeted questions</p>
+        <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.05] text-ink sm:text-[2.6rem]">
           Practice
         </h1>
-        <p className="mt-1.5 text-[15px] font-semibold text-ink-soft">
+        <p className="mt-2 text-base font-semibold text-ink-soft">
           {pathLabel ? `${pathLabel} · ` : ''}You answer targeted questions and every wrong answer teaches you something
         </p>
       </div>
 
       {exams.length === 0 ? (
-        <div className="rounded-3xl border-2 border-dashed border-blue-200 bg-white/70 p-8 text-center">
-          <h2 className="font-display text-2xl font-medium text-black">No practice material yet</h2>
+        <div className="rounded-[28px] bg-white p-8 text-center shadow-card">
+          <h2 className="font-display text-2xl font-medium text-ink">No practice material yet</h2>
           <p className="mx-auto mt-2 max-w-sm text-sm font-semibold text-ink-soft">
             {pathLabel
               ? `We are still checking the questions for ${pathLabel}, and lessons are ready to read meanwhile`
@@ -123,7 +124,7 @@ export default async function PracticePage() {
           </p>
           <Link
             href="/learn"
-            className="mt-6 inline-flex items-center justify-center rounded-2xl bg-blue-600 px-7 py-3.5 text-[15px] font-extrabold text-white hover:bg-blue-700 min-h-[52px]"
+            className="mt-6 inline-flex min-h-[52px] items-center justify-center rounded-full bg-ink px-7 py-3.5 text-[15px] font-extrabold text-lime hover:bg-black"
           >
             Browse lessons
           </Link>

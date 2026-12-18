@@ -159,8 +159,20 @@ export default function PracticeConfig({
     }
   }
 
+  const startButton = (
+    <button
+      onClick={handleStart}
+      disabled={loading || !selectedExamId || selectedSubjectIds.length === 0}
+      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] cursor-pointer transition-all disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
+    >
+      <Play className="h-5 w-5" />
+      {loading ? 'Setting up your session' : 'Start practising'}
+    </button>
+  )
+
   return (
-    <div className="space-y-5">
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="space-y-5">
       {presetSubjects.length > 0 && (
         <div className="rounded-2xl border-l-4 border-lime bg-cream px-4 py-3 text-[13px] font-bold text-ink-soft">
           {presetSubjects.length > 1
@@ -322,18 +334,48 @@ export default function PracticeConfig({
           <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">{error}</p>
         )}
 
-        <button
-          onClick={handleStart}
-          disabled={loading || !selectedExamId || selectedSubjectIds.length === 0}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] cursor-pointer transition-all disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
-        >
-          <Play className="h-5 w-5" />
-          {loading ? 'Setting up your session' : 'Start practising'}
-        </button>
-        <p className="text-center text-[11px] font-semibold text-gray-500">
+        <div className="xl:hidden">{startButton}</div>
+        <p className="text-center text-[11px] font-semibold text-ink-soft">
           Question source: JAMB past papers · Propeida is not affiliated with JAMB
         </p>
       </div>
+      </div>
+
+      {/* The rail exists so the wide screen is composition, not a card
+          floating in empty space: the choices you made, then the action. */}
+      <aside className="hidden xl:block">
+        <div className="sticky top-24 rounded-2xl bg-white p-5 shadow-card">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Your session</p>
+          <dl className="mt-3 space-y-2.5 text-sm">
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="font-semibold text-ink-soft">Exam</dt>
+              <dd className="text-right font-extrabold text-ink">{selectedExam?.name ?? 'Pick one'}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="font-semibold text-ink-soft">Subjects</dt>
+              <dd className="font-extrabold text-ink">{selectedSubjectIds.length}</dd>
+            </div>
+            {effectiveTopicIds.length > 0 && (
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="font-semibold text-ink-soft">Topics</dt>
+                <dd className="font-extrabold text-ink">{effectiveTopicIds.length}</dd>
+              </div>
+            )}
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="font-semibold text-ink-soft">Questions</dt>
+              <dd className="font-extrabold text-ink">{questionCount}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="font-semibold text-ink-soft">Difficulty</dt>
+              <dd className="font-extrabold text-ink">{DIFFICULTIES.find((d) => d.value === difficulty)?.label ?? 'Mixed'}</dd>
+            </div>
+          </dl>
+          <div className="mt-4">{startButton}</div>
+          <p className="mt-3 text-[11px] font-semibold leading-relaxed text-ink-soft">
+            One question at a time, and every answer comes with an explanation
+          </p>
+        </div>
+      </aside>
 
     </div>
   )

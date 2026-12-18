@@ -101,7 +101,7 @@ export default async function MocksPage() {
   const scopedExamSubjectMap = filterExamSubjectMapForScope(examSubjectMap, rawSubjects, scope)
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-5xl">
       <div className="mb-7">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">Timed practice</p>
         <h1 className="mt-2 font-display text-[2rem] font-semibold leading-[1.05] text-ink sm:text-[2.6rem]">

@@ -89,7 +89,7 @@ export default function SubjectList({ subjects }: { subjects: LearnSubject[] }) 
 
       {active && (
         <aside className="hidden lg:block">
-          <div className="sticky top-10 relative overflow-hidden rounded-[28px] bg-white p-6 shadow-card">
+          <div className="sticky top-24 relative overflow-hidden rounded-[28px] bg-white p-6 shadow-card">
             {/* A ghost of the subject icon gives the panel depth without
                 pretending we have subject photography we do not have. */}
             <ActiveIcon

@@ -64,6 +64,16 @@ function HeroCta({ children }: { children: React.ReactNode }) {
   )
 }
 
+/** One headline number. A stat is a distinct object, so it earns a tile. */
+function Stat({ value, label, tone }: { value: React.ReactNode; label: string; tone: string }) {
+  return (
+    <div className={`rounded-2xl p-4 ${tone}`}>
+      <p className="font-display text-2xl font-semibold leading-none">{value}</p>
+      <p className="mt-1.5 text-[10px] font-extrabold uppercase tracking-[0.1em] opacity-70">{label}</p>
+    </div>
+  )
+}
+
 export default async function HomePage() {
   const supabase = await createClient()
   const user = await getCurrentUser()
@@ -89,6 +99,48 @@ export default async function HomePage() {
   const cohort = data.cohort
   const weakest = data.weakest
   const learningDays = data.streak?.current_streak ?? 0
+  const referralCode = data.profile.referralCode
+
+  // Today, in priority order: spaced review first (it is time-sensitive),
+  // then anything already in progress, then the weakest subject. No invented
+  // times: each row says honestly why it is there.
+  const schedule: { href: string; title: string; meta: string; badge: string; tone: string }[] = []
+  for (const item of review.due.slice(0, 3)) {
+    schedule.push({
+      href: `/practice?subject=${encodeURIComponent(item.subjectSlug)}`,
+      title: item.subjectName,
+      meta: 'Review due today',
+      badge: item.subjectName.slice(0, 1).toUpperCase(),
+      tone: 'bg-grape text-white',
+    })
+  }
+  if (continueLesson) {
+    schedule.push({
+      href: `/learn/${continueLesson.subject}/${continueLesson.slug}`,
+      title: continueLesson.topic,
+      meta: 'Continue lesson',
+      badge: 'L',
+      tone: 'bg-mint text-ink',
+    })
+  }
+  if (continueSession) {
+    schedule.push({
+      href: continueSession.mode === 'mock' ? `/mocks/session/${continueSession.id}` : `/practice/session/${continueSession.id}`,
+      title: continueSession.examName,
+      meta: continueSession.mode === 'mock' ? 'Mock in progress' : 'Practice in progress',
+      badge: 'S',
+      tone: 'bg-coral text-ink',
+    })
+  }
+  if (weakest) {
+    schedule.push({
+      href: `/learn/${weakest.subjectSlug}`,
+      title: weakest.subjectName,
+      meta: 'Your weakest subject',
+      badge: 'W',
+      tone: 'bg-brand text-white',
+    })
+  }
 
   const practiseHref = weakest ? `/learn/${weakest.subjectSlug}` : '/learn'
 
@@ -155,7 +207,16 @@ export default async function HomePage() {
         <Mascot expression="welcome" size="md" className="hidden shrink-0 sm:block" priority />
       </header>
 
-      <div className="grid grid-cols-1 gap-4 auto-rows-min sm:grid-cols-2 lg:gap-5">
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="grid grid-cols-1 gap-4 auto-rows-min sm:grid-cols-2 lg:gap-5">
+        {/* Headline numbers: what today actually looks like, no invented data. */}
+        <div className="grid grid-cols-2 gap-2 sm:col-span-2 sm:grid-cols-4 sm:gap-3">
+          <Stat value={learningDays} label="Learning days" tone="bg-sun/50" />
+          <Stat value={review.due.length} label="Reviews due" tone="bg-grape/15" />
+          <Stat value={review.trackedCount > 0 ? `${review.securedCount}/${review.trackedCount}` : '–'} label="Subjects secured" tone="bg-mint/30" />
+          <Stat value={cohort?.daysLeft ?? '–'} label={cohort ? `Days to ${cohort.examName}` : 'Days to exam'} tone="bg-ink text-white" />
+        </div>
+
         {/* Optional: first-time placement check */}
         {!data.profile?.onboarding_completed && (
           <Link
@@ -456,6 +517,65 @@ export default async function HomePage() {
             </div>
           </Link>
         ) : null}
+        </div>
+
+        {/* Right rail: the day, then one warm invite. Chat is deliberately
+            absent, because the squad page owns conversation. */}
+        <aside className="hidden xl:block">
+          <div className="sticky top-24 space-y-4">
+            <div className="rounded-2xl bg-white p-5 shadow-card">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Today</p>
+                {cohort && cohort.daysLeft !== null && (
+                  <span className="text-[11px] font-bold text-ink-soft">
+                    {cohort.daysLeft} days to {cohort.examName}
+                  </span>
+                )}
+              </div>
+              {schedule.length === 0 ? (
+                <div className="mt-3">
+                  <p className="text-sm font-semibold text-ink-soft">Nothing is waiting yet, so start with a subject</p>
+                  <Link href="/learn" className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-sm font-extrabold text-ink">
+                    Browse lessons <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              ) : (
+                <ul className="-mx-2 mt-2">
+                  {schedule.map((item, i) => (
+                    <li key={`${item.href}-${i}`}>
+                      <Link href={item.href} className="group flex items-center gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-cream">
+                        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[11px] font-extrabold ${item.tone}`}>
+                          {item.badge}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-extrabold text-ink">{item.title}</span>
+                          <span className="block text-[11px] font-bold text-ink-soft">{item.meta}</span>
+                        </span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-ink-soft/40 transition-colors group-hover:text-ink" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {review.due.length > 3 && (
+                <Link href="/practice" className="mt-1 inline-flex min-h-[36px] items-center gap-1 px-2 text-xs font-extrabold text-ink-soft hover:text-ink">
+                  and {review.due.length - 3} more review{review.due.length - 3 === 1 ? '' : 's'} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+            </div>
+
+            {referralCode && (
+              <div className="rounded-2xl bg-lime p-5 text-ink shadow-card">
+                <p className="font-display text-lg font-medium">Bring a friend</p>
+                <p className="mt-1 text-xs font-semibold text-ink/70">Share your code and you both keep the momentum</p>
+                <p className="mt-3 rounded-full bg-white/70 px-3 py-2 text-center font-mono text-xs font-extrabold tracking-[0.2em]">{referralCode}</p>
+                <Link href="/account" className="mt-3 inline-flex min-h-[40px] items-center gap-1 text-xs font-extrabold underline underline-offset-2">
+                  Share your link <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )}
+          </div>
+        </aside>
       </div>
       {learningDays === 0 && <HomeTour enabled />}
     </div>

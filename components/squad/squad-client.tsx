@@ -40,7 +40,7 @@ export function JoinSquadButton({ label = 'Join a squad' }: { label?: string }) 
             setBusy(false)
           }
         }}
-        className="w-full rounded-2xl bg-blue-600 px-6 py-4 text-[16px] font-extrabold text-white hover:bg-blue-700 min-h-[56px] disabled:opacity-60 cursor-pointer pressable"
+        className="w-full rounded-full bg-ink px-6 py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] disabled:opacity-60 cursor-pointer pressable"
       >
         {busy ? 'Joining…' : label}
       </button>
@@ -72,7 +72,7 @@ export function JoinInviteButton({ code }: { code: string }) {
             setBusy(false)
           }
         }}
-        className="w-full rounded-2xl bg-blue-600 px-6 py-4 text-[16px] font-extrabold text-white hover:bg-blue-700 min-h-[56px] disabled:opacity-60 cursor-pointer pressable"
+        className="w-full rounded-full bg-ink px-6 py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] disabled:opacity-60 cursor-pointer pressable"
       >
         {busy ? 'Joining…' : 'Join this squad'}
       </button>
@@ -104,7 +104,7 @@ export function LeaveSquadButton() {
             setBusy(false)
           }
         }}
-        className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-red-600 min-h-[44px] cursor-pointer disabled:opacity-60"
+        className="inline-flex items-center gap-2 text-sm font-bold text-ink-soft hover:text-red-600 min-h-[44px] cursor-pointer disabled:opacity-60"
       >
         <LogOut className="h-4 w-4" />
         {busy ? 'Leaving…' : 'Leave your squad'}
@@ -139,10 +139,10 @@ export function InviteShare({
   return (
     <div className="rounded-[28px] bg-white p-5 shadow-card animate-pop-in">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
           <Users className="h-5 w-5" />
         </span>
-        <p className="text-sm font-extrabold text-black">Invite a study partner</p>
+        <p className="text-sm font-extrabold text-ink">Invite a study partner</p>
       </div>
       <label htmlFor="squad-invite" className="sr-only">Squad invite link</label>
       <input
@@ -150,13 +150,13 @@ export function InviteShare({
         readOnly
         value={inviteUrl}
         onFocus={(event) => event.currentTarget.select()}
-        className="mt-4 w-full rounded-2xl bg-cream px-4 py-3 text-xs font-semibold text-ink-soft outline-none focus:ring-2 focus:ring-blue-500"
+        className="mt-4 w-full rounded-2xl bg-cream px-4 py-3 text-xs font-semibold text-ink-soft outline-none focus:ring-2 focus:ring-ink/20"
       />
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-2 rounded-2xl border border-blue-100/70 bg-white px-4 py-3 text-xs font-extrabold text-blue-700 hover:bg-blue-50 min-h-[48px] cursor-pointer pressable"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-3 text-xs font-extrabold text-lime hover:bg-black min-h-[48px] cursor-pointer pressable"
         >
           {state === 'done' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           {state === 'done' ? 'Copied' : 'Copy link'}
@@ -165,7 +165,7 @@ export function InviteShare({
           href={whatsapp}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-emerald-700 min-h-[48px] pressable"
+          className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-emerald-700 min-h-[48px] pressable"
         >
           <ExternalLink className="h-4 w-4" />
           Share on WhatsApp
@@ -230,7 +230,7 @@ export function SquadIdentityEditor({
         value={draftName}
         maxLength={40}
         onChange={(event) => setDraftName(event.target.value)}
-        className="mt-1.5 w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-black outline-none focus:ring-2 focus:ring-blue-500 min-h-[48px]"
+        className="mt-1.5 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm font-semibold text-ink outline-none focus:ring-2 focus:ring-ink/20 min-h-[48px]"
         placeholder="e.g. Lekki Revision Stars"
       />
 
@@ -245,7 +245,7 @@ export function SquadIdentityEditor({
             aria-pressed={draftMark === option.key}
             onClick={() => setDraftMark(option.key)}
             className={`flex h-14 w-14 items-center justify-center rounded-2xl cursor-pointer transition-all border-2 ${
-              draftMark === option.key ? 'border-blue-600 bg-white' : 'border-transparent bg-white hover:border-blue-300'
+              draftMark === option.key ? 'border-ink bg-white' : 'border-transparent bg-white hover:border-ink/30'
             }`}
           >
             <span className="block h-10 w-10">
@@ -264,8 +264,8 @@ export function SquadIdentityEditor({
             aria-label={`Squad colour ${option}`}
             aria-pressed={draftColor === option}
             onClick={() => setDraftColor(option)}
-            className={`h-10 w-10 rounded-2xl cursor-pointer transition-transform ${
-              draftColor === option ? 'ring-2 ring-offset-2 ring-blue-600 scale-110' : 'hover:scale-105'
+            className={`h-10 w-10 rounded-full cursor-pointer transition-transform ${
+              draftColor === option ? 'ring-2 ring-offset-2 ring-ink scale-110' : 'hover:scale-105'
             }`}
             style={{ backgroundColor: option }}
           />
@@ -289,7 +289,7 @@ export function SquadIdentityEditor({
               setBusy(false)
             }
           }}
-          className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-5 py-3 text-xs font-extrabold text-white hover:bg-blue-700 min-h-[44px] cursor-pointer disabled:opacity-60 pressable"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-xs font-extrabold text-lime hover:bg-black min-h-[44px] cursor-pointer disabled:opacity-60 pressable"
         >
           <Check className="h-4 w-4" />
           {busy ? 'Saving…' : 'Save identity'}
@@ -297,7 +297,7 @@ export function SquadIdentityEditor({
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="inline-flex items-center gap-2 rounded-2xl px-4 py-3 text-xs font-bold text-gray-500 hover:text-black min-h-[44px] cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-bold text-ink-soft hover:text-ink min-h-[44px] cursor-pointer"
         >
           Cancel
         </button>
@@ -340,7 +340,7 @@ export function WeeklyGoalCard({
   if (editing || !goal) {
     return (
       <div className="rounded-[28px] bg-white p-5 shadow-card animate-pop-in">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-700">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
           This week&rsquo;s shared goal
         </p>
         <div className="mt-4 space-y-4">
@@ -354,7 +354,7 @@ export function WeeklyGoalCard({
                     type="button"
                     disabled={busy}
                     onClick={() => pick(kind, target)}
-                    className="rounded-2xl border-2 border-blue-100 bg-white px-4 py-2.5 text-xs font-extrabold text-blue-700 hover:border-blue-400 min-h-[44px] cursor-pointer pressable disabled:opacity-60"
+                    className="rounded-full bg-cream px-4 py-2.5 text-xs font-extrabold text-ink-soft hover:text-ink min-h-[44px] cursor-pointer pressable disabled:opacity-60"
                   >
                     {target.toLocaleString('en-NG')} {GOAL_PRESETS[kind].unit}
                   </button>
@@ -367,7 +367,7 @@ export function WeeklyGoalCard({
           <button
             type="button"
             onClick={() => setEditing(false)}
-            className="mt-4 inline-flex items-center gap-2 px-1 py-2 text-xs font-bold text-gray-500 hover:text-black min-h-[40px] cursor-pointer"
+            className="mt-4 inline-flex items-center gap-2 px-1 py-2 text-xs font-bold text-ink-soft hover:text-ink min-h-[40px] cursor-pointer"
           >
             Keep the current goal
           </button>
@@ -404,13 +404,13 @@ export function WeeklyGoalCard({
         </p>
       ) : (
         <>
-          <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-stone-100">
+          <div className="mt-4 h-3 w-full overflow-hidden rounded-full bg-cream">
             <div
               className="h-full rounded-full transition-all duration-700"
               style={{ width: `${pct}%`, backgroundColor: met ? '#059669' : color }}
             />
           </div>
-          <p className="mt-2 text-sm font-extrabold text-black">
+          <p className="mt-2 text-sm font-extrabold text-ink">
             {goal.current.toLocaleString('en-NG')} / {goal.target.toLocaleString('en-NG')} {preset.unit}
             {met && (
               <span className="inline-flex items-center gap-1.5 align-middle text-emerald-700">
@@ -424,7 +424,7 @@ export function WeeklyGoalCard({
       <button
         type="button"
         onClick={() => setEditing(true)}
-        className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900 min-h-[40px] cursor-pointer"
+        className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-ink-soft underline underline-offset-2 hover:text-ink min-h-[40px] cursor-pointer"
       >
         <Pencil className="h-3.5 w-3.5" />
         Change the goal
@@ -469,18 +469,18 @@ export function MockWindowCard({
     return (
       <div className="rounded-[28px] bg-white p-5 shadow-card animate-pop-in">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
             <CalendarClock className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-sm font-extrabold text-black">Squad mock</p>
+            <p className="text-sm font-extrabold text-ink">Squad mock</p>
           </div>
         </div>
-        <p className="mt-4 font-display text-xl font-medium leading-snug text-black">{label}</p>
+        <p className="mt-4 font-display text-xl font-medium leading-snug text-ink">{label}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           <a
             href="/mocks"
-            className="inline-flex items-center gap-2 rounded-2xl bg-blue-600 px-4 py-3 text-xs font-extrabold text-white hover:bg-blue-700 min-h-[48px]"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-3 text-xs font-extrabold text-lime hover:bg-black min-h-[48px]"
           >
             <CalendarClock className="h-4 w-4" />
             Open mocks
@@ -489,7 +489,7 @@ export function MockWindowCard({
             href={`https://wa.me/?text=${encodeURIComponent(shareMessage)}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-2xl border border-blue-100/70 bg-white px-4 py-3 text-xs font-extrabold text-blue-700 hover:bg-blue-50 min-h-[48px]"
+            className="inline-flex items-center gap-2 rounded-full bg-cream px-4 py-3 text-xs font-extrabold text-ink-soft hover:text-ink min-h-[48px]"
           >
             <ExternalLink className="h-4 w-4" />
             Tell the squad
@@ -526,11 +526,11 @@ export function MockWindowCard({
   return (
     <div className="rounded-[28px] bg-white p-5 shadow-card animate-pop-in">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
           <CalendarClock className="h-5 w-5" />
         </span>
         <div>
-          <p className="text-sm font-extrabold text-black">Squad mock</p>
+          <p className="text-sm font-extrabold text-ink">Squad mock</p>
         </div>
       </div>
       <label htmlFor="squad-mock-time" className="mt-4 block text-xs font-bold text-ink-soft">
@@ -542,7 +542,7 @@ export function MockWindowCard({
         value={value}
         min={localInputValue(new Date())}
         onChange={(event) => setValue(event.target.value)}
-        className="mt-2 w-full rounded-2xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-black outline-none focus:ring-2 focus:ring-blue-500 min-h-[48px]"
+        className="mt-2 w-full rounded-2xl border border-ink/10 bg-white px-4 py-3 text-sm font-semibold text-ink outline-none focus:ring-2 focus:ring-ink/20 min-h-[48px]"
       />
       <button
         type="button"
@@ -559,7 +559,7 @@ export function MockWindowCard({
             setBusy(false)
           }
         }}
-        className="mt-3 w-full rounded-2xl bg-blue-600 px-6 py-4 text-[15px] font-extrabold text-white hover:bg-blue-700 min-h-[52px] disabled:opacity-60 cursor-pointer pressable"
+        className="mt-3 w-full rounded-full bg-ink px-6 py-4 text-[15px] font-extrabold text-lime hover:bg-black min-h-[52px] disabled:opacity-60 cursor-pointer pressable"
       >
         {busy ? 'Scheduling…' : 'Schedule mock'}
       </button>
