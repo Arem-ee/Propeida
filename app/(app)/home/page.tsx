@@ -371,6 +371,15 @@ export default async function HomePage() {
                 There is no official date yet, so keep studying and we will count down when it is announced
               </p>
             )}
+            {cohort.nextMilestone && (
+              <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[11px] font-extrabold text-lime">
+                <CalendarCheck className="h-3.5 w-3.5" />
+                {cohort.nextMilestone.label}{' '}
+                {cohort.nextMilestone.daysLeft === 0
+                  ? 'today'
+                  : `in ${cohort.nextMilestone.daysLeft} day${cohort.nextMilestone.daysLeft === 1 ? '' : 's'}`}
+              </p>
+            )}
             {cohort.weeklyActive >= PRESENCE_MIN_WEEKLY_ACTIVE && (
               <p className="mt-3 text-[13px] font-semibold text-white/60">
                 {cohort.weeklyActive.toLocaleString()} people are studying with you this week

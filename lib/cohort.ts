@@ -10,6 +10,11 @@ export interface CohortInfo {
   daysLeft: number | null
   verified: boolean
   weeklyActive: number
+  /**
+   * The nearest official season milestone (registration close, mock exam,
+   * DE window) from app_config's exam_key_dates. Null when none is stored.
+   */
+  nextMilestone: { label: string; date: string; daysLeft: number } | null
 }
 
 type SupabaseClient = Awaited<ReturnType<typeof createClient>>
@@ -36,6 +41,7 @@ export async function getNearestCohort(
   const rows = ((data ?? []) as {
     exam_id: string
     exam_name: string
+    exam_slug: string
     year: number
     starts_at: string | null
     verified: boolean
@@ -59,6 +65,28 @@ export async function getNearestCohort(
   const stats = await getCachedCohortStats(pick.exam_id)
   weeklyActive = stats?.weeklyActiveStudents ?? 0
 
+  // Official season milestones are editorial data in app_config, keyed by
+  // exam slug and year. Only the nearest future one is surfaced.
+  let nextMilestone: CohortInfo['nextMilestone'] = null
+  try {
+    const { data: config } = await supabase
+      .from('app_config')
+      .select('value')
+      .eq('key', 'exam_key_dates')
+      .maybeSingle()
+    const byExam = (config?.value as Record<string, Record<string, { label: string; date: string }[]>> | null)?.[pick.exam_slug]
+    const dates = byExam?.[String(pick.year)] ?? []
+    nextMilestone = dates
+      .map((entry) => ({
+        ...entry,
+        daysLeft: Math.ceil((new Date(entry.date).getTime() - now) / 86400000),
+      }))
+      .filter((entry) => entry.daysLeft >= 0)
+      .sort((a, b) => a.daysLeft - b.daysLeft)[0] ?? null
+  } catch {
+    // Milestones are enhancement: the countdown works without them.
+  }
+
   return {
     examId: pick.exam_id,
     examName: pick.exam_name,
@@ -66,6 +94,7 @@ export async function getNearestCohort(
     daysLeft,
     verified: pick.verified,
     weeklyActive,
+    nextMilestone,
   }
 }
 

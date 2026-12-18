@@ -139,6 +139,7 @@ export async function getDashboardData() {
     daysLeft: number | null
     verified: boolean
     weeklyActive: number
+    nextMilestone: { label: string; date: string; daysLeft: number } | null
   } | null = null
   let weakest: { subjectId: string; subjectName: string; subjectSlug: string } | null = null
   try {
