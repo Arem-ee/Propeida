@@ -61,7 +61,7 @@ function GlossTerm({ term }: { term: string }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={open ? `gloss-def-${term.toLowerCase()}` : undefined}
-        className="cursor-help rounded-sm underline decoration-dotted decoration-2 underline-offset-[3px] decoration-blue-400 transition-colors hover:decoration-blue-700"
+        className="cursor-help rounded-sm underline decoration-dotted decoration-2 underline-offset-[3px] decoration-ink/30 transition-colors hover:decoration-ink"
       >
         {term}
       </button>
@@ -83,17 +83,17 @@ function GlossTerm({ term }: { term: string }) {
                 aria-modal="false"
                 aria-label={`Definition of ${term}`}
                 style={{ top: position.top, left: position.left }}
-                className="fixed z-[70] w-64 flex-col items-start rounded-2xl bg-white p-3 text-left shadow-float6,28,51,0.45)] animate-pop-in flex"
+                className="fixed z-[70] w-64 flex-col items-start rounded-2xl bg-white p-3 text-left shadow-float animate-pop-in flex"
               >
                 <span className="flex w-full items-center justify-between gap-3">
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-500">
+                  <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">
                     Definition
                   </span>
                   <button
                     type="button"
                     onClick={() => setOpen(false)}
                     aria-label="Close definition"
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-blue-50 hover:text-black"
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-cream hover:text-ink"
                   >
                     <X className="h-4 w-4" />
                   </button>

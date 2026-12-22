@@ -63,6 +63,15 @@ function pageTitle(pathname: string): string {
   return 'Propeida'
 }
 
+/** The Learn tab reads as a trail: Learn › Biology. */
+function learnCrumb(pathname: string): string {
+  const segment = pathname.split('/')[2]
+  if (!segment) return 'Subjects'
+  return segment
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, (character) => character.toUpperCase())
+}
+
 function SidebarTabLink({
   item,
   active,
@@ -302,7 +311,15 @@ export default function AppShell({ children, email, isAdmin, subjectCombinations
         className="fixed right-0 top-0 z-30 hidden h-16 items-center gap-3 border-b border-ink/5 bg-paper/85 px-6 backdrop-blur transition-[left] duration-300 lg:flex"
         style={{ left: collapsed ? '5rem' : '17rem' }}
       >
-        <p className="font-display text-lg font-medium text-ink">{pageTitle(pathname)}</p>
+        {pathname.startsWith('/learn') ? (
+          <p className="flex min-w-0 items-center gap-2 text-sm font-bold text-ink-soft">
+            <span className="shrink-0">Learn</span>
+            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-ink/30" aria-hidden="true" />
+            <span className="truncate font-display text-lg font-medium text-ink">{learnCrumb(pathname)}</span>
+          </p>
+        ) : (
+          <p className="font-display text-lg font-medium text-ink">{pageTitle(pathname)}</p>
+        )}
         <button
           type="button"
           onClick={() => setSearchOpen(true)}
