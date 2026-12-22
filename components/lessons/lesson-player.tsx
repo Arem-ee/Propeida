@@ -478,7 +478,9 @@ export default function LessonPlayer({
             <p className="mt-0.5 truncate font-display text-lg font-medium leading-tight text-ink">{note.topic}</p>
           </div>
           <div className="flex shrink-0 items-center gap-3">
-            <div className="hidden flex-col items-end gap-1 sm:flex">
+            {/* Below xl the header is the only phase indicator. On desktop
+                the rail says it once, in more detail. */}
+            <div className="hidden flex-col items-end gap-1 sm:flex xl:hidden">
               <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
                 {PHASE_LABEL[phase]}
               </span>
@@ -493,9 +495,9 @@ export default function LessonPlayer({
       {phase === 'diagnostic' && diagnostic && (
         <section className="animate-fade-up" key="diagnostic">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">Before we start</p>
-          <h2 className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">One question first</h2>
+          <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">One question first</h2>
           <p className="mt-2 text-base font-semibold text-ink-soft">Answer honestly so your starting point reflects what you know</p>
-          <div className="mt-6">
+          <div className="mt-4">
             <BankQuestion
               question={diagnostic}
               attemptType="diagnostic"
@@ -510,13 +512,16 @@ export default function LessonPlayer({
               }}
             />
           </div>
-          <button
-            onClick={next}
-            disabled={!diagnosticDone}
-            className={`${PRIMARY} mt-8 ${diagnosticDone ? PRIMARY_ON : PRIMARY_OFF}`}
-          >
-            Start learning <ArrowRight className="h-4 w-4" />
-          </button>
+          {/* One action at a time: the check is the only primary action until
+              it has been answered, then the way forward appears. */}
+          {diagnosticDone && (
+            <button
+              onClick={next}
+              className={`${PRIMARY} mt-6 animate-fade-up ${PRIMARY_ON}`}
+            >
+              Start learning <ArrowRight className="h-4 w-4" />
+            </button>
+          )}
         </section>
       )}
 
@@ -808,73 +813,64 @@ export default function LessonPlayer({
           what the lesson covers, and what comes after. */}
       <aside className="hidden xl:block">
         <div className="sticky top-24 space-y-4">
+          {/* One outline, not three trackers: where you are, then what the
+              lesson covers. Sections collapse so the rail stays calm. */}
           <div className="rounded-2xl bg-white p-5 shadow-card">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Your place</p>
-            <ol className="mt-3 space-y-2.5">
-              {phases.map((p, i) => {
-                const state = i < phaseIdx ? 'done' : i === phaseIdx ? 'now' : 'next'
-                return (
-                  <li key={p} className="flex items-center gap-2.5">
-                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${
-                      state === 'done'
-                        ? 'bg-ink text-lime'
-                        : state === 'now'
-                          ? 'bg-lime text-ink'
-                          : 'bg-cream text-ink-soft/60'
-                    }`}>
-                      {state === 'done' ? <Check className="h-3 w-3" strokeWidth={3} /> : i + 1}
-                    </span>
-                    <span className={`text-xs font-extrabold ${state === 'now' ? 'text-ink' : 'text-ink-soft/70'}`}>
-                      {PHASE_LABEL[p]}
-                    </span>
-                  </li>
-                )
-              })}
-            </ol>
-          </div>
-
-          {coreSections.length > 0 && (
-            <div className="rounded-2xl bg-white p-5 shadow-card">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">In this lesson</p>
-              {phase === 'teach' && teachMode === 'cards' && (
-                <div className="mt-3">
-                  <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
-                    <span>{Math.min(teachVisited + 1, coreSections.length)} of {coreSections.length}</span>
-                    <span>{Math.round((Math.min(teachVisited + 1, coreSections.length) / coreSections.length) * 100)}%</span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cream">
-                    <div
-                      className="h-full rounded-full bg-ink transition-all duration-300"
-                      style={{ width: `${(Math.min(teachVisited + 1, coreSections.length) / coreSections.length) * 100}%` }}
-                    />
-                  </div>
-                </div>
-              )}
-              <ol className="mt-3 space-y-2">
-                {coreSections.map((section, i) => {
-                  const trackable = phase === 'teach' && teachMode === 'cards'
-                  const current = trackable && i === teachIndex
-                  const visited = trackable && i <= teachVisited
-                  return (
-                    <li key={i} className="flex gap-2.5 text-xs font-bold">
-                      <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-extrabold ${
-                        current
-                          ? 'bg-lime text-ink'
-                          : visited
-                            ? 'bg-ink text-lime'
-                            : 'bg-cream text-ink-soft/60'
-                      }`}>
-                        {visited && !current ? <Check className="h-2.5 w-2.5" strokeWidth={3} /> : i + 1}
-                      </span>
-                      <span className={`min-w-0 pt-0.5 ${current ? 'text-ink' : visited ? 'text-ink-soft' : 'text-ink-soft/60'}`}>
-                        {section.heading || (i === 0 ? 'Introduction' : `Section ${i + 1}`)}
-                      </span>
-                    </li>
-                  )
-                })}
-              </ol>
+            <div className="flex items-baseline justify-between gap-3">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">Lesson outline</p>
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-soft/70">
+                Step {phaseIdx + 1} of {phases.length}
+              </span>
             </div>
-          )}
+            <p className="mt-1 font-display text-lg font-medium leading-tight text-ink">{PHASE_LABEL[phase]}</p>
+
+            {phase === 'teach' && teachMode === 'cards' && coreSections.length > 0 && (
+              <div className="mt-3">
+                <div className="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
+                  <span>Section {Math.min(teachVisited + 1, coreSections.length)} of {coreSections.length}</span>
+                  <span>{Math.round((Math.min(teachVisited + 1, coreSections.length) / coreSections.length) * 100)}%</span>
+                </div>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-cream">
+                  <div
+                    className="h-full rounded-full bg-ink transition-all duration-300"
+                    style={{ width: `${(Math.min(teachVisited + 1, coreSections.length) / coreSections.length) * 100}%` }}
+                  />
+                </div>
+              </div>
+            )}
+
+            {coreSections.length > 0 && (
+              <details className="group mt-3 border-t border-ink/5 pt-3" open>
+                <summary className="flex cursor-pointer list-none items-center justify-between text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
+                  Sections
+                  <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
+                </summary>
+                <ol className="mt-2.5 space-y-2">
+                  {coreSections.map((section, i) => {
+                    const trackable = phase === 'teach' && teachMode === 'cards'
+                    const current = trackable && i === teachIndex
+                    const visited = trackable && i <= teachVisited
+                    return (
+                      <li key={i} className="flex gap-2.5 text-xs font-bold">
+                        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-extrabold ${
+                          current
+                            ? 'bg-lime text-ink'
+                            : visited
+                              ? 'bg-ink text-lime'
+                              : 'bg-cream text-ink-soft/60'
+                        }`}>
+                          {visited && !current ? <Check className="h-2.5 w-2.5" strokeWidth={3} /> : i + 1}
+                        </span>
+                        <span className={`min-w-0 pt-0.5 ${current ? 'text-ink' : visited ? 'text-ink-soft' : 'text-ink-soft/60'}`}>
+                          {section.heading || (i === 0 ? 'Introduction' : `Section ${i + 1}`)}
+                        </span>
+                      </li>
+                    )
+                  })}
+                </ol>
+              </details>
+            )}
+          </div>
 
           {nextLesson && (
             <Link href={nextLesson.href} className="group block rounded-2xl bg-ink p-5 text-white shadow-card">

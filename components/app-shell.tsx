@@ -322,14 +322,17 @@ export default function AppShell({ children, email, isAdmin, subjectCombinations
               <Settings className="h-4 w-4" />
             </Link>
           )}
+          {/* Compact trigger: the avatar alone. The email lives in the
+              account menu, not next to search and settings on every page. */}
           <Link
             href="/account"
-            className="flex h-10 items-center gap-2 rounded-full bg-white pl-1 pr-3 shadow-card transition-shadow hover:shadow-float"
+            aria-label="Your account"
+            title="Your account"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-card transition-shadow hover:shadow-float"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink font-display text-sm text-lime">
               {initial}
             </span>
-            <span className="hidden max-w-[12rem] truncate text-xs font-extrabold text-ink xl:block">{email}</span>
           </Link>
         </div>
       </div>

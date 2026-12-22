@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Check, Play } from 'lucide-react'
+import { ArrowRight, Check, Play, Search, X } from 'lucide-react'
 import { createSession } from '@/lib/actions/practice'
 
 interface Exam {
@@ -90,6 +90,7 @@ export default function PracticeConfig({
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([])
   const [questionCount, setQuestionCount] = useState(10)
   const [difficulty, setDifficulty] = useState('')
+  const [subjectQuery, setSubjectQuery] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -99,6 +100,16 @@ export default function PracticeConfig({
   }, [allSubjects, examSubjectMap, selectedExamId])
 
   const selectedExam = exams.find((e) => e.id === selectedExamId)
+
+  const filteredSubjects = useMemo(() => {
+    const needle = subjectQuery.trim().toLowerCase()
+    return examSubjects.filter((s) => s.name.toLowerCase().includes(needle))
+  }, [examSubjects, subjectQuery])
+
+  const selectedSubjects = useMemo(
+    () => allSubjects.filter((s) => selectedSubjectIds.includes(s.id)),
+    [allSubjects, selectedSubjectIds],
+  )
 
   const toggleSubject = (id: string) => {
     setSelectedSubjectIds((prev) =>
@@ -160,14 +171,23 @@ export default function PracticeConfig({
   }
 
   const startButton = (
-    <button
-      onClick={handleStart}
-      disabled={loading || !selectedExamId || selectedSubjectIds.length === 0}
-      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] cursor-pointer transition-all disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
-    >
-      <Play className="h-5 w-5" />
-      {loading ? 'Setting up your session' : 'Start practising'}
-    </button>
+    <div>
+      {/* A disabled button with no reason is a dead end: say what is missing,
+          right above the action it blocks. */}
+      {!loading && (!selectedExamId || selectedSubjectIds.length === 0) && (
+        <p className="mb-2 text-center text-xs font-semibold text-ink-soft">
+          {!selectedExamId ? 'Choose an exam first' : 'Select at least 1 subject to start'}
+        </p>
+      )}
+      <button
+        onClick={handleStart}
+        disabled={loading || !selectedExamId || selectedSubjectIds.length === 0}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink py-4 text-[16px] font-extrabold text-lime hover:bg-black min-h-[56px] cursor-pointer transition-all disabled:cursor-not-allowed disabled:bg-ink/10 disabled:text-ink/40"
+      >
+        <Play className="h-5 w-5" />
+        {loading ? 'Setting up your session' : activeSession ? 'Start a new practice' : 'Start practising'}
+      </button>
+    </div>
   )
 
   return (
@@ -190,11 +210,19 @@ export default function PracticeConfig({
       {activeSession && (
         <button
           onClick={() => router.push(`/practice/session/${activeSession.id}`)}
-          className="w-full rounded-[28px] bg-coral p-5 text-left text-ink shadow-card cursor-pointer transition-transform hover:-translate-y-0.5"
+          className="group w-full rounded-[28px] bg-coral p-5 text-left text-ink shadow-card cursor-pointer transition-transform hover:-translate-y-0.5"
         >
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/60">Resume</p>
-          <p className="mt-1 font-display text-xl font-medium">{activeSession.examName}</p>
-          <p className="text-sm font-semibold text-ink/70">You have practice in progress</p>
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/60">Active session</p>
+              <p className="mt-1 truncate font-display text-xl font-medium">{activeSession.examName}</p>
+              <p className="text-sm font-semibold text-ink/70">You have practice in progress</p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-xs font-extrabold text-lime">
+              Resume <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </div>
+          <p className="mt-3 text-[11px] font-bold text-ink/60">Or start a fresh practice below</p>
         </button>
       )}
 
@@ -219,12 +247,40 @@ export default function PracticeConfig({
         </div>
 
         <div>
-          <p className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">Subjects</p>
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-gray-500">
+              Subjects <span className="normal-case text-gray-400">(1 or more)</span>
+            </p>
+            {selectedSubjectIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => { setSelectedSubjectIds([]); setSelectedTopicIds([]) }}
+                className="text-[11px] font-extrabold text-ink-soft underline underline-offset-2 hover:text-ink cursor-pointer"
+              >
+                Clear
+              </button>
+            )}
+          </div>
           {examSubjects.length === 0 ? (
             <p className="text-sm font-semibold text-gray-500">No subjects are linked to this exam yet</p>
           ) : (
-            <div className="grid gap-0.5 sm:grid-cols-2">
-              {examSubjects.map((subject) => {
+            <>
+              <label className="relative mb-2 block">
+                <span className="sr-only">Search subjects</span>
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={subjectQuery}
+                  onChange={(event) => setSubjectQuery(event.target.value)}
+                  placeholder={`Search ${examSubjects.length} subjects`}
+                  className="w-full rounded-full bg-cream py-2.5 pl-10 pr-4 text-sm font-semibold text-ink placeholder:text-ink-soft/70 focus:outline-none focus:ring-4 focus:ring-ink/5"
+                />
+              </label>
+              {filteredSubjects.length === 0 && (
+                <p className="px-3 py-2 text-sm font-semibold text-gray-500">No subject matches “{subjectQuery.trim()}”</p>
+              )}
+              <div className="grid gap-0.5 sm:grid-cols-2">
+              {filteredSubjects.map((subject) => {
                 const active = selectedSubjectIds.includes(subject.id)
                 return (
                   <button
@@ -247,7 +303,8 @@ export default function PracticeConfig({
                   </button>
                 )
               })}
-            </div>
+              </div>
+            </>
           )}
         </div>
 
@@ -351,9 +408,26 @@ export default function PracticeConfig({
               <dt className="font-semibold text-ink-soft">Exam</dt>
               <dd className="text-right font-extrabold text-ink">{selectedExam?.name ?? 'Pick one'}</dd>
             </div>
-            <div className="flex items-baseline justify-between gap-3">
+            <div>
               <dt className="font-semibold text-ink-soft">Subjects</dt>
-              <dd className="font-extrabold text-ink">{selectedSubjectIds.length}</dd>
+              <dd className="mt-1.5 flex flex-wrap gap-1.5">
+                {selectedSubjects.length === 0 ? (
+                  <span className="text-xs font-semibold text-ink-soft/70">None selected yet</span>
+                ) : (
+                  selectedSubjects.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => toggleSubject(s.id)}
+                      className="inline-flex items-center gap-1 rounded-full bg-cream px-2.5 py-1 text-[11px] font-extrabold text-ink transition-colors hover:bg-ink hover:text-lime cursor-pointer"
+                    >
+                      {s.name}
+                      <X className="h-3 w-3" aria-hidden="true" />
+                      <span className="sr-only">Remove</span>
+                    </button>
+                  ))
+                )}
+              </dd>
             </div>
             {effectiveTopicIds.length > 0 && (
               <div className="flex items-baseline justify-between gap-3">

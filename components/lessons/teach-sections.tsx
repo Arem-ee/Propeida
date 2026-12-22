@@ -315,7 +315,9 @@ export default function TeachSections({
         </div>
       </div>
       {mode === 'cards' && (
-        <div className="mt-3">
+        // On desktop the lesson rail already shows this progress, so the
+        // in-flow bar is only needed while the rail is hidden.
+        <div className="mt-3 xl:hidden">
           <Progress current={index} total={sections.length} maxVisited={maxVisited} onJump={setIndex} />
         </div>
       )}
