@@ -130,14 +130,14 @@ function FinishingAuth() {
   }, [params, router])
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-4">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-paper px-4">
       <Link href="/" className="mb-8 flex min-h-[44px] items-center">
         <Logo />
       </Link>
-      <div className="w-full max-w-sm rounded-xl border border-gray-100 bg-white p-6 text-center shadow-xs">
-        <Loader2 className="mx-auto h-7 w-7 animate-spin text-blue-600" aria-hidden="true" />
-        <h1 className="mt-4 text-xl font-extrabold text-gray-900">One moment…</h1>
-        <p className="mt-2 text-sm text-gray-500" role="status">Finishing your sign in…</p>
+      <div className="w-full max-w-sm rounded-[28px] bg-white p-6 text-center shadow-hero">
+        <Loader2 className="mx-auto h-7 w-7 animate-spin text-ink" aria-hidden="true" />
+        <h1 className="mt-4 font-display text-xl font-semibold text-ink">One moment…</h1>
+        <p className="mt-2 text-sm font-semibold text-ink-soft" role="status">Finishing your sign in…</p>
       </div>
     </main>
   )
@@ -147,8 +147,8 @@ export default function AuthFinishPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center">
-          <Loader2 className="h-7 w-7 animate-spin text-blue-600" aria-hidden="true" />
+        <main className="flex min-h-screen items-center justify-center bg-paper">
+          <Loader2 className="h-7 w-7 animate-spin text-ink" aria-hidden="true" />
         </main>
       }
     >

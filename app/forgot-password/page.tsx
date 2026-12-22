@@ -4,6 +4,8 @@ import { useState, useRef } from 'react'
 import Link from 'next/link'
 import { MailCheck } from 'lucide-react'
 import AuthShell from '@/components/auth/auth-shell'
+import { AuthLabel } from '@/components/auth/auth-field'
+import { AUTH_INPUT, AUTH_PRIMARY } from '@/components/auth/auth-styles'
 import { createClient } from '@/lib/supabase/client'
 import { friendlyAuthError } from '@/lib/auth-errors'
 
@@ -39,18 +41,15 @@ export default function ForgotPasswordPage() {
     return (
       <AuthShell mode="recover">
         <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-lime text-ink">
             <MailCheck className="h-7 w-7" aria-hidden="true" />
           </div>
           <h1 className="mt-5 font-display text-2xl font-semibold tracking-tight text-ink">Check your email</h1>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
             We sent a reset link to <strong>{email}</strong>, so click it to choose a new password
           </p>
-          <p className="mt-4 text-xs text-gray-500">The link works once and expires soon</p>
-          <Link
-            href="/login"
-            className="pressable mt-6 inline-block min-h-[44px] w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(37,99,235,0.8)] hover:bg-blue-700"
-          >
+          <p className="mt-4 text-xs font-semibold text-ink-soft">The link works once and expires soon</p>
+          <Link href="/login" className={`${AUTH_PRIMARY} mt-6`}>
             Back to sign in
           </Link>
         </div>
@@ -71,9 +70,7 @@ export default function ForgotPasswordPage() {
         )}
 
         <div>
-          <label htmlFor="email" className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
-            Email
-          </label>
+          <AuthLabel htmlFor="email">Email</AuthLabel>
           <input
             id="email"
             type="email"
@@ -82,22 +79,18 @@ export default function ForgotPasswordPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="min-h-[44px] w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-gray-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100"
+            className={AUTH_INPUT}
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="pressable min-h-[44px] w-full cursor-pointer rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(37,99,235,0.8)] hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-400"
-        >
+        <button type="submit" disabled={loading} className={AUTH_PRIMARY}>
           {loading ? 'We are sending your link' : 'Send reset link'}
         </button>
       </form>
 
-      <p className="mt-5 text-center text-xs text-ink-soft">
+      <p className="mt-5 text-center text-xs font-semibold text-ink-soft">
         You can go back without changing your password
-        <Link href="/login" className="mt-1 block font-bold text-blue-600 hover:text-blue-700">
+        <Link href="/login" className="mt-1 block font-extrabold text-ink underline underline-offset-2 hover:text-black">
           Back to sign in
         </Link>
       </p>

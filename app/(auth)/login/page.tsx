@@ -10,6 +10,8 @@ import { friendlyAuthError } from '@/lib/auth-errors'
 import { CheckCircle } from 'lucide-react'
 import AuthShell from '@/components/auth/auth-shell'
 import { GoogleIcon } from '@/components/auth/google-icon'
+import { AuthLabel, PasswordField } from '@/components/auth/auth-field'
+import { AUTH_INPUT, AUTH_PRIMARY, AUTH_SECONDARY } from '@/components/auth/auth-styles'
 
 function LoginForm() {
   const [email, setEmail] = useState('')
@@ -120,9 +122,7 @@ function LoginForm() {
 
       <form onSubmit={handleLogin} className="mt-6 space-y-4">
         <div>
-          <label htmlFor="email" className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
-            Email
-          </label>
+          <AuthLabel htmlFor="email">Email</AuthLabel>
           <input
             id="email"
             type="email"
@@ -130,35 +130,25 @@ function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="min-h-[44px] w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-gray-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100"
+            className={AUTH_INPUT}
           />
         </div>
 
-        <div>
-          <label htmlFor="password" className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
-            Password
-          </label>
-          <input
-            id="password"
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            className="min-h-[44px] w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-gray-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100"
-          />
-        </div>
+        <PasswordField
+          id="password"
+          label="Password"
+          value={password}
+          onChange={setPassword}
+          autoComplete="current-password"
+          placeholder="Enter your password"
+        />
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="pressable min-h-[44px] w-full cursor-pointer rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(37,99,235,0.8)] hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-400"
-        >
+        <button type="submit" disabled={loading} className={AUTH_PRIMARY}>
           {loading ? 'We are signing you in' : 'Sign in'}
         </button>
 
         <div className="text-right">
-          <Link href="/forgot-password" className="text-xs font-bold text-blue-600 hover:text-blue-700">
+          <Link href="/forgot-password" className="text-xs font-extrabold text-ink-soft underline underline-offset-2 hover:text-ink">
             Forgot password?
           </Link>
         </div>
@@ -166,19 +156,14 @@ function LoginForm() {
 
       <div className="relative my-6">
         <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-gray-200" />
+          <div className="w-full border-t border-ink/10" />
         </div>
         <div className="relative flex justify-center text-xs">
-          <span className="bg-white px-2 text-gray-500">You can also use Google</span>
+          <span className="bg-white px-2 font-semibold text-ink-soft">You can also use Google</span>
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={handleGoogleSignIn}
-        disabled={googleLoading}
-        className="pressable flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-ink-soft hover:border-blue-200 hover:bg-blue-50/40 active:bg-blue-50 disabled:opacity-50"
-      >
+      <button type="button" onClick={handleGoogleSignIn} disabled={googleLoading} className={AUTH_SECONDARY}>
         <GoogleIcon />
         {googleLoading ? 'We are taking you to Google' : 'Sign in with Google'}
       </button>
@@ -196,9 +181,9 @@ export default function LoginPage() {
         <LoginForm />
       </Suspense>
 
-      <p className="mt-6 text-center text-sm text-ink-soft">
+      <p className="mt-6 text-center text-sm font-semibold text-ink-soft">
         You can create an account if you are new here
-        <Link href="/signup" className="mt-1 block font-bold text-blue-600 hover:text-blue-700">
+        <Link href="/signup" className="mt-1 block font-extrabold text-ink underline underline-offset-2 hover:text-black">
           Create an account
         </Link>
       </p>

@@ -4,7 +4,7 @@ import Logo from '@/components/logo'
 import { Mascot, type MascotExpression } from '@/components/mascot'
 import { SpeechBubble } from '@/components/celebrations/speech-bubble'
 
-type AuthMode = 'login' | 'signup' | 'recover'
+type AuthMode = 'login' | 'signup' | 'recover' | 'verify'
 
 const COPY: Record<
   AuthMode,
@@ -54,6 +54,18 @@ const COPY: Record<
     ],
     note: 'You can close this page after you send the link',
   },
+  verify: {
+    headline: 'One link, and you are in',
+    lead: 'The email we sent confirms your address, so open it and your account is ready',
+    mascot: 'thinking',
+    mascotLine: 'I am waiting for that link, and then we can start',
+    mobileLine: 'Open the link we sent you',
+    points: [
+      'The link confirms the address you signed up with',
+      'Nothing is lost while you wait, your account is already there',
+    ],
+    note: 'You can close this page after you confirm',
+  },
 }
 
 export default function AuthShell({
@@ -68,8 +80,8 @@ export default function AuthShell({
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-paper">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-blue-100/60 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-amber-100/50 blur-3xl" />
+        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-lime/30 blur-3xl" />
+        <div className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-sun/20 blur-3xl" />
         <div className="absolute left-1/2 top-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-white/70 blur-3xl" />
       </div>
 
@@ -86,25 +98,27 @@ export default function AuthShell({
           </p>
           <p className="mt-4 max-w-md text-base leading-relaxed text-ink-soft">{copy.lead}</p>
 
-          <div className="relative mt-9 flex items-start gap-4">
+          <div className="relative mt-9 flex items-center gap-4">
             <div
               aria-hidden="true"
-              className="absolute -left-6 top-4 h-40 w-40 rounded-full bg-blue-100/70 blur-2xl"
+              className="absolute -left-6 h-40 w-40 rounded-full bg-lime/40 blur-2xl"
             />
             <Mascot expression={copy.mascot} size="xl" className="relative" priority />
-            <SpeechBubble text={copy.mascotLine} className="relative mt-1" />
+            <SpeechBubble text={copy.mascotLine} className="relative z-10" />
           </div>
 
           <ul className="mt-9 space-y-3">
             {copy.points.map((point) => (
-              <li key={point} className="flex items-start gap-2 text-sm font-semibold text-ink-soft">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
+              <li key={point} className="flex items-start gap-2.5 text-sm font-semibold text-ink-soft">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lime text-ink" aria-hidden="true">
+                  <Check className="h-3 w-3" strokeWidth={3} />
+                </span>
                 {point}
               </li>
             ))}
           </ul>
 
-          <p className="mt-6 text-xs font-semibold text-gray-500">{copy.note}</p>
+          <p className="mt-6 text-xs font-semibold text-ink-soft">{copy.note}</p>
         </section>
 
         <section className="mx-auto w-full min-w-0 max-w-md">
@@ -113,11 +127,11 @@ export default function AuthShell({
             <SpeechBubble text={copy.mobileLine} />
           </div>
 
-          <div className="rounded-3xl border border-blue-100/80 bg-white/95 p-6 shadow-[0_30px_70px_-40px_rgba(37,99,235,0.45)] backdrop-blur sm:p-8">
+          <div className="rounded-[28px] bg-white/95 p-6 shadow-hero ring-1 ring-ink/5 backdrop-blur sm:p-8">
             {children}
           </div>
 
-          <p className="mt-5 text-center text-xs font-semibold text-gray-500 lg:hidden">{copy.note}</p>
+          <p className="mt-5 text-center text-xs font-semibold text-ink-soft lg:hidden">{copy.note}</p>
         </section>
       </main>
     </div>

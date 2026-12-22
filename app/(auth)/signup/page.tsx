@@ -6,7 +6,10 @@ import { createClient } from '@/lib/supabase/client'
 import { MailCheck } from 'lucide-react'
 import AuthShell from '@/components/auth/auth-shell'
 import { GoogleIcon } from '@/components/auth/google-icon'
+import { AuthLabel, PasswordField } from '@/components/auth/auth-field'
+import { AUTH_INPUT, AUTH_PRIMARY, AUTH_SECONDARY } from '@/components/auth/auth-styles'
 import { friendlyAuthError } from '@/lib/auth-errors'
+import { failingPasswordRules } from '@/lib/password'
 import { track } from '@/lib/analytics'
 
 /** Where the confirmation link continues after the session is established. */
@@ -37,6 +40,7 @@ export default function SignupPage() {
   const [emailExists, setEmailExists] = useState(false)
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const [passwordError, setPasswordError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [googleLoading, setGoogleLoading] = useState(false)
   const [agreed, setAgreed] = useState(false)
@@ -103,6 +107,13 @@ export default function SignupPage() {
       setError('Please agree to the Terms of Service and Privacy Policy before you create your account')
       return
     }
+
+    const missing = failingPasswordRules(password)
+    if (missing.length > 0) {
+      setPasswordError(`Your password still needs ${missing.map((rule) => rule.label.toLowerCase()).join(', ')}`)
+      return
+    }
+    setPasswordError(null)
 
     // Recheck at submit time in case the debounced lookup had not finished.
     if (await emailHasAccount(email)) {
@@ -206,7 +217,7 @@ export default function SignupPage() {
     return (
       <AuthShell mode="signup">
         <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-lime text-ink">
             <MailCheck className="h-7 w-7" aria-hidden="true" />
           </div>
           <h1 className="mt-5 font-display text-2xl font-semibold tracking-tight text-ink">Check your email</h1>
@@ -215,12 +226,12 @@ export default function SignupPage() {
           </p>
 
           <div className="mt-5">
-            <p className="text-[11px] text-gray-500">No email yet? Check your spam folder, or send it again</p>
+            <p className="text-[11px] font-semibold text-ink-soft">No email yet? Check your spam folder, or send it again</p>
             <button
               type="button"
               onClick={handleResend}
               disabled={resending || cooldown > 0}
-              className="pressable mt-2 min-h-[44px] w-full rounded-xl border border-gray-200 bg-white py-2.5 text-xs font-bold text-blue-600 hover:border-blue-200 hover:bg-blue-50/40 disabled:cursor-not-allowed disabled:opacity-60"
+              className="pressable mt-2 min-h-[44px] w-full rounded-full border border-ink/10 bg-white py-2.5 text-xs font-extrabold text-ink hover:bg-cream disabled:cursor-not-allowed disabled:opacity-60"
             >
               {resending
                 ? 'We are sending another link'
@@ -240,13 +251,10 @@ export default function SignupPage() {
             )}
           </div>
 
-          <Link
-            href="/login"
-            className="pressable mt-6 inline-block min-h-[44px] w-full rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(37,99,235,0.8)] hover:bg-blue-700"
-          >
+          <Link href="/login" className={`${AUTH_PRIMARY} mt-6`}>
             Go to sign in
           </Link>
-          <p className="mt-4 text-xs text-gray-500">You can close this tab after you confirm your email</p>
+          <p className="mt-4 text-xs font-semibold text-ink-soft">You can close this tab after you confirm your email</p>
         </div>
       </AuthShell>
     )
@@ -263,9 +271,7 @@ export default function SignupPage() {
         )}
 
         <div>
-          <label htmlFor="email" className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
-            Email
-          </label>
+          <AuthLabel htmlFor="email">Email</AuthLabel>
           <input
             id="email"
             type="email"
@@ -276,32 +282,26 @@ export default function SignupPage() {
             value={email}
             onChange={(e) => { markStarted(); setEmail(e.target.value) }}
             placeholder="you@example.com"
-            className="min-h-[44px] w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-gray-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100"
+            className={AUTH_INPUT}
           />
           {emailExists && (
             <p id="email-exists-hint" role="status" aria-live="polite" className="mt-1.5 text-xs font-semibold text-amber-700">
               An account already uses this email, so{' '}
-              <Link href="/login" className="font-bold text-blue-600 hover:underline">sign in instead</Link>
+              <Link href="/login" className="font-bold underline underline-offset-2">sign in instead</Link>
             </p>
           )}
         </div>
 
-        <div>
-          <label htmlFor="password" className="mb-2 block text-xs font-bold uppercase tracking-wider text-gray-500">
-            Password
-          </label>
-          <input
-            id="password"
-            type="password"
-            required
-            minLength={6}
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => { markStarted(); setPassword(e.target.value) }}
-            placeholder="Use at least 6 characters"
-            className="min-h-[44px] w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-gray-400 focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-100"
-          />
-        </div>
+        <PasswordField
+          id="password"
+          label="Password"
+          value={password}
+          onChange={(value) => { markStarted(); setPassword(value); if (passwordError) setPasswordError(null) }}
+          autoComplete="new-password"
+          placeholder="Create a strong password"
+          showRules
+          error={passwordError}
+        />
 
         {/* Quiet by design: the agreement supports the action, it does not
             compete with the two fields or the primary button. */}
@@ -310,7 +310,7 @@ export default function SignupPage() {
             type="checkbox"
             checked={agreed}
             onChange={(e) => setAgreed(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-blue-600"
+            className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer accent-ink"
           />
           <span className="text-[11px] leading-relaxed text-gray-500">
             I agree to the{' '}
@@ -319,7 +319,7 @@ export default function SignupPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="font-semibold text-blue-600 hover:underline"
+              className="font-bold text-ink underline underline-offset-2 hover:text-black"
             >
               Terms of Service
             </Link>{' '}
@@ -329,18 +329,14 @@ export default function SignupPage() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="font-semibold text-blue-600 hover:underline"
+              className="font-bold text-ink underline underline-offset-2 hover:text-black"
             >
               Privacy Policy
             </Link>
           </span>
         </label>
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="pressable min-h-[44px] w-full cursor-pointer rounded-xl bg-blue-600 py-3 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(37,99,235,0.8)] hover:bg-blue-700 active:bg-blue-800 disabled:bg-blue-400"
-        >
+        <button type="submit" disabled={loading} className={AUTH_PRIMARY}>
           {loading ? 'We are creating your account' : 'Create account'}
         </button>
       </form>
@@ -354,19 +350,14 @@ export default function SignupPage() {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={handleGoogleSignup}
-        disabled={googleLoading}
-        className="pressable flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white py-3 text-sm font-bold text-ink-soft hover:border-blue-200 hover:bg-blue-50/40 active:bg-blue-50 disabled:opacity-50"
-      >
+      <button type="button" onClick={handleGoogleSignup} disabled={googleLoading} className={AUTH_SECONDARY}>
         <GoogleIcon />
         {googleLoading ? 'We are taking you to Google' : 'Continue with Google'}
       </button>
 
-      <p className="mt-5 text-center text-xs text-ink-soft">
+      <p className="mt-5 text-center text-xs font-semibold text-ink-soft">
         You can sign in if you already have an account
-        <Link href="/login" className="mt-1 block font-bold text-blue-600 hover:text-blue-700">
+        <Link href="/login" className="mt-1 block font-extrabold text-ink underline underline-offset-2 hover:text-black">
           Sign in
         </Link>
       </p>
