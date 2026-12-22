@@ -74,13 +74,13 @@ export function getPreferences(): {
   haptics: boolean
 } {
   if (typeof window === 'undefined') {
-    return { font: 'standard', theme: 'default', lineHeight: 'relaxed', readingWidth: 'narrow', sound: true, haptics: true }
+    return { font: 'standard', theme: 'default', lineHeight: 'relaxed', readingWidth: 'wide', sound: true, haptics: true }
   }
   return {
     font: readChoice(KEYS.font, FONT_SCALES, 'standard'),
     theme: readChoice(KEYS.theme, THEMES, 'default'),
     lineHeight: readChoice(KEYS.lineHeight, LINE_SPACINGS, 'relaxed'),
-    readingWidth: readChoice(KEYS.readingWidth, READING_WIDTHS, 'narrow'),
+    readingWidth: readChoice(KEYS.readingWidth, READING_WIDTHS, 'wide'),
     sound: readSwitch(KEYS.sound, true),
     haptics: readSwitch(KEYS.haptics, true),
   }

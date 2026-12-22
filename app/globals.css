@@ -143,15 +143,13 @@ body[data-theme='sunlight'] {
 /* The column is capped only below the rail breakpoint. On wide screens the
    lesson grid (main column + rail) owns the width instead. */
 .lesson-reader {
+  /* The Learn workspace fills its column by default; a learner who wants
+     a book measure can still choose Narrow in the Aa panel. */
+  max-width: none;
   --lesson-leading: 1.85;
 }
-@media (max-width: 1279px) {
-  .lesson-reader {
-    max-width: 38rem;
-  }
-  html[data-reading-width='wide'] .lesson-reader {
-    max-width: 46rem;
-  }
+html[data-reading-width='narrow'] .lesson-reader {
+  max-width: 42rem;
 }
 html[data-line-height='snug'] .lesson-reader {
   --lesson-leading: 1.55;

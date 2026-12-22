@@ -1,26 +1,16 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ChevronRight, Lock, Search, Sparkles } from 'lucide-react'
+import { Check, ChevronRight, Lock, Search, Sparkles } from 'lucide-react'
 import type { CurriculumSection } from '@/lib/actions/lessons'
 import { MathText } from '@/components/lessons/math-text'
 import PendingLink from '@/components/nav-pending-link'
-
-/** One warm, saturated circle per row, cycling so neighbours differ. */
-const TONES = [
-  { bg: 'bg-brand', fg: 'text-white' },
-  { bg: 'bg-coral', fg: 'text-ink' },
-  { bg: 'bg-sun', fg: 'text-ink' },
-  { bg: 'bg-mint', fg: 'text-ink' },
-  { bg: 'bg-grape', fg: 'text-white' },
-  { bg: 'bg-sky', fg: 'text-ink' },
-] as const
 
 function Ring({ pct, completed }: { pct: number | null; completed: boolean }) {
   const value = completed ? 100 : pct
   if (value === null) {
     return (
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-cream text-ink-soft">
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-sage text-forest">
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
       </span>
     )
@@ -39,17 +29,22 @@ function Ring({ pct, completed }: { pct: number | null; completed: boolean }) {
           cy="18"
           r={r}
           fill="none"
-          stroke={completed ? '#0b0f1a' : '#2563eb'}
+          stroke="#1b3a28"
           strokeWidth="3"
           strokeLinecap="round"
           strokeDasharray={`${(circumference * value) / 100} ${circumference}`}
         />
       </svg>
-      <span className="relative text-[9px] font-extrabold text-ink">{value}%</span>
+      <span className="relative text-[9px] font-extrabold text-forest">{value}%</span>
     </span>
   )
 }
 
+/**
+ * The subject's topic map as one surface: search first, then each syllabus
+ * section with its topics. A topic with a lesson opens it; a topic without
+ * one says so instead of pretending to be a link.
+ */
 export default function TopicList({
   subject,
   sections,
@@ -82,70 +77,77 @@ export default function TopicList({
   const totalTopics = sections.reduce((n, section) => n + section.topics.length, 0)
 
   return (
-    <div>
+    <section className="rounded-[28px] border border-rule bg-white p-4 sm:p-5">
       <label className="relative block">
         <span className="sr-only">Search topics</span>
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-moss" aria-hidden="true" />
         <input
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={`Search ${totalTopics} topics`}
-          className="w-full rounded-full border border-transparent bg-white py-3 pl-11 pr-4 text-sm font-semibold text-ink shadow-card placeholder:text-ink-soft/70 focus:border-ink/20 focus:outline-none focus:ring-4 focus:ring-ink/5"
+          className="w-full rounded-full border border-rule bg-paper/60 py-3 pl-11 pr-4 text-sm font-semibold text-forest placeholder:text-moss/60 focus:border-forest/30 focus:outline-none focus:ring-4 focus:ring-forest/5"
         />
       </label>
 
       {filtered.length === 0 ? (
-        <p className="mt-5 rounded-2xl bg-white p-6 text-center text-sm font-semibold text-ink-soft">
+        <p className="mt-5 rounded-2xl bg-sage/60 p-6 text-center text-sm font-semibold text-moss">
           No topic matches “{query.trim()}”
         </p>
       ) : (
         filtered.map((section) => (
-          <section key={section.key} className="mt-6">
+          <div key={section.key} className="mt-5">
             <div className="flex items-baseline justify-between gap-3 px-1">
-              <h2 className="font-display text-lg font-semibold text-ink">{section.title}</h2>
-              <span className="shrink-0 text-[11px] font-extrabold uppercase tracking-[0.1em] text-ink-soft">
+              <h2 className="font-display text-lg font-semibold text-forest">{section.title}</h2>
+              <span className="shrink-0 rounded-full bg-sage px-2 py-0.5 text-[10px] font-extrabold text-forest">
                 {section.topics.length} topic{section.topics.length === 1 ? '' : 's'}
               </span>
             </div>
 
-            <ul className="mt-2 divide-y divide-ink/5">
-              {section.topics.map((topic, i) => {
-                const tone = TONES[i % TONES.length] ?? { bg: 'bg-brand', fg: 'text-white' }
+            <ul className="mt-1 divide-y divide-rule">
+              {section.topics.map((topic) => {
                 const lesson = topic.lesson
                 const locked = Boolean(isFree && lesson && !freeIds.has(lesson.id))
                 const isRecommended = Boolean(lesson && lesson.id === recommendedLessonId)
-                const body = (
+                const completed = Boolean(lesson?.completed)
+
+                const badge = (
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-sm font-semibold ${
+                    isRecommended ? 'bg-forest text-lime' : completed ? 'bg-sage-deep text-forest' : 'bg-sage text-forest'
+                  }`}>
+                    {completed ? <Check className="h-4 w-4" strokeWidth={3} /> : String(topic.order).padStart(2, '0')}
+                  </span>
+                )
+
+                const inner = (
                   <>
-                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-display text-base font-semibold ${tone.bg} ${tone.fg}`}>
-                      {topic.order}
-                    </span>
+                    {badge}
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
-                        <span className="truncate text-[15px] font-extrabold text-ink">
+                        <span className="truncate text-[15px] font-extrabold text-forest">
                           <MathText text={topic.name} />
                         </span>
                         {isRecommended && (
-                          <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-lime px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ink">
+                          <span className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-sage px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-forest">
                             <Sparkles className="h-2.5 w-2.5" /> Next
                           </span>
                         )}
                       </span>
-                      <span className="mt-0.5 block truncate text-xs font-semibold text-ink-soft">
+                      <span className="mt-0.5 block truncate text-xs font-semibold text-moss">
                         <MathText text={topic.description} />
                       </span>
                     </span>
                     <span className="shrink-0">
                       {!lesson ? (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-ink-soft/70">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-moss/70">
                           <Lock className="h-3.5 w-3.5" /> Coming
                         </span>
                       ) : locked ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-cream px-2.5 py-1 text-[11px] font-extrabold text-ink-soft">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-sage px-2.5 py-1 text-[11px] font-extrabold text-forest">
                           <Lock className="h-3 w-3" /> Pro
                         </span>
                       ) : (
-                        <Ring pct={lesson.progressPct ?? null} completed={Boolean(lesson.completed)} />
+                        <Ring pct={lesson.progressPct ?? null} completed={completed} />
                       )}
                     </span>
                   </>
@@ -156,22 +158,20 @@ export default function TopicList({
                     {lesson ? (
                       <PendingLink
                         href={`/learn/${subject}/${lesson.slug}`}
-                        className={`flex items-center gap-3 rounded-2xl px-2 py-3 transition-colors hover:bg-white/70 ${
-                          isRecommended ? 'bg-white/80' : ''
-                        }`}
+                        className="group flex items-center gap-3 py-3 transition-colors hover:bg-sage/40"
                       >
-                        {body}
+                        {inner}
                       </PendingLink>
                     ) : (
-                      <div className="flex items-center gap-3 rounded-2xl px-2 py-3 opacity-70">{body}</div>
+                      <div className="flex items-center gap-3 py-3 opacity-70">{inner}</div>
                     )}
                   </li>
                 )
               })}
             </ul>
-          </section>
+          </div>
         ))
       )}
-    </div>
+    </section>
   )
 }

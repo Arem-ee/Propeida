@@ -482,7 +482,7 @@ export default function LessonPlayer({
   const HeroIcon = look.icon
 
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto w-full">
       {phase === 'teach' ? (
         <section className={`relative overflow-hidden rounded-[28px] px-6 py-8 text-white sm:px-10 sm:py-10 ${look.hero}`}>
           <div className="relative z-10 max-w-2xl">

@@ -214,9 +214,9 @@ function SectionCard({
         <span className="h-px w-5 bg-forest/40" aria-hidden="true" />
         Section {String(index + 1).padStart(2, '0')}
       </p>
-      {section.heading && (
+      {(section.heading || index === 0) && (
         <h3 className="mt-3 font-display text-[1.7rem] font-semibold leading-[1.15] text-forest sm:text-[2rem]">
-          {section.heading}
+          {section.heading || 'Introduction'}
         </h3>
       )}
       <SectionBody section={section} />
