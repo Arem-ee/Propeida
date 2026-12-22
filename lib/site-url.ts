@@ -10,6 +10,10 @@
  *  - In production builds, a loopback/unparseable value always falls back
  *    to the canonical https://propeida.online.
  *  - In development, the env value is honoured as-is (it is correct there).
+ *
+ * Note: production currently serves www and 308-redirects the apex there.
+ * The canonical stays the apex (the landing page declares it too), but auth
+ * cookies live on the serving origin, so Supabase's Site URL must be www.
  */
 
 const CANONICAL = 'https://propeida.online'

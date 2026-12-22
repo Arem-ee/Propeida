@@ -3,6 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Auth links can fall back to this page when a redirect URL is not
+         allowlisted in Supabase. Hand the session or error to /auth/finish
+         instead of stranding the learner on the marketing page. The match is
+         deliberately narrow so ordinary visitors are never redirected. -->
+    <script>
+      (function () {
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+        var params = new URLSearchParams(search);
+        var authHash = /(^|[#&])(access_token|refresh_token|error_description|error_code|token_hash)=/.test(hash);
+        // A lone ?code= is a PKCE auth code; a promo code usually travels with
+        // other marketing params, so it is left alone.
+        var authQuery = (params.size === 1 && params.has('code')) || params.has('error_code') || params.has('token_hash');
+        if (authHash || authQuery) {
+          window.location.replace('/auth/finish' + search + hash);
+        }
+      })();
+    </script>
     <title>Free JAMB Past Questions &amp; Post-UTME Mock Exams | Propeida</title>
     <meta name="description" content="Free JAMB past questions and Post-UTME past questions with a real CBT simulator, timed mock exams, step-by-step explanations, and progress tracking" />
     <meta property="og:title" content="Free JAMB Past Questions &amp; Post-UTME Mock Exams | Propeida" />

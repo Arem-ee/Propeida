@@ -41,22 +41,24 @@ Save the settings, then use the **Send test email** button in the same screen. T
 
 Open **Authentication → URL Configuration**.
 
-Set **Site URL** to:
+Set **Site URL** to the origin that actually serves the app. Production serves `https://www.propeida.online` (the apex redirects there), so:
 
 ```text
-https://propeida.online
+https://www.propeida.online
 ```
 
 Add these under **Redirect URLs**, one per line:
 
 ```text
-https://propeida.online/auth/callback
-https://propeida.online/api/auth/confirm
+https://www.propeida.online/auth/finish
+https://www.propeida.online/auth/callback
+https://www.propeida.online/api/auth/confirm
+http://localhost:3000/auth/finish
 http://localhost:3000/auth/callback
 http://localhost:3000/api/auth/confirm
 ```
 
-The app sends sign-up confirmations to `/api/auth/confirm?next=...` and Google sign-in to `/auth/callback`. The localhost entries let you test on your machine. If you use a different local port, add that origin too.
+The app sends sign-up confirmations to `/auth/finish?next=...`, Google sign-in to `/auth/callback`, and the server-side confirmation route is `/api/auth/confirm`. A redirect URL that is not listed is silently replaced by the Site URL, so the confirmation link lands on the landing page and the learner is never signed in. The localhost entries let you test on your machine. If you use a different local port, add that origin too.
 
 ## 4. Paste the templates
 
