@@ -30,8 +30,8 @@ import { getSubjectLook } from '@/lib/subject-look'
 
 /** One primary action style across the lesson flow. */
 const PRIMARY = 'inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-extrabold transition-all'
-const PRIMARY_ON = 'bg-forest text-lime hover:bg-forest-deep'
-const PRIMARY_OFF = 'cursor-not-allowed bg-forest/10 text-forest/40'
+const PRIMARY_ON = 'bg-ink text-lime hover:bg-black'
+const PRIMARY_OFF = 'cursor-not-allowed bg-ink/10 text-ink/40'
 
 /** Count words so "N min read" is honest rather than decorative. */
 function readingMinutes(text: string): number {
@@ -134,8 +134,8 @@ function ConfidencePicker({ value, onChange }: { value: Confidence; onChange: (c
             aria-pressed={value === c}
             className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold min-h-[36px] cursor-pointer transition-all pressable ${
               value === c
-                ? 'bg-forest text-lime'
-                : 'bg-sage text-moss hover:text-forest'
+                ? 'bg-ink text-lime'
+                : 'bg-blue-50 text-ink-soft hover:text-ink'
             }`}
           >
             {c === 'sure' ? 'Sure' : 'Unsure'}
@@ -201,7 +201,7 @@ function BankQuestion({
 
   return (
     <div>
-      <p className="font-display text-xl sm:text-2xl font-medium leading-snug text-forest">{question.questionText}</p>
+      <p className="font-display text-xl sm:text-2xl font-medium leading-snug text-ink">{question.questionText}</p>
       {checkError && (
         <p role="alert" className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-700">
           {checkError}
@@ -226,8 +226,8 @@ function BankQuestion({
                         ? 'border-amber-500 bg-amber-50'
                         : 'border-ink/5 bg-white opacity-60'
                       : isSel
-                        ? 'border-forest bg-forest text-white'
-                        : 'border-rule bg-white hover:border-forest/30'
+                        ? 'border-ink bg-ink text-white'
+                        : 'border-rule bg-white hover:border-ink/30'
                 }`}
               >
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold transition-all ${
@@ -236,12 +236,12 @@ function BankQuestion({
                     : revealed && isSel
                       ? 'bg-amber-500 text-white'
                       : isSel
-                        ? 'bg-white text-forest'
-                        : 'bg-sage text-forest'
+                        ? 'bg-white text-ink'
+                        : 'bg-blue-50 text-ink'
                 }`}>
                   {opt.key}
                 </span>
-                <span className={`text-[15px] font-bold ${isSel && !revealed ? 'text-white' : 'text-forest'}`}>
+                <span className={`text-[15px] font-bold ${isSel && !revealed ? 'text-white' : 'text-ink'}`}>
                   <MathText text={opt.text} />
                 </span>
               </button>
@@ -252,7 +252,7 @@ function BankQuestion({
             value={textInput ?? ''}
             onChange={(e) => setTextInput(e.target.value)}
             placeholder="Type your answer"
-            className="w-full rounded-xl border border-rule bg-white px-4 py-3 text-sm min-h-[56px] focus:border-forest focus:outline-none focus:ring-4 focus:ring-forest/5"
+            className="w-full rounded-xl border border-rule bg-white px-4 py-3 text-sm min-h-[56px] focus:border-ink focus:outline-none focus:ring-4 focus:ring-brand/5"
           />
         )}
       </div>
@@ -523,15 +523,15 @@ export default function LessonPlayer({
           <div className="min-w-0">
             <Link
               href={`/learn/${note.subject}`}
-              className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-moss transition-colors hover:text-forest"
+              className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft transition-colors hover:text-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> {subjectLabel}
             </Link>
-            <p className="mt-0.5 truncate font-display text-lg font-medium leading-tight text-forest">{note.topic}</p>
+            <p className="mt-0.5 truncate font-display text-lg font-medium leading-tight text-ink">{note.topic}</p>
           </div>
           <div className="flex shrink-0 items-center gap-3">
             <div className="hidden flex-col items-end gap-1 sm:flex">
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-moss">
+              <span className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
                 {PHASE_LABEL[phase]}
               </span>
               <PhaseDots phases={phases} current={phaseIdx} />
@@ -547,9 +547,9 @@ export default function LessonPlayer({
       {/* 1 — Diagnostic: retrieve before teaching */}
       {phase === 'diagnostic' && diagnostic && (
         <section className="animate-fade-up rounded-2xl border border-rule bg-white p-5 sm:p-8" key="diagnostic">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-moss">Before we start</p>
-          <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-forest sm:text-3xl">One question first</h2>
-          <p className="mt-2 text-[15px] font-normal text-moss">Answer honestly so your starting point reflects what you know</p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">Before we start</p>
+          <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">One question first</h2>
+          <p className="mt-2 text-[15px] font-normal text-ink-soft">Answer honestly so your starting point reflects what you know</p>
           <div className="mt-4">
             <BankQuestion
               question={diagnostic}
@@ -596,11 +596,11 @@ export default function LessonPlayer({
           {depthSections.length > 0 && (sectionsDone || coreSections.length === 0) && (
             <details className="group mt-10 border-t border-rule pt-6">
               <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-sm font-extrabold text-forest">
-                  <Lightbulb className="h-4 w-4 shrink-0 text-moss" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 text-sm font-extrabold text-ink">
+                  <Lightbulb className="h-4 w-4 shrink-0 text-ink-soft" aria-hidden="true" />
                   Go deeper
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-moss">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-extrabold text-ink-soft">
                   <span className="group-open:hidden">Show more</span>
                   <span className="hidden group-open:inline">Show less</span>
                   <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -618,7 +618,7 @@ export default function LessonPlayer({
           )}
           {microCheck && !hasSectionChecks && !microCheckDone && (
             <div className="mt-10 rounded-2xl border border-rule bg-white p-5 sm:p-6">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-moss">Check your understanding</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">Check your understanding</p>
               <div className="mt-4">
                 <BankQuestion
                   question={microCheck}
@@ -637,8 +637,8 @@ export default function LessonPlayer({
           )}
           {note.examTip && (
             <aside className="mt-8 rounded-xl bg-sun/20 px-4 py-4">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-forest/70">Exam tip</p>
-              <p className="mt-1 text-[15px] font-medium leading-relaxed text-forest"><GlossText text={note.examTip as string} /></p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink/70">Exam tip</p>
+              <p className="mt-1 text-[15px] font-medium leading-relaxed text-ink"><GlossText text={note.examTip as string} /></p>
             </aside>
           )}
           {enhancement?.workedExamples?.map((example, i) => (
@@ -646,19 +646,19 @@ export default function LessonPlayer({
           ))}
           {enhancement?.vocabulary && enhancement.vocabulary.length > 0 && (
             <div className="mt-10">
-              <h3 className="font-display text-xl font-medium text-forest">Words to own</h3>
-              <p className="mt-1 text-sm font-semibold text-moss">
+              <h3 className="font-display text-xl font-medium text-ink">Words to own</h3>
+              <p className="mt-1 text-sm font-semibold text-ink-soft">
                 You get a plain meaning, a contrast word, and a sentence for each word, so say each sentence aloud once
               </p>
               <dl className="mt-4 divide-y divide-rule">
                 {enhancement.vocabulary.map((w) => (
                   <div key={w.word} className="py-4">
-                    <dt className="font-display text-base font-medium text-forest"><GlossText text={w.word as string} /></dt>
-                    <dd className="mt-1 text-sm font-semibold text-moss">
+                    <dt className="font-display text-base font-medium text-ink"><GlossText text={w.word as string} /></dt>
+                    <dd className="mt-1 text-sm font-semibold text-ink-soft">
                       <GlossText text={w.definition as string} />
-                      <span className="text-moss/70"> · It does not mean <GlossText text={w.contrast as string} /></span>
+                      <span className="text-ink-soft/70"> · It does not mean <GlossText text={w.contrast as string} /></span>
                     </dd>
-                    <dd className="mt-1.5 text-sm italic font-semibold text-forest/80">“<GlossText text={w.sentence as string} />”</dd>
+                    <dd className="mt-1.5 text-sm italic font-semibold text-ink/80">“<GlossText text={w.sentence as string} />”</dd>
                   </div>
                 ))}
               </dl>
@@ -666,7 +666,7 @@ export default function LessonPlayer({
           )}
           {english && (english.passages.length > 0 || english.pairs.length > 0 || english.rebuilds.length > 0 || english.reflections.length > 0) && (
             <div className="mt-10 space-y-4">
-              <h3 className="font-display text-xl font-medium text-forest">Now use it</h3>
+              <h3 className="font-display text-xl font-medium text-ink">Now use it</h3>
               {english.passages.map((p, i) => (
                 <PassageReader
                   key={i}
@@ -700,13 +700,13 @@ export default function LessonPlayer({
           {nextLesson && (
             <Link
               href={nextLesson.href}
-              className="group mt-4 flex items-center justify-between gap-4 rounded-2xl bg-sage p-5 transition-colors hover:bg-sage-deep"
+              className="group mt-4 flex items-center justify-between gap-4 rounded-2xl bg-blue-50 p-5 transition-colors hover:bg-blue-100"
             >
               <span className="min-w-0">
-                <span className="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-forest/60">Up next</span>
-                <span className="mt-1 block truncate font-display text-lg font-semibold text-forest">{nextLesson.topic}</span>
+                <span className="block text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink/60">Up next</span>
+                <span className="mt-1 block truncate font-display text-lg font-semibold text-ink">{nextLesson.topic}</span>
               </span>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-forest shadow-sm transition-transform group-hover:translate-x-0.5">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-ink shadow-sm transition-transform group-hover:translate-x-0.5">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </Link>
@@ -717,27 +717,27 @@ export default function LessonPlayer({
       {/* 3 — Supported attempt: hints on demand */}
       {phase === 'supported' && enhancement?.supported && (
         <section className="animate-fade-up rounded-2xl border border-rule bg-white p-5 sm:p-8" key="supported">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-moss">Guided try</p>
-          <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-forest sm:text-3xl">Your turn, with hints</h2>
-          <p className="mt-3 text-lg font-normal leading-relaxed text-forest"><MathText text={enhancement.supported.question as string} /></p>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">Guided try</p>
+          <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">Your turn, with hints</h2>
+          <p className="mt-3 text-lg font-normal leading-relaxed text-ink"><MathText text={enhancement.supported.question as string} /></p>
           <div className="mt-6 space-y-3">
             {revealedHints > 0 && revealedHints <= enhancement.supported.hints.length && (
-              <div className="rounded-xl bg-sage p-4 animate-pop">
+              <div className="rounded-xl bg-blue-50 p-4 animate-pop">
                 <div className="flex gap-2.5">
-                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
-                  <p className="text-sm font-bold text-forest">Hint {revealedHints}: <MathText text={enhancement.supported.hints[revealedHints - 1] as string} /></p>
+                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
+                  <p className="text-sm font-bold text-ink">Hint {revealedHints}: <MathText text={enhancement.supported.hints[revealedHints - 1] as string} /></p>
                 </div>
               </div>
             )}
             {revealedHints < enhancement.supported.hints.length ? (
               <button
                 onClick={() => setRevealedHints((n) => n + 1)}
-                className="w-full rounded-full border border-dashed border-forest/25 py-3 text-sm font-extrabold text-forest min-h-[52px] cursor-pointer transition-colors hover:border-forest/50 hover:bg-sage"
+                className="w-full rounded-full border border-dashed border-ink/25 py-3 text-sm font-extrabold text-ink min-h-[52px] cursor-pointer transition-colors hover:border-ink/50 hover:bg-blue-50"
               >
                 {revealedHints === 0 ? 'Do you want a hint?' : 'Show me the next hint →'} ({revealedHints}/{enhancement.supported.hints.length} used)
               </button>
             ) : (
-              <p className="text-xs font-bold text-moss">You have used all the hints, so work it through and then move on</p>
+              <p className="text-xs font-bold text-ink-soft">You have used all the hints, so work it through and then move on</p>
             )}
           </div>
           <button
@@ -753,8 +753,8 @@ export default function LessonPlayer({
           earns one checkout twin (same skill, new question). */}
       {phase === 'independent' && (
         <section className="animate-fade-up rounded-2xl border border-rule bg-white p-5 sm:p-8" key="independent">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-moss">On your own</p>
-          <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-forest sm:text-3xl">Prove it with no help this time</h2>
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">On your own</p>
+          <h2 className="mt-2 font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl">Prove it with no help this time</h2>
           <div className="mt-6 space-y-8">
             {[...independent, ...twins].map((q, i) => (
               <div key={q.id} className={i > 0 ? 'border-t border-rule pt-8' : ''}>
@@ -788,11 +788,11 @@ export default function LessonPlayer({
       {/* 6 — Close-out */}
       {phase === 'done' && (
         <section className="animate-pop-in rounded-2xl border border-rule bg-white p-5 text-center sm:p-8">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-sage text-forest">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-ink">
             <CheckCircle className="h-8 w-8" strokeWidth={2.5} />
           </span>
-          <h2 className="mt-5 font-display text-3xl font-semibold text-forest sm:text-4xl">Lesson finished</h2>
-          <p className="mt-2 text-[15px] font-normal text-moss">
+          <h2 className="mt-5 font-display text-3xl font-semibold text-ink sm:text-4xl">Lesson finished</h2>
+          <p className="mt-2 text-[15px] font-normal text-ink-soft">
             {results.length > 0
               ? `You got ${results.filter(Boolean).length} of ${results.length} checks right`
               : 'You worked through the whole lesson, from the diagnostic to the practice'}
@@ -804,15 +804,15 @@ export default function LessonPlayer({
           )}
           {!reflectionSubmitted && (
             <div className="mx-auto mt-8 max-w-md text-left">
-              <h3 className="font-display text-xl font-medium text-forest">Teach it to someone else</h3>
-              <p className="mt-1 text-sm font-semibold text-moss">
+              <h3 className="font-display text-xl font-medium text-ink">Teach it to someone else</h3>
+              <p className="mt-1 text-sm font-semibold text-ink-soft">
                 Explain this concept in your own words, as if you are teaching a friend who missed class
               </p>
               <textarea
                 value={reflectionText}
                 onChange={(e) => setReflectionText(e.target.value)}
                 placeholder="Write your explanation here"
-                className="mt-3 w-full rounded-xl border border-rule bg-white px-4 py-3 text-sm min-h-[56px] focus:border-forest focus:outline-none focus:ring-4 focus:ring-forest/5"
+                className="mt-3 w-full rounded-xl border border-rule bg-white px-4 py-3 text-sm min-h-[56px] focus:border-ink focus:outline-none focus:ring-4 focus:ring-brand/5"
                 rows={3}
               />
               {reflectionError && (
@@ -845,7 +845,7 @@ export default function LessonPlayer({
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href={`/practice?subject=${encodeURIComponent(note.subject)}`}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-extrabold text-lime hover:bg-forest-deep"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-extrabold text-lime hover:bg-black"
             >
               <Target className="h-4 w-4" />
               Practise this topic
@@ -853,14 +853,14 @@ export default function LessonPlayer({
             {nextLesson ? (
               <Link
                 href={nextLesson.href}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule bg-white px-6 py-3 text-sm font-extrabold text-moss hover:border-forest/30"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule bg-white px-6 py-3 text-sm font-extrabold text-ink-soft hover:border-ink/30"
               >
                 Next: {nextLesson.topic}
               </Link>
             ) : (
               <Link
                 href={`/learn/${note.subject}`}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule bg-white px-6 py-3 text-sm font-extrabold text-moss hover:border-forest/30"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-rule bg-white px-6 py-3 text-sm font-extrabold text-ink-soft hover:border-ink/30"
               >
                 Back to {getSubjectLabel(note.subject as SubjectSlug)}
               </Link>
@@ -875,14 +875,14 @@ export default function LessonPlayer({
         <div className="sticky top-24">
           <div className="rounded-2xl border border-rule bg-white p-5">
             <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-lg font-semibold text-forest">Lesson outline</p>
-              <span className="shrink-0 rounded-full bg-sage px-2.5 py-1 text-[10px] font-extrabold text-forest">
+              <p className="font-display text-lg font-semibold text-ink">Lesson outline</p>
+              <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-extrabold text-ink">
                 {teachCompleted.length} / {coreSections.length} complete
               </span>
             </div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-sage">
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-blue-50">
               <div
-                className="h-full rounded-full bg-forest transition-all duration-300"
+                className="h-full rounded-full bg-ink transition-all duration-300"
                 style={{ width: `${coreSections.length ? (teachCompleted.length / coreSections.length) * 100 : 0}%` }}
               />
             </div>
@@ -894,14 +894,14 @@ export default function LessonPlayer({
                   <li
                     key={i}
                     aria-current={active ? 'step' : undefined}
-                    className={`flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${active ? 'bg-sage' : ''}`}
+                    className={`flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${active ? 'bg-blue-50' : ''}`}
                   >
                     <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-extrabold ${
-                      done || active ? 'bg-forest text-lime' : 'bg-sage text-forest/70'
+                      done || active ? 'bg-ink text-lime' : 'bg-blue-50 text-ink/70'
                     }`}>
                       {done ? <Check className="h-3 w-3" strokeWidth={3} /> : String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className={`min-w-0 text-[13px] font-bold leading-snug ${active ? 'text-forest' : 'text-moss'}`}>
+                    <span className={`min-w-0 text-[13px] font-bold leading-snug ${active ? 'text-ink' : 'text-ink-soft'}`}>
                       {section.heading || (i === 0 ? 'Introduction' : `Section ${i + 1}`)}
                     </span>
                   </li>
@@ -916,7 +916,7 @@ export default function LessonPlayer({
       <Link
         href="/faq"
         aria-label="Get help"
-        className="fixed bottom-24 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-forest text-lime shadow-float transition-transform hover:-translate-y-0.5 lg:bottom-6 lg:right-6"
+        className="fixed bottom-24 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-lime shadow-float transition-transform hover:-translate-y-0.5 lg:bottom-6 lg:right-6"
       >
         <HelpCircle className="h-5 w-5" />
       </Link>

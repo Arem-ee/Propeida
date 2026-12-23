@@ -51,7 +51,7 @@ function Progress({
             aria-current={i === current ? 'step' : undefined}
             aria-label={`Section ${i + 1}`}
             className={`h-1.5 flex-1 cursor-pointer rounded-full transition-all disabled:cursor-not-allowed ${
-              i <= current ? 'bg-forest' : 'bg-forest/10'
+              i <= current ? 'bg-ink' : 'bg-ink/10'
             } ${visited ? '' : 'opacity-60'}`}
           />
         )
@@ -63,13 +63,13 @@ function Progress({
 function Takeaways({ section }: { section: TeachSectionData }) {
   if (!section.takeaway) return null
   return (
-    <div className="mt-6 flex items-start gap-3 rounded-xl bg-sage px-4 py-4">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/80 text-forest">
+    <div className="mt-6 flex items-start gap-3 rounded-xl bg-blue-50 px-4 py-4">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/80 text-ink">
         <Sparkles className="h-4 w-4" aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <p className="text-[13px] font-extrabold text-forest">Key takeaway</p>
-        <p className="mt-0.5 text-sm font-medium leading-relaxed text-forest/80">
+        <p className="text-[13px] font-extrabold text-ink">Key takeaway</p>
+        <p className="mt-0.5 text-sm font-medium leading-relaxed text-ink/80">
           <GlossText text={section.takeaway} />
         </p>
       </div>
@@ -90,10 +90,10 @@ function CheckBlock({
   const correct = answered && chosen === check.answer
   return (
     <div className="mt-6 rounded-xl bg-[#f6f8f1] p-4 sm:p-5">
-      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-forest/60">
+      <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-ink/60">
         10-second check
       </p>
-      <p className="mt-1.5 text-[15px] font-bold leading-snug text-forest">
+      <p className="mt-1.5 text-[15px] font-bold leading-snug text-ink">
         <GlossText text={check.question} />
       </p>
       <div className="mt-3 space-y-2">
@@ -101,12 +101,12 @@ function CheckBlock({
           const isChosen = chosen === i
           const isAnswer = check.answer === i
           const style = !answered
-            ? 'border-rule bg-white text-forest hover:border-forest/30'
+            ? 'border-rule bg-white text-ink hover:border-ink/30'
             : isAnswer
               ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
               : isChosen
                 ? 'border-amber-300 bg-amber-50 text-amber-900'
-                : 'border-transparent bg-white/60 text-moss'
+                : 'border-transparent bg-white/60 text-ink-soft'
           return (
             <button
               key={i}
@@ -119,7 +119,7 @@ function CheckBlock({
               }`}
             >
               <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-extrabold ${
-                answered && isAnswer ? 'bg-emerald-500 text-white' : 'bg-sage text-forest'
+                answered && isAnswer ? 'bg-emerald-500 text-white' : 'bg-blue-50 text-ink'
               }`}>
                 {String.fromCharCode(65 + i)}
               </span>
@@ -169,7 +169,7 @@ function SectionBody({ section }: { section: TeachSectionData }) {
         isMathOnly(paragraph) ? (
           <MathText key={i} text={paragraph} display />
         ) : (
-          <p key={i} className="mt-4 text-[15px] font-normal text-moss">
+          <p key={i} className="mt-4 text-[15px] font-normal text-ink-soft">
             <GlossText text={paragraph} />
           </p>
         )
@@ -177,8 +177,8 @@ function SectionBody({ section }: { section: TeachSectionData }) {
       {section.bullets.length > 0 && (
         <ul className="mt-4 space-y-2">
           {section.bullets.map((b, i) => (
-            <li key={i} className="flex gap-2.5 text-[15px] font-normal text-moss">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-forest/40" aria-hidden="true" />
+            <li key={i} className="flex gap-2.5 text-[15px] font-normal text-ink-soft">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink/40" aria-hidden="true" />
               <GlossText text={b} />
             </li>
           ))}
@@ -208,14 +208,14 @@ function SectionCard({
 }) {
   return (
     <article className={`rounded-2xl border bg-white p-5 transition-colors sm:p-8 ${
-      completed ? 'border-sage-deep' : 'border-rule'
+      completed ? 'border-blue-200' : 'border-rule'
     }`}>
-      <p className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-moss">
-        <span className="h-px w-5 bg-forest/40" aria-hidden="true" />
+      <p className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.18em] text-ink-soft">
+        <span className="h-px w-5 bg-ink/40" aria-hidden="true" />
         Section {String(index + 1).padStart(2, '0')}
       </p>
       {(section.heading || index === 0) && (
-        <h3 className="mt-3 font-display text-[1.7rem] font-semibold leading-[1.15] text-forest sm:text-[2rem]">
+        <h3 className="mt-3 font-display text-[1.7rem] font-semibold leading-[1.15] text-ink sm:text-[2rem]">
           {section.heading || 'Introduction'}
         </h3>
       )}
@@ -232,8 +232,8 @@ function SectionCard({
         aria-pressed={completed}
         className={`mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-extrabold transition-colors ${
           completed
-            ? 'cursor-default bg-forest text-lime'
-            : 'cursor-pointer bg-sage text-forest hover:bg-sage-deep pressable'
+            ? 'cursor-default bg-ink text-lime'
+            : 'cursor-pointer bg-blue-50 text-ink hover:bg-blue-100 pressable'
         }`}
       >
         <Check className="h-4 w-4" aria-hidden="true" />
@@ -340,7 +340,7 @@ export default function TeachSections({
   if (sections.length === 0) {
     return (
       <div className="mt-4">
-        <p className="text-[15px] font-normal leading-relaxed text-moss">{summary}</p>
+        <p className="text-[15px] font-normal leading-relaxed text-ink-soft">{summary}</p>
       </div>
     )
   }
@@ -368,7 +368,7 @@ export default function TeachSections({
             onClick={() => setMode('all')}
             aria-pressed={mode === 'all'}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold transition-all pressable ${
-              mode === 'all' ? 'bg-forest text-lime shadow-sm' : 'text-moss hover:text-forest'
+              mode === 'all' ? 'bg-ink text-lime shadow-sm' : 'text-ink-soft hover:text-ink'
             }`}
           >
             <List className="h-3.5 w-3.5" aria-hidden="true" />
@@ -379,14 +379,14 @@ export default function TeachSections({
             onClick={() => setMode('cards')}
             aria-pressed={mode === 'cards'}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-extrabold transition-all pressable ${
-              mode === 'cards' ? 'bg-forest text-lime shadow-sm' : 'text-moss hover:text-forest'
+              mode === 'cards' ? 'bg-ink text-lime shadow-sm' : 'text-ink-soft hover:text-ink'
             }`}
           >
             <Columns2 className="h-3.5 w-3.5" aria-hidden="true" />
             Section by section
           </button>
         </div>
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-moss">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
           {mode === 'all'
             ? `${completed.size} of ${sections.length} complete`
             : `Section ${index + 1} of ${sections.length}`}
@@ -436,7 +436,7 @@ export default function TeachSections({
               <button
                 type="button"
                 onClick={() => setIndex((i) => Math.max(0, i - 1))}
-                className="rounded-full border border-rule bg-white px-5 py-2.5 text-sm font-extrabold text-moss min-h-[48px] hover:bg-sage pressable"
+                className="rounded-full border border-rule bg-white px-5 py-2.5 text-sm font-extrabold text-ink-soft min-h-[48px] hover:bg-blue-50 pressable"
               >
                 Back
               </button>
@@ -446,7 +446,7 @@ export default function TeachSections({
               onClick={advance}
               disabled={!canAdvance}
               className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-extrabold min-h-[48px] transition-colors pressable ${
-                canAdvance ? 'bg-forest text-lime hover:bg-forest-deep' : 'cursor-not-allowed bg-forest/10 text-forest/40'
+                canAdvance ? 'bg-ink text-lime hover:bg-black' : 'cursor-not-allowed bg-ink/10 text-ink/40'
               }`}
             >
               {index + 1 < sections.length ? 'Next section' : 'Finish reading'}

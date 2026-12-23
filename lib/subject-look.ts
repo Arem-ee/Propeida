@@ -69,7 +69,7 @@ const LOOKS: Record<string, SubjectEntry> = {
     accent: 'text-lime/70',
     icon: Microscope,
     description: 'From cells to ecosystems, explore how living things work.',
-    tile: 'bg-sage text-forest',
+    tile: 'bg-emerald-100 text-emerald-700',
   },
   chemistry: {
     heroes: ['bg-violet-950', 'bg-purple-950', 'bg-fuchsia-950'],
@@ -128,13 +128,13 @@ const LOOKS: Record<string, SubjectEntry> = {
 }
 
 const FALLBACK: SubjectEntry = {
-  heroes: ['bg-forest', 'bg-forest-deep'],
+  heroes: ['bg-ink', 'bg-blue-950'],
   rotations: ['-rotate-12', 'rotate-6', '-rotate-3'],
-  pill: 'bg-lime text-forest',
+  pill: 'bg-lime text-ink',
   accent: 'text-lime/70',
   icon: Leaf,
   description: 'JAMB syllabus lessons.',
-  tile: 'bg-sage text-forest',
+  tile: 'bg-blue-50 text-brand-deep',
 }
 
 /** Icon, soft tile and one-line summary for lists and overview banners. */

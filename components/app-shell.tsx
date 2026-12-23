@@ -496,10 +496,10 @@ export default function AppShell({ children, email, isAdmin, subjectCombinations
       >
         <WinToastList />
         <ReferralClaim />
-        {/* Learn is a workspace, not an article: it fills the space beside
-            the fixed rail. Other pages keep their centred measure. */}
+        {/* Home and Learn are workspaces, not articles: they fill the space
+            beside the fixed rail. Other pages keep their centred measure. */}
         <div className={`mx-auto px-4 py-6 sm:px-6 lg:py-10 ${
-          pathname.startsWith('/learn') ? 'max-w-none' : 'max-w-5xl'
+          pathname === '/home' || pathname.startsWith('/learn') ? 'max-w-none' : 'max-w-5xl'
         }`}>
           {children}
         </div>
