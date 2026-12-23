@@ -4,7 +4,7 @@ import SlowLoadNotice from '@/components/slow-load-notice'
 /** Skeleton for the subject list, matching the real card shape. */
 export default function LearnSubjectLoading() {
   return (
-    <div role="status" aria-live="polite" className="mx-auto max-w-2xl">
+    <div role="status" aria-live="polite" className="mx-auto w-full">
       <span className="sr-only">Loading subjects</span>
       <div className="animate-pulse">
         <div className="h-9 w-40 rounded-2xl bg-ink/10" />

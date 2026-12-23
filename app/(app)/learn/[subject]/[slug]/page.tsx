@@ -57,7 +57,7 @@ export default async function LessonPage({
   const independent = set ? set.independent.slice(1) : []
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto w-full">
       {subjectId ? (
         <LessonPlayer
           note={note}
@@ -72,8 +72,8 @@ export default async function LessonPage({
           examId={examId}
         />
       ) : (
-        <div className="rounded-3xl border-2 border-dashed border-blue-200 bg-white/70 p-8 text-center">
-          <h1 className="font-display text-2xl font-medium text-black">{note.topic}</h1>
+        <div className="rounded-2xl border border-dashed border-ink/15 bg-white p-8 text-center">
+          <h1 className="font-display text-2xl font-medium text-ink">{note.topic}</h1>
           <p className="mx-auto mt-2 max-w-sm text-sm font-semibold text-ink-soft">
             We are still checking bank questions for this subject, and the interactive lesson opens with them
           </p>

@@ -4,7 +4,7 @@ import SlowLoadNotice from '@/components/slow-load-notice'
 /** Skeleton for one subject's lesson list, matching the real list shape. */
 export default function SubjectLessonsLoading() {
   return (
-    <div role="status" aria-live="polite" className="mx-auto max-w-2xl">
+    <div role="status" aria-live="polite" className="mx-auto w-full">
       <span className="sr-only">Loading lessons</span>
       <div className="mb-4 flex min-h-[36px] items-center gap-1 text-sm font-bold text-ink/25">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Subjects

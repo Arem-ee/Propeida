@@ -541,7 +541,7 @@ export default function LessonPlayer({
         </header>
       )}
 
-      <div className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="mt-6">
         <div className="lesson-reader mx-auto w-full">
 
       {/* 1 — Diagnostic: retrieve before teaching */}
@@ -582,6 +582,44 @@ export default function LessonPlayer({
           on demand. Doing starts as fast as possible; reading never walls it. */}
       {phase === 'teach' && (
         <section className="animate-fade-up" key="teach">
+          {coreSections.length > 0 && (
+            <div className="mb-6 rounded-2xl border border-rule bg-white p-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-display text-xl font-semibold text-ink">Lesson outline</p>
+                <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-extrabold text-brand-deep">
+                  {teachCompleted.length} / {coreSections.length} complete
+                </span>
+              </div>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-blue-50">
+                <div
+                  className="h-full rounded-full bg-brand transition-all duration-300"
+                  style={{ width: `${coreSections.length ? (teachCompleted.length / coreSections.length) * 100 : 0}%` }}
+                />
+              </div>
+              <ol className="mt-3 grid gap-1 sm:grid-cols-2">
+                {coreSections.map((section, i) => {
+                  const active = i === teachIndex
+                  const done = teachCompleted.includes(i)
+                  return (
+                    <li
+                      key={i}
+                      aria-current={active ? 'step' : undefined}
+                      className={`flex items-start gap-2.5 rounded-xl px-2.5 py-2 transition-colors ${active ? 'bg-blue-50' : ''}`}
+                    >
+                      <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-extrabold ${
+                        done || active ? 'bg-ink text-lime' : 'bg-blue-50 text-brand-deep'
+                      }`}>
+                        {done ? <Check className="h-3 w-3" strokeWidth={3} /> : String(i + 1).padStart(2, '0')}
+                      </span>
+                      <span className={`min-w-0 text-[13px] font-bold leading-snug ${active ? 'text-ink' : 'text-ink-soft'}`}>
+                        {section.heading || (i === 0 ? 'Introduction' : `Section ${i + 1}`)}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ol>
+            </div>
+          )}
           <div className="lesson-prose">
             <TeachSections
               summary={note.summary}
@@ -870,47 +908,6 @@ export default function LessonPlayer({
       )}
       </div>
 
-      {/* Desktop rail: the lesson outline, mirroring the reading column. */}
-      <aside className="hidden xl:block">
-        <div className="sticky top-24">
-          <div className="rounded-2xl border border-rule bg-white p-5">
-            <div className="flex items-center justify-between gap-3">
-              <p className="font-display text-lg font-semibold text-ink">Lesson outline</p>
-              <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-extrabold text-ink">
-                {teachCompleted.length} / {coreSections.length} complete
-              </span>
-            </div>
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-blue-50">
-              <div
-                className="h-full rounded-full bg-ink transition-all duration-300"
-                style={{ width: `${coreSections.length ? (teachCompleted.length / coreSections.length) * 100 : 0}%` }}
-              />
-            </div>
-            <ol className="mt-3 space-y-1">
-              {coreSections.map((section, i) => {
-                const active = phase === 'teach' && i === teachIndex
-                const done = teachCompleted.includes(i)
-                return (
-                  <li
-                    key={i}
-                    aria-current={active ? 'step' : undefined}
-                    className={`flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${active ? 'bg-blue-50' : ''}`}
-                  >
-                    <span className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-extrabold ${
-                      done || active ? 'bg-ink text-lime' : 'bg-blue-50 text-ink/70'
-                    }`}>
-                      {done ? <Check className="h-3 w-3" strokeWidth={3} /> : String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className={`min-w-0 text-[13px] font-bold leading-snug ${active ? 'text-ink' : 'text-ink-soft'}`}>
-                      {section.heading || (i === 0 ? 'Introduction' : `Section ${i + 1}`)}
-                    </span>
-                  </li>
-                )
-              })}
-            </ol>
-          </div>
-        </div>
-      </aside>
       </div>
 
       <Link

@@ -27,39 +27,6 @@ export type TeachSectionData = NoteSection
 
 export type { SectionCheck }
 
-function Progress({
-  current,
-  total,
-  maxVisited,
-  onJump,
-}: {
-  current: number
-  total: number
-  maxVisited: number
-  onJump: (index: number) => void
-}) {
-  return (
-    <div className="flex items-center gap-1.5" role="group" aria-label="Lesson sections">
-      {Array.from({ length: total }).map((_, i) => {
-        const visited = i <= maxVisited
-        return (
-          <button
-            key={i}
-            type="button"
-            disabled={!visited}
-            onClick={() => visited && onJump(i)}
-            aria-current={i === current ? 'step' : undefined}
-            aria-label={`Section ${i + 1}`}
-            className={`h-1.5 flex-1 cursor-pointer rounded-full transition-all disabled:cursor-not-allowed ${
-              i <= current ? 'bg-ink' : 'bg-ink/10'
-            } ${visited ? '' : 'opacity-60'}`}
-          />
-        )
-      })}
-    </div>
-  )
-}
-
 function Takeaways({ section }: { section: TeachSectionData }) {
   if (!section.takeaway) return null
   return (
@@ -248,7 +215,6 @@ export default function TeachSections({
   sections,
   onComplete,
   onIndexChange,
-  onVisitedChange,
   onCompletedChange,
   onModeChange,
 }: {
@@ -256,10 +222,8 @@ export default function TeachSections({
   sections: TeachSectionData[]
   /** Called once every section is marked complete. */
   onComplete?: () => void
-  /** Lets the lesson rail mirror the current section without owning it. */
+  /** Lets the lesson outline mirror the current section without owning it. */
   onIndexChange?: (index: number) => void
-  /** The furthest section reached, for the rail's completion states. */
-  onVisitedChange?: (visited: number) => void
   /** Which sections are complete, for the outline's count and ticks. */
   onCompletedChange?: (completed: number[]) => void
   onModeChange?: (mode: 'cards' | 'all') => void
@@ -269,23 +233,14 @@ export default function TeachSections({
   // want it.
   const [mode, setMode] = useState<'cards' | 'all'>('all')
   const [index, setIndex] = useState(0)
-  const [maxVisited, setMaxVisited] = useState(0)
   const [answers, setAnswers] = useState<Record<number, number>>({})
   const [completed, setCompleted] = useState<Set<number>>(new Set())
   const sectionRefs = useRef<(HTMLElement | null)[]>([])
   const previousMode = useRef(mode)
 
   useEffect(() => {
-    setMaxVisited((max) => Math.max(max, index))
-  }, [index])
-
-  useEffect(() => {
     onIndexChange?.(index)
   }, [index, onIndexChange])
-
-  useEffect(() => {
-    onVisitedChange?.(Math.max(maxVisited, index))
-  }, [index, maxVisited, onVisitedChange])
 
   useEffect(() => {
     onCompletedChange?.([...completed].sort((a, b) => a - b))
@@ -391,12 +346,6 @@ export default function TeachSections({
             ? `${completed.size} of ${sections.length} complete`
             : `Section ${index + 1} of ${sections.length}`}
         </p>
-      </div>
-
-      {/* The rail carries this on desktop; on smaller screens the flow
-          needs its own sense of position. */}
-      <div className="mt-3 xl:hidden">
-        <Progress current={index} total={sections.length} maxVisited={maxVisited} onJump={setIndex} />
       </div>
 
       {mode === 'all' ? (
