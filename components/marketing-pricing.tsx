@@ -7,7 +7,7 @@ import Logo from '@/components/logo'
 
 interface BillingOption {
   key: string
-  cycle: 'weekly' | 'monthly' | 'yearly'
+  cycle: 'weekly' | 'monthly' | 'yearly' | 'season'
   price: string
   amountLabel: string
 }
@@ -44,7 +44,7 @@ const PLANS: PlanCard[] = [
   {
     key: 'jamb_pro',
     name: 'JAMB Pro Pass',
-    description: 'You get full access to JAMB past questions, mocks, and analytics',
+    description: 'Season pass: full access to JAMB past questions, mocks, and analytics until 25 March 2027',
     features: [
       { text: 'You can answer unlimited JAMB practice questions', included: true },
       { text: 'You can take unlimited JAMB CBT mock simulations', included: true },
@@ -54,9 +54,8 @@ const PLANS: PlanCard[] = [
       { text: 'You get AI-powered explanations (coming soon)', included: false },
     ],
     options: [
-      { key: 'jamb_pro_weekly', cycle: 'weekly', price: '₦1,000', amountLabel: '₦1,000' },
-      { key: 'jamb_pro', cycle: 'monthly', price: '₦4,000', amountLabel: '₦4,000' },
-      { key: 'jamb_pro_yearly', cycle: 'yearly', price: '₦33,600', amountLabel: '₦33,600' },
+      { key: 'jamb_pro_weekly', cycle: 'weekly', price: '₦500', amountLabel: '₦500' },
+      { key: 'jamb_pro_yearly', cycle: 'season', price: '₦2,500', amountLabel: '₦2,500' },
     ],
     purchasable: true,
     comingSoon: false,
@@ -112,9 +111,9 @@ export default function MarketingPricing({
   hasPutmePro?: boolean
 }) {
   const [showCheckout, setShowCheckout] = useState(false)
-  const [checkoutProduct, setCheckoutProduct] = useState<string>('jamb_pro')
-  const [checkoutAmount, setCheckoutAmount] = useState<string>('₦4,000')
-  const [cycles, setCycles] = useState<Record<string, 'weekly' | 'monthly' | 'yearly'>>({})
+  const [checkoutProduct, setCheckoutProduct] = useState<string>('jamb_pro_yearly')
+  const [checkoutAmount, setCheckoutAmount] = useState<string>('₦2,500')
+  const [cycles, setCycles] = useState<Record<string, 'weekly' | 'monthly' | 'yearly' | 'season'>>({})
   const [isPaying, setIsPaying] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
@@ -184,7 +183,7 @@ export default function MarketingPricing({
         <div className={`mx-auto grid max-w-lg grid-cols-1 gap-8 ${variant === 'dashboard' ? 'lg:max-w-3xl lg:grid-cols-2' : 'lg:max-w-5xl lg:grid-cols-2'}`}>
           {plans.map((plan, idx) => {
             const isPopular = idx === 1
-            const cycle = cycles[plan.key] ?? 'monthly'
+            const cycle = cycles[plan.key] ?? (plan.key === 'jamb_pro' ? 'season' : 'monthly')
             const option = plan.options?.find((o) => o.cycle === cycle) ?? plan.options?.[0] ?? null
             const owned = isOwned(plan.key)
 
@@ -236,7 +235,7 @@ export default function MarketingPricing({
                                     : 'text-gray-600 hover:text-gray-900'
                                 }`}
                               >
-                                {o.cycle === 'weekly' ? 'Weekly' : o.cycle === 'monthly' ? 'Monthly' : 'Yearly'}
+                                {o.cycle === 'weekly' ? 'Weekly' : o.cycle === 'season' ? 'Season pass' : o.cycle === 'monthly' ? 'Monthly' : 'Yearly'}
                               </button>
                             ))}
                           </div>
@@ -244,7 +243,7 @@ export default function MarketingPricing({
                         <div className="flex items-baseline flex-wrap gap-2">
                           <span className="text-4xl font-extrabold tracking-tight text-gray-900">{option?.price}</span>
                           <span className="rounded-xl bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600">
-                            {option?.cycle === 'yearly' ? 'per year · save 30%' : option?.cycle === 'weekly' ? 'per week' : 'per month'}
+                            {option?.cycle === 'season' ? 'until 25 Mar 2027 UTME' : option?.cycle === 'yearly' ? 'per year · save 30%' : option?.cycle === 'weekly' ? 'per week' : 'per month'}
                           </span>
                         </div>
                       </>
@@ -295,7 +294,7 @@ export default function MarketingPricing({
 
         <div className="mx-auto mt-8 max-w-lg rounded-xl border border-gray-100 bg-white p-6 text-center lg:max-w-5xl">
           <p className="text-sm text-gray-500">
-            You start free without a card, and you pay weekly, monthly, or yearly for Pro, then pay again when you want to renew
+            You start free without a card, and you pay weekly or once for the JAMB season pass, then pay again when you want to renew
           </p>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import { siteUrl } from '@/lib/site-url'
 
-const PAYSTACK_AMOUNT = 400000
+const PAYSTACK_AMOUNT = 250000
 
 const FETCH_TIMEOUT_MS = 15000
 
@@ -18,9 +18,9 @@ const PRODUCT_AMOUNTS: Record<string, number> = {
   putme_pro: 100000,
   putme_pro_weekly: 40000,
   putme_pro_yearly: 840000,
-  jamb_pro: 400000,
-  jamb_pro_weekly: 100000,
-  jamb_pro_yearly: 3360000,
+  jamb_pro: 150000,
+  jamb_pro_weekly: 50000,
+  jamb_pro_yearly: 250000, // JAMB season pass until 25 Mar 2027 (legacy product key)
 }
 
 /**
